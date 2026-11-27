@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -1211,6 +1212,75 @@ def _parallel_calls(
     return results
 
 
+class OllamaChatClient:
+    """Adapter for Ollama's OpenAI-compatible API."""
+
+    def __init__(self, *, max_tokens: int, temperature: float):
+        from openai import OpenAI
+
+        self.client = OpenAI(
+            base_url=os.getenv(
+                "OLLAMA_BASE_URL",
+                "http://127.0.0.1:11435/v1",
+            ),
+            api_key="ollama",
+            timeout=600.0,
+        )
+        self.max_tokens = int(max_tokens)
+        self.temperature = float(temperature)
+
+    def call(self, *, system_prompt: str, user_prompt: str, model: str):
+        start = time.perf_counter()
+
+        try:
+            response = self.client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                max_tokens=self.max_tokens,
+                temperature=self.temperature,
+            )
+
+            output_text = response.choices[0].message.content or ""
+            usage = response.usage
+
+            input_tokens = int(
+                getattr(usage, "prompt_tokens", 0) or 0
+            )
+            output_tokens = int(
+                getattr(usage, "completion_tokens", 0) or 0
+            )
+
+            return {
+                "ok": True,
+                "error": "",
+                "output_text": output_text,
+                "usage": {
+                    "input_tokens": input_tokens,
+                    "output_tokens": output_tokens,
+                    "total_tokens": input_tokens + output_tokens,
+                },
+                "latency_sec": time.perf_counter() - start,
+            }
+
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"
+            _print_llm_api_error("ollama", model, error)
+
+            return {
+                "ok": False,
+                "error": error,
+                "output_text": "",
+                "usage": {
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "total_tokens": 0,
+                },
+                "latency_sec": time.perf_counter() - start,
+            }
+
 def create_llm_client(
     *,
     llm_api: str,
@@ -1222,6 +1292,11 @@ def create_llm_client(
     ark_base_url: Optional[str],
 ) -> LLMClient:
     backend = (llm_api or DEFAULT_LLM_API).strip().lower()
+    if backend == "ollama":
+        return OllamaChatClient(
+        max_tokens=max_tokens,
+        temperature=temperature,
+    )
     if backend in {"minimax", "anthropic"}:
         if not anthropic_api_key:
             raise RuntimeError(
@@ -2215,7 +2290,7 @@ def parse_args() -> argparse.Namespace:
         "--llm_api",
         type=str,
         default=DEFAULT_LLM_API,
-        choices=["minimax", "doubao", "anthropic", "ark"],
+        choices=["minimax", "doubao", "anthropic", "ark", "ollama"],
         help=(
             "LLM API backend: minimax (Anthropic-compatible), doubao (Ark), "
             "or aliases anthropic/ark."
@@ -2227,7 +2302,7 @@ def parse_args() -> argparse.Namespace:
         "--las_llm_api",
         type=str,
         default=None,
-        choices=["minimax", "doubao", "anthropic", "ark"],
+        choices=["minimax", "doubao", "anthropic", "ark", "ollama"],
         help="Optional separate LAS router backend. Defaults to --llm_api.",
     )
     ap.add_argument(
