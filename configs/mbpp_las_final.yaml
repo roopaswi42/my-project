@@ -1,0 +1,33 @@
+workflow: las_distilbert
+env_file: .env
+
+args:
+  splits: test
+  task_concurrency: 1
+  run_name: las_final
+  output_dir: results
+
+  llm_api: ollama
+  model: qwen2.5:7b
+  max_tokens: 2048
+  temperature: 0.7
+
+  las_llm_api: ollama
+  las_model: qwen2.5:14b
+  las_max_tokens: 512
+  las_temperature: 0.0
+
+  gate_model_name: distilbert-base-uncased
+  gate_checkpoint_path: artifacts/gate/qwen7b_gate.pt
+  gate_max_length: 512
+
+  weight_distillbert: 0.85
+  weight_local_agreement: 0.07
+  weight_adhere: 0.06
+  weight_history: 0.02
+  gate_threshold: 0.515
+
+  visible_tests_k: 1
+  eval_timeout_sec: 60
+  tests_preview_limit: 20
+  seed: 1
