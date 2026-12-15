@@ -1,0 +1,32 @@
+[20/257] new judge calls so far: 18
+[40/257] new judge calls so far: 35
+[60/257] new judge calls so far: 52
+[80/257] new judge calls so far: 68
+[100/257] new judge calls so far: 86
+[120/257] new judge calls so far: 100
+[140/257] new judge calls so far: 116
+[160/257] new judge calls so far: 132
+[180/257] new judge calls so far: 140
+[200/257] new judge calls so far: 152
+[220/257] new judge calls so far: 166
+[240/257] new judge calls so far: 178
+
+== code  (257 tasks) | judge: qwen2.5:7b | new judge calls: 189 (the rest came from the cache)
+   Judge tests: 6.6 per task on 189 tasks | no usable test on 0 tasks
+   Quality of the judge's tests: the dataset's reference solution passes 961 of 1245 (77.2%)  <- the rest have a wrong expected output
+   First-agent answers that pass the visible test: 173  (really right 161, really wrong 12)
+      more than 0 judge test(s) failed: 9 of the 12 wrong answers (caught), 90 of the 161 right answers (false alarms)
+      more than 1 judge test(s) failed: 9 of the 12 wrong answers (caught), 53 of the 161 right answers (false alarms)
+      more than 2 judge test(s) failed: 6 of the 12 wrong answers (caught), 27 of the 161 right answers (false alarms)
+
+   policy                                                       right  accuracy  tokens  p vs gate  p vs full
+   full workflow                                                  174    67.70%    2914       0.04       1.00
+   simple rule                                                    172    66.93%     332       0.01       0.81
+   our gate: stop at the first answer that passes the test        181    70.43%    1061       1.00       0.04
+   our gate + judge tests, all must pass                          180    70.04%    2429       1.00       0.07
+   our gate + judge tests, up to 1 may fail                       180    70.04%    2038       1.00       0.07
+   our gate + judge tests, up to 2 may fail                       180    70.04%    1714       1.00       0.07
+   up to 0 may fail -> stops: rollback 107, first 74, as gate 68, debate_final 4, debate_initial 3, reflection 1 | fixed 0, broke 1 (against our gate)
+   up to 1 may fail -> stops: first 111, as gate 68, rollback 67, debate_initial 6, debate_final 5 | fixed 0, broke 1 (against our gate)
+   up to 2 may fail -> stops: first 140, as gate 68, rollback 35, debate_final 6, debate_initial 6, consensus 1, verification 1 | fixed 0, broke 1 (against our gate)
+   Saved per-task results: results/20261201_020159_c7_code_test_s1/judge_tests.json

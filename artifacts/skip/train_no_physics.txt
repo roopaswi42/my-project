@@ -1,0 +1,31 @@
+Label: change = the later stages changed the answer (no gold labels needed)
+Feature groups: ['position', 'agreement', 'stability', 'effort', 'evidence', 'missing'] (25 features) | model: logistic
+Training rows: 1920 | tasks: 320 | domains: ['code', 'math']
+
+How often the label is 1 at each decision point (the headroom for stopping there):
+dp_name  first  debate_initial  debate_final  consensus  reflection  verification
+domain                                                                           
+code      31.7            34.2          30.0       28.3        25.0          15.0
+math       5.0             3.5           3.5        3.0         2.0           0.0
+
+Held-out quality (AUROC; 0.5 = chance):
+  train on ['code', 'math'] -> test on mcq_physics: 0.749  (n=2400)
+
+Single features on the training rows (AUROC of the feature alone, better direction):
+  check_all_pass   0.506
+  agree_frac       0.594
+  same_as_prev     0.603
+  stable_streak    0.676
+  dp_frac          0.580
+
+Largest weights (positive = more likely to change):
+  has_exc            +0.983
+  has_check          +0.983
+  check_pass_frac    -0.643
+  check_all_pass     -0.643
+  unanimous          -0.430
+  dp_verification    -0.416
+  same_as_first      -0.392
+  q_len_log          +0.342
+
+Saved scorer to artifacts/skip/scorer_no_physics.json (training AUROC 0.927, 20 thresholds)

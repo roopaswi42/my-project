@@ -1,0 +1,36 @@
+math_hard: 166 tasks | stages in order: first -> debate_initial -> debate_final -> consensus -> reflection -> verification -> end of the full workflow
+
+== simple rule
+   stops at debate_initial (exit)                86 tasks
+   stops at debate_final (exit)                   5 tasks
+   stops at end of the full workflow             75 tasks
+   stops in the middle (after the first agent, before the end): 91 tasks. Examples:
+     task 680: stopped at debate_initial after 3 calls, 1792 tokens | RIGHT | full workflow would be wrong
+        answers by stage: first=127342400.0 -> debate_initial=127342400.0 -> debate_final=142000.0 -> consensus=167200.0 -> reflection=3818935500.0 -> verification=1536970.0
+     task 491: stopped at debate_initial after 3 calls, 1442 tokens | RIGHT | full workflow would be wrong
+        answers by stage: first=1813027.0 -> debate_initial=1813027.0 -> debate_final=80.0 -> consensus=80.0 -> reflection=60.0 -> verification=180.0
+     task 243: stopped at debate_initial after 3 calls, 863 tokens | wrong | full workflow would be wrong
+        answers by stage: first=161868.0 -> debate_initial=161868.0 -> debate_final=161684.0 -> consensus=161684.0 -> reflection=16168.0 -> verification=6720.0
+     task 874: stopped at debate_initial after 3 calls, 947 tokens | RIGHT | full workflow would be wrong
+        answers by stage: first=6981260.0 -> debate_initial=6981260.0 -> debate_final=6981260.0 -> consensus=55850.0 -> reflection=2.5 -> verification=2.5
+     task 369: stopped at debate_initial after 3 calls, 785 tokens | RIGHT | full workflow would be wrong
+        answers by stage: first=18.0 -> debate_initial=18.0 -> debate_final=10.0 -> consensus=18.0 -> reflection=18.0 -> verification=8.0
+
+== controller (threshold 0.664)
+   stops at first (exit)                        166 tasks
+   stops in the middle (after the first agent, before the end): 0 tasks. Examples:
+     (none: this policy either stops at the first agent or runs to the end)
+
+== simple rule + controller (threshold 0.664)
+   stops at debate_initial (exit)               166 tasks
+   stops in the middle (after the first agent, before the end): 166 tasks. Examples:
+     task 728: stopped at debate_initial after 3 calls, 1183 tokens | RIGHT | full workflow would be wrong
+        answers by stage: first=8917047.0 -> debate_initial=8917647.0 -> debate_final=5243898.0 -> consensus=46836.98 -> reflection=891569.7 -> verification=2100.0
+     task 155: stopped at debate_initial after 3 calls, 977 tokens | wrong | full workflow would be wrong
+        answers by stage: first=378075.0 -> debate_initial=378075.0 -> debate_final=383.0 -> consensus=383.0 -> reflection=377713.0 -> verification=41.0
+     task 680: stopped at debate_initial after 3 calls, 1792 tokens | RIGHT | full workflow would be wrong
+        answers by stage: first=127342400.0 -> debate_initial=127342400.0 -> debate_final=142000.0 -> consensus=167200.0 -> reflection=3818935500.0 -> verification=1536970.0
+     task 491: stopped at debate_initial after 3 calls, 1442 tokens | RIGHT | full workflow would be wrong
+        answers by stage: first=1813027.0 -> debate_initial=1813027.0 -> debate_final=80.0 -> consensus=80.0 -> reflection=60.0 -> verification=180.0
+     task 243: stopped at debate_initial after 3 calls, 863 tokens | wrong | full workflow would be wrong
+        answers by stage: first=161868.0 -> debate_initial=161868.0 -> debate_final=161684.0 -> consensus=161684.0 -> reflection=16168.0 -> verification=6720.0

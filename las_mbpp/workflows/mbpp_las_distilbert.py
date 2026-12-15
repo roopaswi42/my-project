@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import importlib.util
 import json
 import os
@@ -746,14 +747,18 @@ def strip_to_code(raw: str, expected_name: Optional[str] = None) -> str:
         if block:
             code = block
             break
-    else:
-        m = re.search(r"(?m)^\s*def\s+[A-Za-z_]\w*\s*\(", text)
-        if m:
-            code = text[m.start() :]
+        else:
+            try:
+                ast.parse(text)  # already plain Python: keep imports and helper code
+            except SyntaxError:
+                m = re.search(r"(?m)^\s*def\s+[A-Za-z_]\w*\s*\(", text)
+                if m:
+                    code = text[m.start() :]
     code = code.strip()
     if expected_name:
         m_name = re.search(r"(?m)^(\s*def\s+)([A-Za-z_]\w*)(\s*\()", code)
-        if m_name:
+        has_expected = re.search(rf"(?m)^\s*def\s+{re.escape(expected_name)}\s*\(", code) is not None
+        if m_name and not has_expected:  # rename only if the expected function is missing; a helper may come first
             got_name = m_name.group(2)
             if got_name != expected_name:
                 code = re.sub(
@@ -864,43 +869,67 @@ def _evaluate_code_worker(code: str, setup_code: str, tests: List[str]) -> Dict[
     }
 
 
+def _evaluate_code_child(conn: Any, code: str, setup_code: str, tests: List[str]) -> None:
+    try:
+        conn.send(_evaluate_code_worker(code, setup_code, tests))
+    except BaseException as exc:  # noqa: BLE001
+        conn.send({"_infra_error": f"{type(exc).__name__}: {exc}"})
+    finally:
+        conn.close()
+
+
 def evaluate_code(task: Dict[str, Any], raw_completion: str, timeout_sec: float = DEFAULT_EVAL_TIMEOUT) -> Dict[str, Any]:
+    """Run the tests in a child process that is KILLED on timeout, so a looping solution cannot hang the run."""
+    import multiprocessing as mp
+
     expected_name = task.get("function_name")
     code = strip_to_code(raw_completion, expected_name=expected_name)
+    tests = list(task.get("tests", []) or [])
     t0 = time.perf_counter()
-    with ProcessPoolExecutor(max_workers=1) as executor:
-        future = executor.submit(
-            _evaluate_code_worker,
-            code,
-            task.get("setup_code", "") or "",
-            list(task.get("tests", []) or []),
-        )
-        try:
-            result = future.result(timeout=timeout_sec)
-        except TimeoutError:
-            result = {
-                "pass_count": 0,
-                "total_count": len(task.get("tests", []) or []),
-                "passed_all": False,
-                "exec_status": f"Evaluation timeout after {timeout_sec:.1f}s.",
-                "exec_error": "Timeout",
-                "failures": [],
-                "feedback_text": "Evaluation timed out.",
-            }
-        except Exception as exc:  # noqa: BLE001
-            result = {
-                "pass_count": 0,
-                "total_count": len(task.get("tests", []) or []),
-                "passed_all": False,
-                "exec_status": "Evaluation infrastructure error.",
-                "exec_error": str(exc),
-                "failures": [],
-                "feedback_text": f"Evaluation infrastructure error: {exc}",
-            }
+
+    ctx = mp.get_context("fork") if "fork" in mp.get_all_start_methods() else mp.get_context()
+    parent_conn, child_conn = ctx.Pipe(duplex=False)
+    proc = ctx.Process(
+        target=_evaluate_code_child,
+        args=(child_conn, code, task.get("setup_code", "") or "", tests),
+        daemon=True,
+    )
+    proc.start()
+    child_conn.close()
+    payload: Optional[Dict[str, Any]] = None
+    timed_out = False
+    try:
+        if parent_conn.poll(timeout_sec):
+            try:
+                payload = parent_conn.recv()
+            except EOFError:
+                payload = {"_infra_error": "worker exited without a result"}
+        else:
+            timed_out = True
+    finally:
+        if proc.is_alive():
+            proc.kill()
+        proc.join(timeout=5)
+        parent_conn.close()
+
+    if payload is not None and "_infra_error" not in payload:
+        result = payload
+    else:
+        infra = "" if payload is None else str(payload.get("_infra_error", ""))
+        result = {
+            "pass_count": 0,
+            "total_count": len(tests),
+            "passed_all": False,
+            "exec_status": (
+                f"Evaluation timeout after {timeout_sec:.1f}s." if timed_out else "Evaluation infrastructure error."
+            ),
+            "exec_error": "Timeout" if timed_out else infra,
+            "failures": [],
+            "feedback_text": "Evaluation timed out." if timed_out else f"Evaluation infrastructure error: {infra}",
+        }
     result["code"] = code
     result["eval_latency_sec"] = time.perf_counter() - t0
     return result
-
 
 def build_test_feedback(eval_result: Dict[str, Any], max_failures: int = 5) -> str:
     if eval_result.get("passed_all"):
@@ -1228,11 +1257,27 @@ class OllamaChatClient:
         )
         self.max_tokens = int(max_tokens)
         self.temperature = float(temperature)
+        self._seed_base = (os.getenv("LAS_SEED") or "").strip()
+        self._seed_counts: Dict[str, int] = defaultdict(int)
+
+    def _next_seed(self, system_prompt: str, user_prompt: str, model: str) -> Optional[int]:
+        """A repeatable seed per call: same run seed + same prompt + same repeat number -> same seed."""
+        if not self._seed_base:
+            return None
+        key = hashlib.sha256(f"{model}\x1f{system_prompt}\x1f{user_prompt}".encode("utf-8")).hexdigest()
+        repeat = self._seed_counts[key]
+        self._seed_counts[key] += 1
+        digest = hashlib.sha256(f"{self._seed_base}\x1f{key}\x1f{repeat}".encode("utf-8")).digest()
+        return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
     def call(self, *, system_prompt: str, user_prompt: str, model: str):
         start = time.perf_counter()
 
         try:
+            extra: Dict[str, Any] = {}
+            seed = self._next_seed(system_prompt, user_prompt, model)
+            if seed is not None:
+                extra["seed"] = seed
             response = self.client.chat.completions.create(
                 model=model,
                 messages=[
@@ -1241,6 +1286,7 @@ class OllamaChatClient:
                 ],
                 max_tokens=self.max_tokens,
                 temperature=self.temperature,
+                **extra,
             )
 
             output_text = response.choices[0].message.content or ""
@@ -2212,6 +2258,47 @@ def _parse_task_ids(raw: Optional[str]) -> Optional[set[int]]:
         ids.add(int(chunk))
     return ids or None
 
+def _grade_rows_on_all_tests(
+    task: Dict[str, Any],
+    rows: List[Dict[str, Any]],
+    final_eval: Dict[str, Any],
+    final_code: str,
+    eval_timeout_sec: float,
+) -> Dict[str, Any]:
+    """Score every stage's code, and the final code, on ALL tests (agents may have seen only the first few)."""
+    all_tests = list(task.get("all_tests") or task.get("tests") or [])
+    visible_tests = list(task.get("tests") or [])
+    hidden_mode = all_tests != visible_tests
+    full_task = {**task, "tests": all_tests}
+    cache: Dict[str, Dict[str, Any]] = {}
+
+    def grade(code: str) -> Dict[str, Any]:
+        if code not in cache:
+            cache[code] = evaluate_code(full_task, code, timeout_sec=eval_timeout_sec)
+        return cache[code]
+
+    for row in rows:
+        code = safe_text(row.get("output_code"))
+        row["visible_tests_count"] = len(visible_tests)
+        if not hidden_mode:
+            row["full_tests_passed"] = row.get("tests_passed", 0)
+            row["full_tests_total"] = row.get("tests_total", len(all_tests))
+            row["full_is_correct"] = bool(row.get("is_correct", False))
+        elif code.strip():
+            graded = grade(code)
+            row["full_tests_passed"] = int(graded.get("pass_count", 0) or 0)
+            row["full_tests_total"] = int(graded.get("total_count", 0) or 0)
+            row["full_is_correct"] = bool(graded.get("passed_all", False))
+        else:
+            row["full_tests_passed"] = 0
+            row["full_tests_total"] = len(all_tests)
+            row["full_is_correct"] = False
+
+    if not hidden_mode:
+        return final_eval
+    if safe_text(final_code).strip():
+        return dict(grade(final_code))
+    return {**final_eval, "pass_count": 0, "total_count": len(all_tests), "passed_all": False}
 
 def _run_task_pipeline_job(
     *,
@@ -2258,7 +2345,8 @@ def _run_task_pipeline_job(
         ark_api_key=las_ark_api_key,
         ark_base_url=las_ark_base_url,
     )
-    return run_pipeline_for_task(
+    task_t0 = time.perf_counter()
+    rows, final_eval, final_code = run_pipeline_for_task(
         run_id=run_id,
         task=task,
         client=client,
@@ -2273,7 +2361,33 @@ def _run_task_pipeline_job(
         tests_preview_limit=tests_preview_limit,
         include_test_examples_in_previous_prompts=include_test_examples_in_previous_prompts,
     )
+    task_wall_sec = time.perf_counter() - task_t0
+    for row in rows:
+        row["task_wall_sec"] = task_wall_sec
+    final_eval = _grade_rows_on_all_tests(task, rows, final_eval, final_code, eval_timeout_sec)
+    return rows, final_eval, final_code
 
+def _task_usage(rows: List[Dict[str, Any]]) -> Dict[str, float]:
+    """Token and time totals for one task, including the LAS scheduler's own calls."""
+
+    def total(key: str) -> float:
+        out = 0.0
+        for row in rows:
+            try:
+                out += float(row.get(key, 0) or 0)
+            except (TypeError, ValueError):
+                continue
+        return out
+
+    agent_calls = sum(1 for row in rows if float(row.get("total_tokens", 0) or 0) > 0)
+    scheduler_calls = sum(1 for row in rows if row.get("las_called") is True)
+    return {
+        "output_tokens": total("output_tokens") + total("las_output_tokens"),
+        "total_tokens": total("total_tokens") + total("las_total_tokens"),
+        "scheduler_tokens": total("las_total_tokens"),
+        "llm_calls": float(agent_calls + scheduler_calls),
+        "wall_sec": float(rows[0].get("task_wall_sec", 0.0) or 0.0) if rows else 0.0,
+    }
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(
@@ -2436,13 +2550,30 @@ def parse_args() -> argparse.Namespace:
         "--gate_threshold",
         type=float,
         default=DEFAULT_GATE_THRESHOLD,
-        help="Gate threshold for invoking LAS.",
+                help="Gate threshold for invoking LAS.",
+    )
+    ap.add_argument(
+        "--visible_tests_k",
+        type=int,
+        default=0,
+        help="Agents, gate, scheduler and error correction see only the first K tests; grading uses all. 0 = all visible (released behaviour).",
+    )
+    ap.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Run seed for repeatable sampling (Ollama backend only). Omit for unseeded sampling.",
     )
     return ap.parse_args()
 
 
 def main() -> None:
+    run_t0 = time.perf_counter()
     args = parse_args()
+    if args.seed is not None:
+        os.environ["LAS_SEED"] = str(args.seed)
+    else:
+        os.environ.pop("LAS_SEED", None)
     splits = [s.strip() for s in args.splits.split(",") if s.strip()]
     if not splits:
         splits = list(DEFAULT_SPLITS)
@@ -2511,6 +2642,10 @@ def main() -> None:
             limit=args.limit_per_split,
             task_ids=task_ids,
         )
+        for task in tasks:
+            task["all_tests"] = list(task["tests"])
+            if args.visible_tests_k > 0:
+                task["tests"] = task["all_tests"][: args.visible_tests_k]
         split_dir = run_dir / split
         split_dir.mkdir(parents=True, exist_ok=True)
 
@@ -2627,6 +2762,7 @@ def main() -> None:
                         "final_exec_status": final_eval.get("exec_status", ""),
                         "final_code": final_code,
                         "final_route_action": final_route_action,
+                                                **_task_usage(rows),
                         "task_csv": str(task_csv),
                     }
                 )
@@ -2664,6 +2800,8 @@ def main() -> None:
                 "weight_adhere": gate_config.weight_adhere,
                 "weight_history": gate_config.weight_history,
                 "gate_threshold": gate_config.threshold,
+                "visible_tests_k": args.visible_tests_k,
+                "seed": args.seed,
                 "output_dir": str(run_dir),
                 "anthropic_base_url": anthropic_base_url or "",
                 "ark_base_url": ark_base_url or "",
@@ -2674,7 +2812,26 @@ def main() -> None:
             ensure_ascii=False,
             indent=2,
         )
+    if summary_rows:
+        n_tasks = len(summary_rows)
 
+        def mean_of(key: str) -> float:
+            return sum(float(r[key]) for r in summary_rows) / n_tasks
+
+        accuracy = sum(1 for r in summary_rows if r["final_is_correct"]) / n_tasks
+        routes = Counter((r["final_route_action"] or "full_workflow") for r in summary_rows)
+        print("=" * 60)
+        print(f"Tasks: {n_tasks} | accuracy: {accuracy:.2%}")
+        shown = "all" if args.visible_tests_k <= 0 else str(args.visible_tests_k)
+        print(f"Tests shown to the workflow: {shown} per task | graded on: all tests | seed: {args.seed}")
+        print(f"Mean output tokens per task (agents + scheduler): {mean_of('output_tokens'):.1f}")
+        print(f"Mean total tokens per task (input + output):      {mean_of('total_tokens'):.1f}")
+        print(f"Mean scheduler tokens per task:                   {mean_of('scheduler_tokens'):.1f}")
+        print(f"Mean LLM calls per task:                          {mean_of('llm_calls'):.2f}")
+        print(f"Mean wall-clock seconds per task:                 {mean_of('wall_sec'):.2f}")
+        print(f"Total wall-clock for this run:                    {time.perf_counter() - run_t0:.1f} s")
+        print(f"Routes: {dict(routes)}")
+        print("=" * 60)
     print(f"Run completed. Per-task CSV files are in: {run_dir}")
     print(f"Summary CSV: {summary_path}")
     print(f"Run config JSON: {config_path}")

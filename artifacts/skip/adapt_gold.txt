@@ -1,0 +1,28 @@
+adapt = threshold | labels on the N tasks = gold | tolerance = 1.0 points | 30 random draws per N
+Every row is evaluated on the tasks of the new benchmark that were NOT used for adaptation.
+
+== new benchmark: code (257 tasks) | scorer trained on ['math']
+   N adaptation tasks     controller  vs full  tokens   saved  stops early  | simple rule  tokens   | full  tokens
+   0 (no adaptation)          66.93%    -0.78     332   88.6%         100%         66.93%     332   67.70%    2914
+   10                         67.00%    -0.74     762   73.8%          83%         66.99%     332   67.75%    2915
+   20                         67.03%    -0.58    1537   47.2%          53%         66.92%     332   67.61%    2911
+   50                         67.29%    -0.74    1276   56.1%          63%         67.25%     332   68.04%    2919
+   100                        67.09%    -0.70    2059   29.5%          33%         67.39%     330   67.79%    2926
+
+== new benchmark: humaneval (164 tasks) | scorer trained on ['code', 'math']
+   N adaptation tasks     controller  vs full  tokens   saved  stops early  | simple rule  tokens   | full  tokens
+   0 (no adaptation)          79.88%    +0.00    6646    0.0%           0%         83.54%     722   79.88%    6646
+   10                         83.07%    +3.07    1134   83.0%          93%         83.55%     724   80.00%    6657
+   20                         82.15%    +2.71    2133   68.1%          77%         83.45%     721   79.44%    6667
+   50                         83.45%    +3.33     612   90.8%         100%         83.57%     718   80.12%    6619
+   100                        83.70%    +3.96     535   92.0%         100%         83.70%     752   79.74%    6659
+
+== new benchmark: math (400 tasks) | scorer trained on ['code']
+   N adaptation tasks     controller  vs full  tokens   saved  stops early  | simple rule  tokens   | full  tokens
+   0 (no adaptation)          91.75%    +0.00    4827    0.0%           0%         92.00%    1606   91.75%    4827
+   10                         92.13%    +0.45    3753   22.3%         100%         91.91%    1610   91.68%    4832
+   20                         92.31%    +0.39    3809   21.0%         100%         92.18%    1600   91.92%    4822
+   50                         92.04%    +0.27    3908   19.0%         100%         92.00%    1608   91.77%    4825
+   100                        91.98%    +0.39    3917   18.8%         100%         91.89%    1609   91.59%    4823
+
+'stops early' = share of draws in which an acceptable threshold was found (otherwise the controller runs the full workflow).

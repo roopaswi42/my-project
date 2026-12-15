@@ -1,0 +1,28 @@
+[40/257] checked
+[80/257] checked
+[120/257] checked
+[160/257] checked
+[200/257] checked
+[240/257] checked
+
+== code  (257 tasks) | no model calls | tasks with a second dataset test: 257
+   First-agent answers that pass the visible test: 173  (really right 161, really wrong 12)
+      check that fails                                      wrong caught  right flagged
+      second dataset test                                        7 of 12         0 of 161
+      property: crashes on most changed inputs                   0 of 12         1 of 161
+      property: returns another kind of value                    1 of 12         5 of 161
+      property: different result when run twice                  0 of 12         0 of 161
+      any property                                               1 of 12         6 of 161
+
+   policy                                                       right  accuracy  tokens  p vs rule  p vs full
+   full workflow                                                  174    67.70%    2914       0.81       1.00
+   simple rule                                                    172    66.93%     332       1.00       0.81
+   simple rule + second dataset test                              172    66.93%     424       1.00       0.81
+   simple rule + property checks                                  171    66.54%     405       1.00       0.63
+   simple rule + second test + property checks                    172    66.93%     484       1.00       0.81
+   for comparison: our gate (test at every stage)                 181    70.43%    1061       0.01       0.04
+   simple rule + second dataset test -> stops: first 166, as simple rule 84, rollback 7 | fixed 0, broke 0 (against the simple rule)
+   simple rule + property checks -> stops: first 166, as simple rule 84, rollback 6, debate_final 1 | fixed 0, broke 1 (against the simple rule)
+   simple rule + second test + property checks -> stops: first 160, as simple rule 84, rollback 13 | fixed 0, broke 0 (against the simple rule)
+   NOTE: here the second test is also one of the grading tests, so its rows look better than they are. Trust the MBPP+ run.
+   Saved per-task results: results/20261201_020159_c7_code_test_s1/extra_checks.json

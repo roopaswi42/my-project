@@ -1,0 +1,34 @@
+== code  (257 test tasks)
+   accuracy: first agent 62.65% | simple rule 66.93% | full workflow 67.70% | best possible (oracle) 71.21%
+   tokens:   simple rule 332 | full workflow 2914 | oracle 277
+   what the rule does                       tasks   first    rule    full  oracle  rule wrong,  rule wrong,  rule tok  full tok
+                                                        %       %       %       %   full right oracle right
+   test passed -> stop                        173    93.1    93.1    90.2    93.6            1            1       193      2770
+   test failed -> one repair -> stop           84     0.0    13.1    21.4    25.0            9           10       619      3210
+   On the 84 tasks where the test failed or the agents never agree, accuracy if we stopped after each stage:
+     first: 0.0% (212 tok) | debate_initial: 7.1% (629 tok) | debate_final: 11.9% (1879 tok) | consensus: 16.7% (2252 tok) | reflection: 17.9% (2525 tok) | verification: 16.7% (2809 tok) | full: 21.4% (3210 tok)
+
+== humaneval  (164 test tasks)
+   accuracy: first agent 81.10% | simple rule 83.54% | full workflow 79.88% | best possible (oracle) 88.41%
+   tokens:   simple rule 722 | full workflow 6646 | oracle 614
+   what the rule does                       tasks   first    rule    full  oracle  rule wrong,  rule wrong,  rule tok  full tok
+                                                        %       %       %       %   full right oracle right
+   test passed -> stop                        131    95.4    95.4    90.1    97.7            3            3       405      6398
+   test failed -> one repair -> stop           21     0.0    19.0    23.8    38.1            3            4      1347      7902
+   no test, code -> vote                       12    66.7    66.7    66.7    75.0            0            1      3088      7160
+   On the 21 tasks where the test failed or the agents never agree, accuracy if we stopped after each stage:
+     first: 0.0% (490 tok) | debate_initial: 0.0% (1447 tok) | debate_final: 19.0% (4791 tok) | consensus: 23.8% (5693 tok) | reflection: 23.8% (6379 tok) | verification: 23.8% (7073 tok) | full: 23.8% (7902 tok)
+
+== math  (400 test tasks)
+   accuracy: first agent 91.25% | simple rule 92.00% | full workflow 91.75% | best possible (oracle) 94.50%
+   tokens:   simple rule 1606 | full workflow 4827 | oracle 459
+   what the rule does                       tasks   first    rule    full  oracle  rule wrong,  rule wrong,  rule tok  full tok
+                                                        %       %       %       %   full right oracle right
+   agents agree after round 1                 351    96.9    96.9    96.3    97.2            1            1       992      4539
+   agents agree after round 2                  26    46.2    61.5    65.4    73.1            2            3      5098      6774
+   agents never agree -> full workflow         23    56.5    52.2    52.2    78.3            0            6      7026      7026
+   On the 23 tasks where the test failed or the agents never agree, accuracy if we stopped after each stage:
+     first: 56.5% (461 tok) | debate_initial: 60.9% (1388 tok) | debate_final: 47.8% (5231 tok) | consensus: 47.8% (5927 tok) | reflection: 47.8% (6410 tok) | verification: 52.2% (7026 tok) | full: 52.2% (7026 tok)
+
+oracle = a task counts as right if ANY recorded stopping option (any stage, the repair, or the full workflow) is right.
+'rule wrong, full right' = tasks the rule loses that the full workflow gets. 'rule wrong, oracle right' = tasks some other stop would get.

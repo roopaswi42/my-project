@@ -1,0 +1,76 @@
+Controller threshold chosen on source domains by: accuracy
+p = exact McNemar test on the same tasks, against the full workflow. accuracy, saved and differs are in %.
+
+== code  (257 test tasks) | controller trained on ['math'] | threshold = 0.166695 | hybrid threshold = 0.024039
+   MAIN TABLE
+   policy                                             accuracy  vs full      p   tokens   saved  calls    sec  differs
+   full workflow                                        67.70%    +0.00   1.00     2914    0.0%  10.00    6.0     0.0%
+   first agent only                                     62.65%    -5.06   0.01      199   93.2%   1.00    0.6    23.0%
+   simple rule                                          66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   learned controller                                   66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   simple rule + controller after first agent           66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+
+   ABLATION TABLE
+   policy                                             accuracy  vs full      p   tokens   saved  calls    sec  differs
+   simple rule (reference)                              66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   rule: always repair after the first agent            66.54%    -1.17   0.65      553   81.0%   2.00    1.3    19.1%
+   rule: stop when the check passes, at any point       70.43%    +2.72   0.04     1061   63.6%   3.64    2.4     8.6%
+   rule: agreement only (no check, no repair, no vote)   66.93%    -0.78   0.69     1225   58.0%   4.46    3.1     5.1%
+   learned controller (reference)                       66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   controller: no hard rules                            62.65%    -5.06   0.01      199   93.2%   1.00    0.6    23.0%
+   controller: without position signals                 66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   controller: without agreement signals                66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   controller: without stability signals                66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   controller: without effort signals                   66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   controller: without evidence signals                 66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+   controller: without missing signals                  66.93%    -0.78   0.81      332   88.6%   1.33    0.9    19.5%
+
+== humaneval  (164 test tasks) | controller trained on ['code', 'math'] | threshold = None | hybrid threshold = 0.492268
+   MAIN TABLE
+   policy                                             accuracy  vs full      p   tokens   saved  calls    sec  differs
+   full workflow                                        79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   first agent only                                     81.10%    +1.22   0.81      423   93.6%   1.00    1.1    20.1%
+   simple rule                                          83.54%    +3.66   0.24      722   89.1%   1.45    1.4    19.5%
+   learned controller                                   79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   simple rule + controller after first agent           83.54%    +3.66   0.24      647   90.3%   1.37    1.3    20.1%
+
+   ABLATION TABLE
+   policy                                             accuracy  vs full      p   tokens   saved  calls    sec  differs
+   simple rule (reference)                              83.54%    +3.66   0.24      722   89.1%   1.45    1.4    19.5%
+   rule: always repair after the first agent            82.93%    +3.05   0.33     1558   76.6%   2.51    2.7    15.2%
+   rule: stop when the check passes, at any point       85.37%    +5.49   0.04     1738   73.9%   2.56    3.0    10.4%
+   rule: agreement only (no check, no repair, no vote)   81.71%    +1.83   0.58     2525   62.0%   4.24    4.8     3.7%
+   rule: without the vote (12 tasks run in full)        83.54%    +3.66   0.24     1020   84.7%   1.71    1.9    15.2%
+   learned controller (reference)                       79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   controller: no hard rules                            85.37%    +5.49   0.04     1216   81.7%   1.92    2.2    15.2%
+   controller: without position signals                 79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   controller: without agreement signals                79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   controller: without stability signals                79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   controller: without effort signals                   79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   controller: without evidence signals                 79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+   controller: without missing signals                  79.88%    +0.00   1.00     6646    0.0%   9.93    9.9     0.0%
+
+== math  (400 test tasks) | controller trained on ['code'] | threshold = None | hybrid threshold = 0.842807
+   MAIN TABLE
+   policy                                             accuracy  vs full      p   tokens   saved  calls    sec  differs
+   full workflow                                        91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   first agent only                                     91.25%    -0.50   0.81      347   92.8%   1.00    1.5     7.0%
+   simple rule                                          92.00%    +0.25   1.00     1606   66.7%   3.54    5.0     1.8%
+   learned controller                                   91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   simple rule + controller after first agent           92.25%    +0.50   0.79     1557   67.8%   3.45    4.8     4.5%
+
+   ABLATION TABLE
+   policy                                             accuracy  vs full      p   tokens   saved  calls    sec  differs
+   simple rule (reference)                              92.00%    +0.25   1.00     1606   66.7%   3.54    5.0     1.8%
+   rule: agreement only (no check, no repair, no vote)   92.00%    +0.25   1.00     1606   66.7%   3.54    5.0     1.8%
+   learned controller (reference)                       91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   controller: no hard rules                            92.00%    +0.25   1.00     4797    0.6%   8.94    8.3     1.0%
+   controller: without position signals                 91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   controller: without agreement signals                91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   controller: without stability signals                91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   controller: without effort signals                   91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   controller: without evidence signals                 91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+   controller: without missing signals                  91.75%    +0.00   1.00     4827    0.0%   9.00    8.4     0.0%
+
+'differs' = share of ALL tasks whose returned answer is not the full workflow's answer.
+If threshold = None, no threshold met the rule on the source domains, so the controller runs the full workflow.
