@@ -1,0 +1,599 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:20.528445+00:00,train,722,filter_data,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.""""""
+    filtered_students = {}
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[student] = (height, weight)
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.""""""
+    filtered_students = {}
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[student] = (height, weight)
+    return filtered_students",213,77,290,1.4788660110207275,,2,3,False,Completed with failing tests.,,0.0629259810084477,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48064860701560974,1.0,1.0,0.6025641025641025,0.85,0.07,0.06,0.02,2.0,0.5506025980145502,False,below_threshold_skip_las,gate_score=0.550603 < threshold=2.000000,0.005825240979902446,85,0,85,0.0039016709779389203,0.005825240979902446,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,2,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:23.988623+00:00,train,722,filter_data,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students",213,184,397,3.3922935380251147,,0,3,False,Completed with failing tests.,,0.06178163702134043,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}
+Test #2: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}
+Test #3: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47502344846725464,1.0,0.44680851063829785,0.6025641025641025,0.85,0.07,0.06,0.02,2.0,0.5070978089931293,False,below_threshold_skip_las,gate_score=0.507098 < threshold=2.000000,0.006509683036711067,199,0,199,0.004419591976329684,0.006509683036711067,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:26.205936+00:00,train,722,filter_data,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students",213,122,335,2.1458547890069894,,2,3,False,Completed with failing tests.,,0.06457650999072939,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47941046953201294,1.0,0.6076241134751773,0.5641025641025641,0.85,0.07,0.06,0.02,2.0,0.5213146383275247,False,below_threshold_skip_las,gate_score=0.521315 < threshold=2.000000,0.005661332979798317,131,0,131,0.003837194002699107,0.005661332979798317,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,2,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:33.656601+00:00,train,722,filter_data,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Your previous code:
+def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.""""""
+    filtered_students = {}
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[student] = (height, weight)
+    return filtered_students
+
+Peer implementations:
+Agent B code:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students
+
+Agent C code:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    """"""
+    The function takes a dictionary of students with their heights and weights,
+    and returns a list of students that have a height and weight above the minimum.
+
+    :param students: dict of students with their heights and weights as (height, weight) tuples
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of students (name, (height, weight)) that have height and weight above the minimum
+    """"""
+    filtered_students = []
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((student, (height, weight)))
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    """"""
+    The function takes a dictionary of students with their heights and weights,
+    and returns a list of students that have a height and weight above the minimum.
+
+    :param students: dict of students with their heights and weights as (height, weight) tuples
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of students (name, (height, weight)) that have height and weight above the minimum
+    """"""
+    filtered_students = []
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((student, (height, weight)))
+    return filtered_students",600,166,766,3.231424228986725,,0,3,False,Completed with failing tests.,,0.06911999901058152,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}
+Test #2: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}
+Test #3: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4763939082622528,1.0,0.5146138583638583,0.5949367088607594,0.85,0.07,0.06,0.02,2.0,0.5128565262856002,False,below_threshold_skip_las,gate_score=0.512857 < threshold=2.000000,0.005712611018680036,175,0,175,0.0038628129987046123,0.005712611018680036,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:33.707332+00:00,train,722,filter_data,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Your previous code:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students
+
+Peer implementations:
+Agent A code:
+def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.""""""
+    filtered_students = {}
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[student] = (height, weight)
+    return filtered_students
+
+Agent C code:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students",600,63,663,4.70942594402004,,2,3,False,Completed with failing tests.,,0.05049567500827834,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47751596570014954,1.0,0.5146138583638583,0.5949367088607594,0.85,0.07,0.06,0.02,2.0,0.5138102751078124,False,below_threshold_skip_las,gate_score=0.513810 < threshold=2.000000,0.003041885036509484,68,0,68,0.0017123610014095902,0.003041885036509484,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,2,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:33.759313+00:00,train,722,filter_data,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Your previous code:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+
+Peer implementations:
+Agent A code:
+def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.""""""
+    filtered_students = {}
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[student] = (height, weight)
+    return filtered_students
+
+Agent B code:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum:
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum:
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students",600,140,740,7.370377197046764,,0,3,False,Completed with failing tests.,,0.05177608598023653,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}
+Test #2: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}
+Test #3: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.484592467546463,1.0,0.5146138583638583,0.5569620253164557,0.85,0.07,0.06,0.02,2.0,0.5190658080062927,False,below_threshold_skip_las,gate_score=0.519066 < threshold=2.000000,0.004161572956945747,154,0,154,0.00261347001651302,0.004161572956945747,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:34.012091+00:00,train,722,filter_data,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The function takes a dictionary of students with their heights and weights,
+    and returns a list of students that have a height and weight above the minimum.
+
+    :param students: dict of students with their heights and weights as (height, weight) tuples
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of students (name, (height, weight)) that have height and weight above the minimum
+    """"""
+    filtered_students = []
+    for student, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((student, (height, weight)))
+    return filtered_students
+
+Candidate B:
+def filter_data(students, min_height, min_weight):
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+
+Candidate C:
+def filter_data(students, min_height, min_weight):
+    """"""Filter students that have height and weight above the minimum.
+
+    :param students: dict, student name -> (height, weight)
+    :param min_height: float, minimal height
+    :param min_weight: float, minimal weight
+    :return: list of tuples (name, (height, weight)) where height and weight are above the minimum:
+    """"""
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}",,"def filter_data(students, min_height, min_weight):
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students",572,1,573,0.2395347059937194,,2,3,False,Completed with failing tests.,,0.05049567500827834,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",B,Consensus output parse failed; fallback to best pass count.,0.47751596570014954,1.0,1.0,0.5897435897435898,0.85,0.07,0.06,0.02,2.0,0.5476834426399989,False,below_threshold_skip_las,gate_score=0.547683 < threshold=2.000000,0.0039613209664821625,68,0,68,0.0021476069814525545,0.0039613209664821625,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,2,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:36.452671+00:00,train,722,filter_data,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Selected code:
+def filter_data(students, min_height, min_weight):
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    """"""
+    Filter students that have height and weight above the minimum.
+
+    :param students: A dictionary of students where the key is the name and the value is a tuple (height, weight)
+    :param min_height: Minimum height allowed
+    :param min_weight: Minimum weight allowed
+    :return: A dictionary of filtered students
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    """"""
+    Filter students that have height and weight above the minimum.
+
+    :param students: A dictionary of students where the key is the name and the value is a tuple (height, weight)
+    :param min_height: Minimum height allowed
+    :param min_weight: Minimum weight allowed
+    :return: A dictionary of filtered students
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students",269,135,404,2.382691632024944,,2,3,False,Completed with failing tests.,,0.053710672014858574,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4830436110496521,1.0,1.0,0.46153846153846156,0.85,0.07,0.06,0.02,2.0,0.5498178386229736,False,below_threshold_skip_las,gate_score=0.549818 < threshold=2.000000,0.009298005024902523,140,0,140,0.007452973979525268,0.009298005024902523,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,2,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:39.550524+00:00,train,722,filter_data,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Current code:
+def filter_data(students, min_height, min_weight):
+    """"""
+    Filter students that have height and weight above the minimum.
+
+    :param students: A dictionary of students where the key is the name and the value is a tuple (height, weight)
+    :param min_height: Minimum height allowed
+    :param min_weight: Minimum weight allowed
+    :return: A dictionary of filtered students
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+
+Return only one Python code block.","```python
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as a dictionary with a student's name as a key and a tuple (student_height, student_weight) as a value.
+    Filter students that have height and weight above the minimum.
+
+    :param students: A dictionary where the key is a name and the value is a tuple (height, weight)
+    :param min_height: Minimum height allowed
+    :param min_weight: Minimum weight allowed
+    :return: A dictionary of filtered students
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as a dictionary with a student's name as a key and a tuple (student_height, student_weight) as a value.
+    Filter students that have height and weight above the minimum.
+
+    :param students: A dictionary where the key is a name and the value is a tuple (height, weight)
+    :param min_height: Minimum height allowed
+    :param min_weight: Minimum weight allowed
+    :return: A dictionary of filtered students
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students",349,163,512,3.0296816519694403,,2,3,False,Completed with failing tests.,,0.058576015988364816,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47911134362220764,1.0,1.0,0.5384615384615384,0.85,0.07,0.06,0.02,2.0,0.5480138728481073,False,below_threshold_skip_las,gate_score=0.548014 < threshold=2.000000,0.0066327680251561105,171,0,171,0.00464526197174564,0.0066327680251561105,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,22.243066407972947,3,2,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:39.611553+00:00,train,722,filter_data,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 2, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as a dictionary with a student's name as a key and a tuple (student_height, student_weight) as a value.
+    Filter students that have height and weight above the minimum.
+
+    :param students: A dictionary where the key is a name and the value is a tuple (height, weight)
+    :param min_height: Minimum height allowed
+    :param min_weight: Minimum weight allowed
+    :return: A dictionary of filtered students
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students",0,0,0,0.053959126002155244,,2,3,False,Completed with failing tests.,,0.053959126002155244,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,22.243066407972947,3,2,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:02:41.229122+00:00,train,722,filter_data,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: filter_data
+
+Problem:
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+
+Function stub:
+def filter_data(students,h,w):
+    """"""The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.""""""
+    pass
+
+
+Code to fix:
+def filter_data(students, min_height, min_weight):
+    """"""
+    The input is given as a dictionary with a student's name as a key and a tuple (student_height, student_weight) as a value.
+    Filter students that have height and weight above the minimum.
+
+    :param students: A dictionary where the key is a name and the value is a tuple (height, weight)
+    :param min_height: Minimum height allowed
+    :param min_weight: Minimum weight allowed
+    :return: A dictionary of filtered students
+    """"""
+    filtered_students = {}
+    for name, (height, weight) in students.items():
+        if height > min_height and weight > min_weight:
+            filtered_students[name] = (height, weight)
+    return filtered_students
+
+Official test examples:
+1. assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}
+2. assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}
+3. assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 2/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def filter_students(students, min_height, min_weight):
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height >= min_height and weight >= min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students
+```","def filter_data(students, min_height, min_weight):
+    filtered_students = []
+    for name, (height, weight) in students.items():
+        if height >= min_height and weight >= min_weight:
+            filtered_students.append((name, (height, weight)))
+    return filtered_students",767,64,831,1.5502880610292777,,0,3,False,Completed with failing tests.,,0.06676181498914957,"Test #1: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}
+Test #2: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}
+Test #3: AssertionError |  | assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}","[{""index"": 0, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.9,67)=={'Cierra Vega': (6.2, 70),'Kierra Gentry': (6.0, 68)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},5.7,64)=={'Cierra Vega': (6.2, 70),'Alden Cantrell': (5.9, 65),'Kierra Gentry': (6.0, 68),'Pierre Cox': (5.8, 66)}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,22.243066407972947,3,0,3,False

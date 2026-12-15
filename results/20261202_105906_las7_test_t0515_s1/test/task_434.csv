@@ -1,0 +1,117 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:15:19.034530+00:00,test,434,text_match_one,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: text_match_one
+
+Problem:
+Write a function that matches a string that has an a followed by one or more b's.
+
+Function stub:
+def text_match_one(text):
+    """"""Write a function that matches a string that has an a followed by one or more b's.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def text_match_one(text):
+    patterns = 'ab+'
+    if re.search(patterns, text):
+        return True
+    return False
+```","import re
+
+def text_match_one(text):
+    patterns = 'ab+'
+    if re.search(patterns, text):
+        return True
+    return False",142,38,180,0.2590485350228846,,1,1,True,All tests passed.,,0.05672469700220972,All tests passed.,[],,,0.6898409724235535,1.0,1.0,0.6914498141263941,0.85,0.07,0.06,0.02,0.515,0.7301938228425483,True,passed_threshold_call_las,gate_score=0.730194 >= threshold=0.515000,0.005058720998931676,34,0,34,0.003405265975743532,0.005058720998931676,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+import re
+
+def text_match_one(text):
+    patterns = 'ab+'
+    if re.search(patterns, text):
+        return True
+    return False
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.17172094399575144,302,7,309,0.17172094399575144,302,7,,test,True,testing,debate_initial,0.873997000977397,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:15:19.275960+00:00,test,434,text_match_one,2,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","import re
+
+def text_match_one(text):
+    patterns = 'ab+'
+    if re.search(patterns, text):
+        return True
+    return False",0,0,0,0.06432291801320389,,1,1,True,All tests passed.,,0.06432291801320389,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,0.873997000977397,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:15:19.592254+00:00,test,434,text_match_one,3,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: text_match_one
+
+Problem:
+Write a function that matches a string that has an a followed by one or more b's.
+
+Function stub:
+def text_match_one(text):
+    """"""Write a function that matches a string that has an a followed by one or more b's.""""""
+    pass
+
+
+Code to fix:
+import re
+
+def text_match_one(text):
+    patterns = 'ab+'
+    if re.search(patterns, text):
+        return True
+    return False
+
+Official test examples:
+1. assert text_match_one(""ac"")==False
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+import re
+
+def text_match_one(text):
+    patterns = 'ab+'
+    if re.search(patterns, text):
+        return True
+    return False
+```","import re
+
+def text_match_one(text):
+    patterns = 'ab+'
+    if re.search(patterns, text):
+        return True
+    return False",244,38,282,0.2620843939948827,,1,1,True,All tests passed.,,0.0540015299920924,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,0.873997000977397,1,3,3,True

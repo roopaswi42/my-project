@@ -1,0 +1,239 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:43.374831+00:00,test,393,max_length_list,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_length_list
+
+Problem:
+Write a function to find the list with maximum length.
+
+Function stub:
+def max_length_list(input_list):
+    """"""Write a function to find the list with maximum length.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list
+```","def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list",127,59,186,0.3870093019795604,,0,1,False,Completed with failing tests.,,0.06456547701964155,"Test #1: AssertionError |  | assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])","[{""index"": 0, ""test_case"": ""assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5346630215644836,1.0,1.0,0.6757990867579908,0.85,0.07,0.06,0.02,0.515,0.5979795500649709,True,passed_threshold_call_las,gate_score=0.597980 >= threshold=0.515000,0.0051498880493454635,62,0,62,0.003379478002898395,0.0051498880493454635,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23661223094677553,323,8,331,0.23661223094677553,323,8,,,False,,,2.3958105480414815,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:43.826851+00:00,test,393,max_length_list,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_length_list
+
+Problem:
+Write a function to find the list with maximum length.
+
+Function stub:
+def max_length_list(input_list):
+    """"""Write a function to find the list with maximum length.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_length_list(input_list):
+    return max(input_list, key=len)
+```","def max_length_list(input_list):
+    return max(input_list, key=len)",127,21,148,0.14505395095329732,,0,1,False,Completed with failing tests.,,0.06485402199905366,"Test #1: AssertionError |  | assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])","[{""index"": 0, ""test_case"": ""assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6621249914169312,1.0,0.3333333333333333,0.45098039215686275,0.85,0.07,0.06,0.02,0.515,0.6551591838808621,True,passed_threshold_call_las,gate_score=0.655159 >= threshold=0.515000,0.005429369048215449,25,0,25,0.0036550029763020575,0.005429369048215449,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_length_list(input_list):
+    return max(input_list, key=len)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2609452640172094,285,8,293,0.2609452640172094,285,8,,,False,,,2.3958105480414815,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:44.538722+00:00,test,393,max_length_list,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_length_list
+
+Problem:
+Write a function to find the list with maximum length.
+
+Function stub:
+def max_length_list(input_list):
+    """"""Write a function to find the list with maximum length.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list
+```","def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list",127,59,186,0.3791014539892785,,0,1,False,Completed with failing tests.,,0.06594081094954163,"Test #1: AssertionError |  | assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])","[{""index"": 0, ""test_case"": ""assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5346630215644836,1.0,0.5555555555555555,0.5125,0.85,0.07,0.06,0.02,0.515,0.5636024572187001,True,passed_threshold_call_las,gate_score=0.563602 >= threshold=0.515000,0.005225492001045495,62,0,62,0.003450874995905906,0.005225492001045495,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21184558497043326,323,7,330,0.21184558497043326,323,7,,test,True,testing,debate_initial,2.3958105480414815,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:44.821576+00:00,test,393,max_length_list,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list",0,0,0,0.06539841403719038,,0,1,False,Completed with failing tests.,,0.06539841403719038,"Test #1: AssertionError |  | assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])","[{""index"": 0, ""test_case"": ""assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,2.3958105480414815,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:45.318454+00:00,test,393,max_length_list,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: max_length_list
+
+Problem:
+Write a function to find the list with maximum length.
+
+Function stub:
+def max_length_list(input_list):
+    """"""Write a function to find the list with maximum length.""""""
+    pass
+
+
+Code to fix:
+def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return max_list
+
+Official test examples:
+1. assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return (max_length, max_list)
+```","def max_length_list(input_list):
+    max_list = None
+    max_length = 0
+    for lst in input_list:
+        if len(lst) > max_length:
+            max_length = len(lst)
+            max_list = lst
+    return (max_length, max_list)",321,63,384,0.4316404309938662,,1,1,True,All tests passed.,,0.06503392400918528,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,2.3958105480414815,1,3,3,True

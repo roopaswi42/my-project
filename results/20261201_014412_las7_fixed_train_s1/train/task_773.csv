@@ -1,0 +1,782 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:51.884709+00:00,train,773,occurance_substring,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    if positions:
+        return positions
+    else:
+        return None
+```","def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    if positions:
+        return positions
+    else:
+        return None",158,83,241,0.6390083119622432,,1,4,False,Completed with failing tests.,,0.056917160050943494,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48429805040359497,1.0,1.0,0.6569767441860465,0.85,0.07,0.06,0.02,2.0,0.5547928777267765,False,below_threshold_skip_las,gate_score=0.554793 < threshold=2.000000,0.005403087008744478,78,0,78,0.003550563007593155,0.005403087008744478,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:52.653139+00:00,train,773,occurance_substring,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    n, m = len(text), len(pattern)
+    result = []
+    
+    for i in range(n - m + 1):
+        if text[i:i + m] == pattern:
+            result.append((i, i + m))
+    
+    if not result:
+        return None
+    else:
+        return result
+```","def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    n, m = len(text), len(pattern)
+    result = []
+    
+    for i in range(n - m + 1):
+        if text[i:i + m] == pattern:
+            result.append((i, i + m))
+    
+    if not result:
+        return None
+    else:
+        return result",158,92,250,0.7087644600542262,,1,4,False,Completed with failing tests.,,0.053832399018574506,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4858458638191223,1.0,0.7727272727272727,0.622093023255814,0.85,0.07,0.06,0.02,2.0,0.5395017538022794,False,below_threshold_skip_las,gate_score=0.539502 < threshold=2.000000,0.005443346977699548,89,0,89,0.003575531009119004,0.005443346977699548,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:53.943074+00:00,train,773,occurance_substring,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    for i in range(len(text) - len(pattern) + 1):
+        if text[i:i+len(pattern)] == pattern:
+            positions.append(i)
+    
+    if not positions:
+        return None
+    else:
+        return (len(positions), positions)
+
+# Example usage:
+# print(occurance_substring(""testthisandthattest"", ""test""))  # Output: (2, [0, 13])
+# print(occurance_substring(""hello world"", ""world""))         # Output: (1, [6])
+# print(occurance_substring(""no matching"", ""pattern""))       # Output: None
+```","def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    for i in range(len(text) - len(pattern) + 1):
+        if text[i:i+len(pattern)] == pattern:
+            positions.append(i)
+    
+    if not positions:
+        return None
+    else:
+        return (len(positions), positions)
+
+# Example usage:
+# print(occurance_substring(""testthisandthattest"", ""test""))  # Output: (2, [0, 13])
+# print(occurance_substring(""hello world"", ""world""))         # Output: (1, [6])
+# print(occurance_substring(""no matching"", ""pattern""))       # Output: None",158,166,324,1.2249432390090078,,1,4,False,Completed with failing tests.,,0.05920196499209851,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4858626425266266,1.0,0.6012987012987013,0.627906976744186,0.85,0.07,0.06,0.02,2.0,0.5276322947734253,False,below_threshold_skip_las,gate_score=0.527632 < threshold=2.000000,0.005758983024861664,180,0,180,0.003899610019288957,0.005758983024861664,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:56.704285+00:00,train,773,occurance_substring,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Your previous code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    if positions:
+        return positions
+    else:
+        return None
+
+Peer implementations:
+Agent B code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    n, m = len(text), len(pattern)
+    result = []
+    
+    for i in range(n - m + 1):
+        if text[i:i + m] == pattern:
+            result.append((i, i + m))
+    
+    if not result:
+        return None
+    else:
+        return result
+
+Agent C code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    for i in range(len(text) - len(pattern) + 1):
+        if text[i:i+len(pattern)] == pattern:
+            positions.append(i)
+    
+    if not positions:
+        return None
+    else:
+        return (len(positions), positions)
+
+# Example usage:
+# print(occurance_substring(""testthisandthattest"", ""test""))  # Output: (2, [0, 13])
+# print(occurance_substring(""hello world"", ""world""))         # Output: (1, [6])
+# print(occurance_substring(""no matching"", ""pattern""))       # Output: None
+
+Return only one Python code block.","```python
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    length = len(pattern)
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+```
+
+This function checks if both `text` and `pattern` are non-empty. It then iterates through the `text` to find all occurrences of `pattern` and appends their starting positions to the `positions` list. Finally, it returns the list of positions if any are found, or `None` if no occurrences are found.","def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    length = len(pattern)
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None",504,146,650,1.1359218930010684,,1,4,False,Completed with failing tests.,,0.05404121399624273,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48353180289268494,1.0,0.6767676767676768,0.653179190751445,0.85,0.07,0.06,0.02,2.0,0.5314393536475485,False,below_threshold_skip_las,gate_score=0.531439 < threshold=2.000000,0.005637551017571241,75,0,75,0.0038066389970481396,0.005637551017571241,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:56.761877+00:00,train,773,occurance_substring,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Your previous code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    n, m = len(text), len(pattern)
+    result = []
+    
+    for i in range(n - m + 1):
+        if text[i:i + m] == pattern:
+            result.append((i, i + m))
+    
+    if not result:
+        return None
+    else:
+        return result
+
+Peer implementations:
+Agent A code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    if positions:
+        return positions
+    else:
+        return None
+
+Agent C code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    for i in range(len(text) - len(pattern) + 1):
+        if text[i:i+len(pattern)] == pattern:
+            positions.append(i)
+    
+    if not positions:
+        return None
+    else:
+        return (len(positions), positions)
+
+# Example usage:
+# print(occurance_substring(""testthisandthattest"", ""test""))  # Output: (2, [0, 13])
+# print(occurance_substring(""hello world"", ""world""))         # Output: (1, [6])
+# print(occurance_substring(""no matching"", ""pattern""))       # Output: None
+
+Return only one Python code block.","```python
+def occurance_substring(string, pattern):
+    """"""
+    Find the occurrence and position of the substrings within the string. Return None if there is no occurrence.
+    """"""
+    if not pattern or not string:
+        return None
+    
+    positions = []
+    n = len(string)
+    m = len(pattern)
+    
+    for i in range(n - m + 1):
+        if string[i:i + m] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+```","def occurance_substring(string, pattern):
+    """"""
+    Find the occurrence and position of the substrings within the string. Return None if there is no occurrence.
+    """"""
+    if not pattern or not string:
+        return None
+    
+    positions = []
+    n = len(string)
+    m = len(pattern)
+    
+    for i in range(n - m + 1):
+        if string[i:i + m] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None",504,106,610,1.9864337120088749,,1,4,False,Completed with failing tests.,,0.057265584997367114,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4884233772754669,1.0,0.6767676767676768,0.6184971098265896,0.85,0.07,0.06,0.02,2.0,0.534903550254416,False,below_threshold_skip_las,gate_score=0.534904 < threshold=2.000000,0.003107605967670679,107,0,107,0.0018066740012727678,0.003107605967670679,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:56.814429+00:00,train,773,occurance_substring,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Your previous code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    for i in range(len(text) - len(pattern) + 1):
+        if text[i:i+len(pattern)] == pattern:
+            positions.append(i)
+    
+    if not positions:
+        return None
+    else:
+        return (len(positions), positions)
+
+# Example usage:
+# print(occurance_substring(""testthisandthattest"", ""test""))  # Output: (2, [0, 13])
+# print(occurance_substring(""hello world"", ""world""))         # Output: (1, [6])
+# print(occurance_substring(""no matching"", ""pattern""))       # Output: None
+
+Peer implementations:
+Agent A code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    if positions:
+        return positions
+    else:
+        return None
+
+Agent B code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    n, m = len(text), len(pattern)
+    result = []
+    
+    for i in range(n - m + 1):
+        if text[i:i + m] == pattern:
+            result.append((i, i + m))
+    
+    if not result:
+        return None
+    else:
+        return result
+
+Return only one Python code block.","```python
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i + length] == pattern:
+            positions.append((i, i + length - 1))
+    
+    return positions if positions else None
+```","def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i + length] == pattern:
+            positions.append((i, i + length - 1))
+    
+    return positions if positions else None",504,84,588,2.6974802839686163,,1,4,False,Completed with failing tests.,,0.05227714404463768,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48412078619003296,1.0,0.6767676767676768,0.6242774566473989,0.85,0.07,0.06,0.02,2.0,0.5313619547682134,False,below_threshold_skip_las,gate_score=0.531362 < threshold=2.000000,0.002977148978970945,83,0,83,0.0017071139882318676,0.002977148978970945,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:57.343522+00:00,train,773,occurance_substring,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    length = len(pattern)
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+
+Candidate B:
+def occurance_substring(string, pattern):
+    """"""
+    Find the occurrence and position of the substrings within the string. Return None if there is no occurrence.
+    """"""
+    if not pattern or not string:
+        return None
+    
+    positions = []
+    n = len(string)
+    m = len(pattern)
+    
+    for i in range(n - m + 1):
+        if string[i:i + m] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+
+Candidate C:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    positions = []
+    length = len(pattern)
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i + length] == pattern:
+            positions.append((i, i + length - 1))
+    
+    return positions if positions else None
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A correctly implements the logic to find the positions of the pattern in the string and handles the case where the pattern is not found by returning None. Candidate B has several issues, including incorrect variable names and logic errors.""}","def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    length = len(pattern)
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None",414,57,471,0.5169444830389693,,1,4,False,Completed with failing tests.,,0.05404121399624273,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Candidate A correctly implements the logic to find the positions of the pattern in the string and handles the case where the pattern is not found by returning None. Candidate B has several issues, including incorrect variable names and logic errors.",0.48353180289268494,1.0,1.0,0.6395348837209303,0.85,0.07,0.06,0.02,2.0,0.5537927301332009,False,below_threshold_skip_las,gate_score=0.553793 < threshold=2.000000,0.004350328992586583,75,0,75,0.002659860998392105,0.004350328992586583,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:58.211290+00:00,train,773,occurance_substring,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Selected code:
+def occurance_substring(text, pattern):
+    if not pattern or not text:
+        return None
+    
+    length = len(pattern)
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+
+Return only one Python code block.","```python
+def occurance_substring(text, pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a:
+    return None if there is no match.""""""
+    length = len(pattern)
+    if length == 0 or length > len(text):
+        return None
+    
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+```","def occurance_substring(text, pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a:
+    return None if there is no match.""""""
+    length = len(pattern)
+    if length == 0 or length > len(text):
+        return None
+    
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None",227,107,334,0.8024006870109588,,1,4,False,Completed with failing tests.,,0.06082738604163751,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4815845787525177,1.0,1.0,0.5116279069767442,0.85,0.07,0.06,0.02,2.0,0.5495794500791749,False,below_threshold_skip_las,gate_score=0.549579 < threshold=2.000000,0.005510237999260426,113,0,113,0.003688711964059621,0.005510237999260426,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:59.407902+00:00,train,773,occurance_substring,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Current code:
+def occurance_substring(text, pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a:
+    return None if there is no match.""""""
+    length = len(pattern)
+    if length == 0 or length > len(text):
+        return None
+    
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+
+Return only one Python code block.","```python
+def occurance_substring(text, pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string.
+    Return None if there is no match.
+
+    :param text: The main string to search within.
+    :param pattern: The substring to find in the main string.
+    :return: A list of starting positions of the substring if found, otherwise None.
+    """"""
+    length = len(pattern)
+    if length == 0 or length > len(text):
+        return None
+    
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+```","def occurance_substring(text, pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string.
+    Return None if there is no match.
+
+    :param text: The main string to search within.
+    :param pattern: The substring to find in the main string.
+    :return: A list of starting positions of the substring if found, otherwise None.
+    """"""
+    length = len(pattern)
+    if length == 0 or length > len(text):
+        return None
+    
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None",266,154,420,1.1286768789868802,,1,4,False,Completed with failing tests.,,0.062111372011713684,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4840344786643982,1.0,1.0,0.627906976744186,0.85,0.07,0.06,0.02,2.0,0.5539874463996222,False,below_threshold_skip_las,gate_score=0.553987 < threshold=2.000000,0.005701788002625108,161,0,161,0.003858087002299726,0.005701788002625108,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:18:59.469836+00:00,train,773,occurance_substring,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 1, ""tests_total"": 4, ""failures"": [{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def occurance_substring(text, pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string.
+    Return None if there is no match.
+
+    :param text: The main string to search within.
+    :param pattern: The substring to find in the main string.
+    :return: A list of starting positions of the substring if found, otherwise None.
+    """"""
+    length = len(pattern)
+    if length == 0 or length > len(text):
+        return None
+    
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None",0,0,0,0.055808838980738074,,1,4,False,Completed with failing tests.,,0.055808838980738074,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,9.798812285007443,4,1,4,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:00.986911+00:00,train,773,occurance_substring,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: occurance_substring
+
+Problem:
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+Function stub:
+def occurance_substring(text,pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.""""""
+    pass
+
+
+Code to fix:
+def occurance_substring(text, pattern):
+    """"""Write a function to find the occurrence and position of the substrings within a string.
+    Return None if there is no match.
+
+    :param text: The main string to search within.
+    :param pattern: The substring to find in the main string.
+    :return: A list of starting positions of the substring if found, otherwise None.
+    """"""
+    length = len(pattern)
+    if length == 0 or length > len(text):
+        return None
+    
+    positions = []
+    
+    for i in range(len(text) - length + 1):
+        if text[i:i+length] == pattern:
+            positions.append(i)
+    
+    return positions if positions else None
+
+Official test examples:
+1. assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+2. assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+3. assert occurance_substring('python programming,programming language','language')==('language', 31, 39)
+4. assert occurance_substring('c++ programming, c++ language','python')==None
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 1/4
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def occurance(substring, main_string):
+    """"""
+    Find the positions of the substring within the main string.
+    If the substring is found, return a list of starting positions, otherwise return None.
+
+    :param substring: The substring to find within the main string.
+    :param main_string: The main string to search within.
+    :return: A list of starting positions if the substring is found, otherwise None.
+    """"""
+    length = len(substring)
+    if length == 0:
+        return None
+
+    positions = []
+    for i in range(len(main_string) - length + 1):
+        if main_string[i:i+length] == substring:
+            positions.append(i)
+
+    return positions if positions else None
+```
+
+This implementation of `occurance` function correctly finds the positions of a substring within a main string and returns them in a list, or `None` if the substring is not found.","def occurance_substring(substring, main_string):
+    """"""
+    Find the positions of the substring within the main string.
+    If the substring is found, return a list of starting positions, otherwise return None.
+
+    :param substring: The substring to find within the main string.
+    :param main_string: The main string to search within.
+    :return: A list of starting positions if the substring is found, otherwise None.
+    """"""
+    length = len(substring)
+    if length == 0:
+        return None
+
+    positions = []
+    for i in range(len(main_string) - length + 1):
+        if main_string[i:i+length] == substring:
+            positions.append(i)
+
+    return positions if positions else None",506,194,700,1.4589931039954536,,1,4,False,Completed with failing tests.,,0.05754847195930779,"Test #1: AssertionError |  | assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+Test #2: AssertionError |  | assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)
+Test #3: AssertionError |  | assert occurance_substring('python programming,programming language','language')==('language', 31, 39)","[{""index"": 0, ""test_case"": ""assert occurance_substring('python programming, python language','python')==('python', 0, 6)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert occurance_substring('python programming,programming language','programming')==('programming', 7, 18)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert occurance_substring('python programming,programming language','language')==('language', 31, 39)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,9.798812285007443,4,1,4,False

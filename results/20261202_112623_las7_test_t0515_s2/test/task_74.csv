@@ -1,0 +1,903 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:41.219430+00:00,test,74,is_samepatterns,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_samepatterns(colors, patterns):
+    from collections import Counter
+    
+    if not colors or not patterns:
+        return False
+    
+    color_count = Counter(colors)
+    pattern_count = Counter(patterns)
+    
+    if len(pattern_count) != len(color_count):
+        return False
+    
+    for color, count in color_count.items():
+        if count != pattern_count[color]:
+            return False
+    
+    return True
+```","def is_samepatterns(colors, patterns):
+    from collections import Counter
+    
+    if not colors or not patterns:
+        return False
+    
+    color_count = Counter(colors)
+    pattern_count = Counter(patterns)
+    
+    if len(pattern_count) != len(color_count):
+        return False
+    
+    for color, count in color_count.items():
+        if count != pattern_count[color]:
+            return False
+    
+    return True",138,88,226,0.5582116629811935,,0,1,False,Completed with failing tests.,,0.05587264202767983,"Test #1: AssertionError |  | assert is_samepatterns([""red"",""green"",""green""], [""a"", ""b"", ""b""])==True","[{""index"": 0, ""test_case"": ""assert is_samepatterns([\""red\"",\""green\"",\""green\""], [\""a\"", \""b\"", \""b\""])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4308110773563385,1.0,1.0,0.7666666666666667,0.85,0.07,0.06,0.02,0.515,0.5115227490862211,False,below_threshold_skip_las,gate_score=0.511523 < threshold=0.515000,0.004836273961700499,90,0,90,0.003192564006894827,0.004836273961700499,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.486966828000732,1,2,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:41.833528+00:00,test,74,is_samepatterns,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+```","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True",138,88,226,0.5555030580144376,,1,1,True,All tests passed.,,0.05348712403792888,All tests passed.,[],,,0.4616236686706543,1.0,0.3793103448275862,0.6842105263157895,0.85,0.07,0.06,0.02,0.515,0.492616053034303,False,below_threshold_skip_las,gate_score=0.492616 < threshold=0.515000,0.005070466024335474,94,0,94,0.003274468006566167,0.005070466024335474,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:42.391338+00:00,test,74,is_samepatterns,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+```","def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True",138,77,215,0.4916295299772173,,1,1,True,All tests passed.,,0.06086822599172592,All tests passed.,[],,,0.5476807355880737,1.0,0.44588122605363983,0.5384615384615384,0.85,0.07,0.06,0.02,0.515,0.5675095418428482,True,passed_threshold_call_las,gate_score=0.567510 >= threshold=0.515000,0.005273343005683273,80,0,80,0.003498075995594263,0.005273343005683273,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22957391198724508,341,8,349,0.22957391198724508,341,8,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:44.589929+00:00,test,74,is_samepatterns,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Your previous code:
+def is_samepatterns(colors, patterns):
+    from collections import Counter
+    
+    if not colors or not patterns:
+        return False
+    
+    color_count = Counter(colors)
+    pattern_count = Counter(patterns)
+    
+    if len(pattern_count) != len(color_count):
+        return False
+    
+    for color, count in color_count.items():
+        if count != pattern_count[color]:
+            return False
+    
+    return True
+
+Peer implementations:
+Agent B code:
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+
+Agent C code:
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Return only one Python code block.","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True",395,143,538,0.9219183219829574,,1,1,True,All tests passed.,,0.05878950096666813,All tests passed.,[],,,0.3678989112377167,1.0,0.8055555555555557,0.7419354838709677,0.85,0.07,0.06,0.02,0.515,0.4439416731183674,False,below_threshold_skip_las,gate_score=0.443942 < threshold=0.515000,0.005260473000817001,157,0,157,0.003590364009141922,0.005260473000817001,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:44.644522+00:00,test,74,is_samepatterns,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Your previous code:
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+
+Peer implementations:
+Agent A code:
+def is_samepatterns(colors, patterns):
+    from collections import Counter
+    
+    if not colors or not patterns:
+        return False
+    
+    color_count = Counter(colors)
+    pattern_count = Counter(patterns)
+    
+    if len(pattern_count) != len(color_count):
+        return False
+    
+    for color, count in color_count.items():
+        if count != pattern_count[color]:
+            return False
+    
+    return True
+
+Agent C code:
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Return only one Python code block.","def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True","def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True",395,72,467,1.4122587690362707,,1,1,True,All tests passed.,,0.05428988503990695,All tests passed.,[],,,0.5476807355880737,1.0,0.8055555555555557,0.7,0.85,0.07,0.06,0.02,0.515,0.5959175141387516,True,passed_threshold_call_las,gate_score=0.595918 >= threshold=0.515000,0.002679351018741727,80,0,80,0.0015335730277001858,0.002679351018741727,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23158192995470017,344,8,352,0.23158192995470017,344,8,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:44.689094+00:00,test,74,is_samepatterns,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Your previous code:
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Peer implementations:
+Agent A code:
+def is_samepatterns(colors, patterns):
+    from collections import Counter
+    
+    if not colors or not patterns:
+        return False
+    
+    color_count = Counter(colors)
+    pattern_count = Counter(patterns)
+    
+    if len(pattern_count) != len(color_count):
+        return False
+    
+    for color, count in color_count.items():
+        if count != pattern_count[color]:
+            return False
+    
+    return True
+
+Agent B code:
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+
+Return only one Python code block.","def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True","def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True",395,72,467,1.9010064330068417,,1,1,True,All tests passed.,,0.04428479599300772,All tests passed.,[],,,0.5476807355880737,1.0,0.8055555555555557,0.5714285714285714,0.85,0.07,0.06,0.02,0.515,0.593346085567323,True,passed_threshold_call_las,gate_score=0.593346 >= threshold=0.515000,0.0035980360116809607,80,0,80,0.0022789069917052984,0.0035980360116809607,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 6
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2202893309877254,344,8,352,0.2202893309877254,344,8,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:45.453599+00:00,test,74,is_samepatterns,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+
+Candidate B:
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Candidate C:
+def is_samepatterns(colors, patterns):
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    return True
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A correctly checks the sequence based on the patterns provided, including handling the circular nature of pattern 'A' and 'B'.""}","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True",430,40,470,0.3006007489748299,,1,1,True,All tests passed.,,0.05878950096666813,All tests passed.,[],A,"Candidate A correctly checks the sequence based on the patterns provided, including handling the circular nature of pattern 'A' and 'B'.",0.3678989112377167,1.0,1.0,0.6666666666666666,0.85,0.07,0.06,0.02,0.515,0.4560474078853925,False,below_threshold_skip_las,gate_score=0.456047 < threshold=0.515000,0.004058810998685658,157,0,157,0.0025774070527404547,0.004058810998685658,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:46.465060+00:00,test,74,is_samepatterns,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Selected code:
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+
+Return only one Python code block.","```python
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+```","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True",279,148,427,0.953580713015981,,1,1,True,All tests passed.,,0.05363153200596571,All tests passed.,[],,,0.3678989112377167,1.0,1.0,0.6,0.85,0.07,0.06,0.02,0.515,0.4547140745520592,False,below_threshold_skip_las,gate_score=0.454714 < threshold=0.515000,0.005169976968318224,157,0,157,0.0034785870229825377,0.005169976968318224,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:47.751345+00:00,test,74,is_samepatterns,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Current code:
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+
+Return only one Python code block.","```python
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+        elif patterns[i] == 'C':
+            if colors[i] != colors[(i - 1) % n] or colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+```","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+        elif patterns[i] == 'C':
+            if colors[i] != colors[(i - 1) % n] or colors[i] != colors[(i + 1) % n]:
+                return False
+    return True",287,192,479,1.222372911986895,,1,1,True,All tests passed.,,0.05842261802172288,All tests passed.,[],,,0.3376104235649109,1.0,1.0,0.6,0.85,0.07,0.06,0.02,0.515,0.42896886003017426,False,below_threshold_skip_las,gate_score=0.428969 < threshold=0.515000,0.005749239993747324,206,0,206,0.0033871690393425524,0.005749239993747324,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:47.814257+00:00,test,74,is_samepatterns,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+        elif patterns[i] == 'C':
+            if colors[i] != colors[(i - 1) % n] or colors[i] != colors[(i + 1) % n]:
+                return False
+    return True",0,0,0,0.056792300019878894,,1,1,True,All tests passed.,,0.056792300019878894,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,8.486966828000732,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:49.091710+00:00,test,74,is_samepatterns,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: is_samepatterns
+
+Problem:
+Write a function to check whether it follows the sequence given in the patterns array.
+
+Function stub:
+def is_samepatterns(colors, patterns):
+    """"""Write a function to check whether it follows the sequence given in the patterns array.""""""
+    pass
+
+
+Code to fix:
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+        elif patterns[i] == 'C':
+            if colors[i] != colors[(i - 1) % n] or colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+
+Official test examples:
+1. assert is_samepatterns([""red"",""green"",""green""], [""a"", ""b"", ""b""])==True
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+        elif patterns[i] == 'C':
+            if colors[i] != colors[(i - 1) % n] or colors[i] != colors[(i + 1) % n]:
+                return False
+    return True
+```","def is_samepatterns(colors, patterns):
+    n = len(colors)
+    if not colors or not patterns:
+        return False
+    
+    color_map = {}
+    for i, color in enumerate(colors):
+        if color in color_map:
+            if color_map[color] != patterns[i]:
+                return False
+        else:
+            color_map[color] = patterns[i]
+    
+    for i in range(n):
+        if patterns[i] == 'A':
+            if colors[i] != colors[(i - 1) % n]:
+                return False
+        elif patterns[i] == 'B':
+            if colors[i] != colors[(i + 1) % n]:
+                return False
+        elif patterns[i] == 'C':
+            if colors[i] != colors[(i - 1) % n] or colors[i] != colors[(i + 1) % n]:
+                return False
+    return True",408,192,600,1.2194388190400787,,1,1,True,All tests passed.,,0.05776433501159772,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,8.486966828000732,1,1,3,False

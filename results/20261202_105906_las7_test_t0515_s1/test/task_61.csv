@@ -1,0 +1,654 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:35.866027+00:00,test,61,count_Substrings,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j]) if s[j].isdigit() else 0
+            if current_sum + (j - i + 1 - current_sum) == j - i + 1:
+                count += 1
+    return count
+```","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j]) if s[j].isdigit() else 0
+            if current_sum + (j - i + 1 - current_sum) == j - i + 1:
+                count += 1
+    return count",146,119,265,0.7383141360478476,,0,1,False,Completed with failing tests.,,0.05855023197364062,Test #1: AssertionError |  | assert count_Substrings('112112') == 6,"[{""index"": 0, ""test_case"": ""assert count_Substrings('112112') == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3689073324203491,1.0,1.0,0.8461538461538461,0.85,0.07,0.06,0.02,0.515,0.4604943094803737,False,below_threshold_skip_las,gate_score=0.460494 < threshold=0.515000,0.005545384017750621,128,0,128,0.0037326799938455224,0.005545384017750621,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,1,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:36.573473+00:00,test,61,count_Substrings,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(digit) for digit in str(n))
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count
+```","def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(digit) for digit in str(n))
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count",146,102,248,0.6441668429761194,,1,1,True,All tests passed.,,0.0573964020004496,All tests passed.,[],,,0.37813764810562134,1.0,0.6666666666666666,0.6,0.85,0.07,0.06,0.02,0.515,0.44008366755644485,False,below_threshold_skip_las,gate_score=0.440084 < threshold=0.515000,0.004991428984794766,105,0,105,0.0033196869771927595,0.004991428984794766,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:37.202615+00:00,test,61,count_Substrings,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(d) for d in str(n))
+    
+    count = 0
+    for i in range(len(s)):
+        current_sum = 0
+        for j in range(i, len(s)):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+```","def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(d) for d in str(n))
+    
+    count = 0
+    for i in range(len(s)):
+        current_sum = 0
+        for j in range(i, len(s)):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",146,91,237,0.5714567640097812,,1,1,True,All tests passed.,,0.05228124599670991,All tests passed.,[],,,0.37622833251953125,1.0,0.7394444444444445,1.0,0.85,0.07,0.06,0.02,0.515,0.45155519375271264,False,below_threshold_skip_las,gate_score=0.451555 < threshold=0.515000,0.0051603929605335,99,0,99,0.003382541995961219,0.0051603929605335,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:39.163763+00:00,test,61,count_Substrings,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Your previous code:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j]) if s[j].isdigit() else 0
+            if current_sum + (j - i + 1 - current_sum) == j - i + 1:
+                count += 1
+    return count
+
+Peer implementations:
+Agent B code:
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(digit) for digit in str(n))
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count
+
+Agent C code:
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(d) for d in str(n))
+    
+    count = 0
+    for i in range(len(s)):
+        current_sum = 0
+        for j in range(i, len(s)):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Return only one Python code block.","```python
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+```","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",462,97,559,0.6473412120249122,,1,1,True,All tests passed.,,0.055081571044865996,All tests passed.,[],,,0.37930071353912354,1.0,0.9166666666666666,0.7857142857142857,0.85,0.07,0.06,0.02,0.515,0.4622865588892074,False,below_threshold_skip_las,gate_score=0.462287 < threshold=0.515000,0.005268906999845058,103,0,103,0.003510313981678337,0.005268906999845058,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:39.212740+00:00,test,61,count_Substrings,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Your previous code:
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(digit) for digit in str(n))
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count
+
+Peer implementations:
+Agent A code:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j]) if s[j].isdigit() else 0
+            if current_sum + (j - i + 1 - current_sum) == j - i + 1:
+                count += 1
+    return count
+
+Agent C code:
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(d) for d in str(n))
+    
+    count = 0
+    for i in range(len(s)):
+        current_sum = 0
+        for j in range(i, len(s)):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Return only one Python code block.","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count",462,98,560,1.898271273006685,,0,1,False,Completed with failing tests.,,0.048722528968937695,Test #1: TypeError | 'int' object is not iterable | assert count_Substrings('112112') == 6,"[{""index"": 0, ""test_case"": ""assert count_Substrings('112112') == 6"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 11, in count_Substrings\n  File \""<string>\"", line 3, in digit_sum\nTypeError: 'int' object is not iterable\n""}]",,,0.385746031999588,1.0,0.9166666666666666,0.6666666666666666,0.85,0.07,0.06,0.02,0.515,0.4653841271996498,False,below_threshold_skip_las,gate_score=0.465384 < threshold=0.515000,0.0030406860169023275,109,0,109,0.001753674994688481,0.0030406860169023275,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:39.264483+00:00,test,61,count_Substrings,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Your previous code:
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(d) for d in str(n))
+    
+    count = 0
+    for i in range(len(s)):
+        current_sum = 0
+        for j in range(i, len(s)):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Peer implementations:
+Agent A code:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j]) if s[j].isdigit() else 0
+            if current_sum + (j - i + 1 - current_sum) == j - i + 1:
+                count += 1
+    return count
+
+Agent B code:
+def count_Substrings(s):
+    def digit_sum(n):
+        return sum(int(digit) for digit in str(n))
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count
+
+Return only one Python code block.","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",462,92,554,1.2488032729597762,,1,1,True,All tests passed.,,0.05149450001772493,All tests passed.,[],,,0.37930071353912354,1.0,0.9166666666666666,1.0,0.85,0.07,0.06,0.02,0.515,0.46657227317492167,False,below_threshold_skip_las,gate_score=0.466572 < threshold=0.515000,0.0029249119688756764,103,0,103,0.00166081398492679,0.0029249119688756764,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:39.585383+00:00,test,61,count_Substrings,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Candidate B:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        num = 0
+        for j in range(i, n):
+            num = num * 10 + int(s[j])
+            if digit_sum(num) == j - i + 1:
+                count += 1
+    return count
+
+Candidate C:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A and C are identical, while Candidate B incorrectly attempts to treat the substring as a number, which is unnecessary and complicates the implementation.""}","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",433,42,475,0.30929045600350946,,1,1,True,All tests passed.,,0.055081571044865996,All tests passed.,[],A,"Candidate A and C are identical, while Candidate B incorrectly attempts to treat the substring as a number, which is unnecessary and complicates the implementation.",0.37930071353912354,1.0,1.0,1.0,0.85,0.07,0.06,0.02,0.515,0.472405606508255,False,below_threshold_skip_las,gate_score=0.472406 < threshold=0.515000,0.003511856950353831,103,0,103,0.00221329799387604,0.003511856950353831,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:40.267998+00:00,test,61,count_Substrings,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Selected code:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Return only one Python code block.","```python
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+```","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",236,97,333,0.6244142109644599,,1,1,True,All tests passed.,,0.05454013298731297,All tests passed.,[],,,0.37930071353912354,1.0,1.0,1.0,0.85,0.07,0.06,0.02,0.515,0.472405606508255,False,below_threshold_skip_las,gate_score=0.472406 < threshold=0.515000,0.005828670982737094,103,0,103,0.0037664819974452257,0.005828670982737094,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:40.948502+00:00,test,61,count_Substrings,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Current code:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Return only one Python code block.","```python
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+```","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",244,97,341,0.62056270200992,,1,1,True,All tests passed.,,0.0538951110211201,All tests passed.,[],,,0.37930071353912354,1.0,1.0,1.0,0.85,0.07,0.06,0.02,0.515,0.472405606508255,False,below_threshold_skip_las,gate_score=0.472406 < threshold=0.515000,0.005723452020902187,103,0,103,0.003693530976306647,0.005723452020902187,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:41.006356+00:00,test,61,count_Substrings,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",0,0,0,0.051858868973795325,,1,1,True,All tests passed.,,0.051858868973795325,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,6.608840875967871,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T15:59:41.677524+00:00,test,61,count_Substrings,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: count_Substrings
+
+Problem:
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+
+Function stub:
+def count_Substrings(s):
+    """"""Write a python function to count the number of substrings with the sum of digits equal to their length.""""""
+    pass
+
+
+Code to fix:
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+
+Official test examples:
+1. assert count_Substrings('112112') == 6
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count
+```","def count_Substrings(s):
+    def digit_sum(sub):
+        return sum(int(char) for char in sub if char.isdigit())
+    
+    count = 0
+    n = len(s)
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += int(s[j])
+            if current_sum == j - i + 1:
+                count += 1
+    return count",314,97,411,0.6190801160410047,,1,1,True,All tests passed.,,0.05192091298522428,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,6.608840875967871,1,3,3,True

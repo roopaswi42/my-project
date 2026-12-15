@@ -1,0 +1,610 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:20.004507+00:00,test,440,find_adverb_position,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Return only one Python code block.","def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"","def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"",140,84,224,0.5387520279618911,,0,1,False,Completed with failing tests.,,0.05900321702938527,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.46696263551712036,1.0,1.0,0.6591760299625468,0.85,0.07,0.06,0.02,0.515,0.5401017607888032,True,passed_threshold_call_las,gate_score=0.540102 >= threshold=0.515000,0.005424482049420476,99,0,99,0.003670785983558744,0.005424482049420476,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23042698501376435,352,8,360,0.23042698501376435,352,8,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:20.896823+00:00,test,440,find_adverb_position,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly']
+    for i, word in enumerate(text.split()):
+        word = word.lower()
+        if word in adverbs:
+            return i, i+1
+    return -1, -1
+```","import re
+
+def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly']
+    for i, word in enumerate(text.split()):
+        word = word.lower()
+        if word in adverbs:
+            return i, i+1
+    return -1, -1",140,94,234,0.5969680369598791,,0,1,False,Completed with failing tests.,,0.05905710899969563,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48863857984542847,1.0,0.8214285714285714,0.4146341463414634,0.85,0.07,0.06,0.02,0.515,0.5411354757954434,True,passed_threshold_call_las,gate_score=0.541135 >= threshold=0.515000,0.0049514279817231,103,0,103,0.003313547989819199,0.0049514279817231,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+import re
+
+def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly']
+    for i, word in enumerate(text.split()):
+        word = word.lower()
+        if word in adverbs:
+            return i, i+1
+    return -1, -1
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22632956400047988,358,8,366,0.22632956400047988,358,8,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:22.020864+00:00,test,440,find_adverb_position,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Return only one Python code block.","def find_adverb_position(text):
+    import re
+
+    adverbs = re.findall(r'\b(abso)*lu*tely|\bimmediately|\bquickl*y|\bslowl*y|\bquickl*y|\bcautio*nousl*y|\bcautio*niously\b', text, re.IGNORECASE)
+    if adverbs:
+        first_adverb = adverbs[0]
+        start_index = text.find(first_adverb)
+        end_index = start_index + len(first_adverb)
+        return first_adverb, start_index, end_index
+    else:
+        return None, -1, -1","def find_adverb_position(text):
+    import re
+
+    adverbs = re.findall(r'\b(abso)*lu*tely|\bimmediately|\bquickl*y|\bslowl*y|\bquickl*y|\bcautio*nousl*y|\bcautio*niously\b', text, re.IGNORECASE)
+    if adverbs:
+        first_adverb = adverbs[0]
+        start_index = text.find(first_adverb)
+        end_index = start_index + len(first_adverb)
+        return first_adverb, start_index, end_index
+    else:
+        return None, -1, -1",140,131,271,0.8377500009955838,,0,1,False,Completed with failing tests.,,0.054684894043020904,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.393877774477005,1.0,0.3839285714285714,0.4536082474226804,0.85,0.07,0.06,0.02,0.515,0.4307432732539078,False,below_threshold_skip_las,gate_score=0.430743 < threshold=0.515000,0.006570571043994278,171,0,171,0.004047244030516595,0.006570571043994278,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:24.293461+00:00,test,440,find_adverb_position,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Your previous code:
+def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"
+
+Peer implementations:
+Agent B code:
+import re
+
+def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly']
+    for i, word in enumerate(text.split()):
+        word = word.lower()
+        if word in adverbs:
+            return i, i+1
+    return -1, -1
+
+Agent C code:
+def find_adverb_position(text):
+    import re
+
+    adverbs = re.findall(r'\b(abso)*lu*tely|\bimmediately|\bquickl*y|\bslowl*y|\bquickl*y|\bcautio*nousl*y|\bcautio*niously\b', text, re.IGNORECASE)
+    if adverbs:
+        first_adverb = adverbs[0]
+        start_index = text.find(first_adverb)
+        end_index = start_index + len(first_adverb)
+        return first_adverb, start_index, end_index
+    else:
+        return None, -1, -1
+
+Return only one Python code block.","def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"","def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"",462,84,546,0.5692491880035959,,0,1,False,Completed with failing tests.,,0.05350414296844974,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.46696263551712036,1.0,0.5424836601307189,0.6567164179104478,0.85,0.07,0.06,0.02,0.515,0.5080264247569116,False,below_threshold_skip_las,gate_score=0.508026 < threshold=0.515000,0.005142056033946574,99,0,99,0.0034766230382956564,0.005142056033946574,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:24.339362+00:00,test,440,find_adverb_position,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly']
+    for i, word in enumerate(text.split()):
+        word = word.lower()
+        if word in adverbs:
+            return i, i+1
+    return -1, -1
+
+Peer implementations:
+Agent A code:
+def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"
+
+Agent C code:
+def find_adverb_position(text):
+    import re
+
+    adverbs = re.findall(r'\b(abso)*lu*tely|\bimmediately|\bquickl*y|\bslowl*y|\bquickl*y|\bcautio*nousl*y|\bcautio*niously\b', text, re.IGNORECASE)
+    if adverbs:
+        first_adverb = adverbs[0]
+        start_index = text.find(first_adverb)
+        end_index = start_index + len(first_adverb)
+        return first_adverb, start_index, end_index
+    else:
+        return None, -1, -1
+
+Return only one Python code block.","def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'usually', 'hardly', 'seldom', 'rarely', 'frequently']
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, i+1
+    return -1, -1","def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'usually', 'hardly', 'seldom', 'rarely', 'frequently']
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, i+1
+    return -1, -1",462,87,549,2.210121161013376,,0,1,False,Completed with failing tests.,,0.045646029990166426,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.44448235630989075,1.0,0.5424836601307189,0.4112903225806452,0.85,0.07,0.06,0.02,0.515,0.48400966552417035,False,below_threshold_skip_las,gate_score=0.484010 < threshold=0.515000,0.002766953024547547,101,0,101,0.001590839005075395,0.002766953024547547,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:24.394160+00:00,test,440,find_adverb_position,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Your previous code:
+def find_adverb_position(text):
+    import re
+
+    adverbs = re.findall(r'\b(abso)*lu*tely|\bimmediately|\bquickl*y|\bslowl*y|\bquickl*y|\bcautio*nousl*y|\bcautio*niously\b', text, re.IGNORECASE)
+    if adverbs:
+        first_adverb = adverbs[0]
+        start_index = text.find(first_adverb)
+        end_index = start_index + len(first_adverb)
+        return first_adverb, start_index, end_index
+    else:
+        return None, -1, -1
+
+Peer implementations:
+Agent A code:
+def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"
+
+Agent B code:
+import re
+
+def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly']
+    for i, word in enumerate(text.split()):
+        word = word.lower()
+        if word in adverbs:
+            return i, i+1
+    return -1, -1
+
+Return only one Python code block.","def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'abso*lutely', 'immediately', 'quickl*y', 'slowl*y', 'cautio*nously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1","def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'abso*lutely', 'immediately', 'quickl*y', 'slowl*y', 'cautio*nously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1",462,161,623,1.6159933870076202,,0,1,False,Completed with failing tests.,,0.0545762800029479,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.37356433272361755,1.0,0.5424836601307189,0.4489795918367347,0.85,0.07,0.06,0.02,0.515,0.42448313086095996,False,below_threshold_skip_las,gate_score=0.424483 < threshold=0.515000,0.0031734960502944887,193,0,193,0.0019857549923472106,0.0031734960502944887,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:24.700381+00:00,test,440,find_adverb_position,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def find_adverb_position(text):
+    adverbs = [""always"", ""often"", ""sometimes"", ""never"", ""occasionally"", ""usually"", ""hardly"", ""seldom"", ""rarely"", ""frequently""]
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, word
+    return -1, """"
+
+Candidate B:
+def find_adverb_position(text):
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'usually', 'hardly', 'seldom', 'rarely', 'frequently']
+    words = text.split()
+    for i, word in enumerate(words):
+        if word.lower() in adverbs:
+            return i, i+1
+    return -1, -1
+
+Candidate C:
+def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'abso*lutely', 'immediately', 'quickl*y', 'slowl*y', 'cautio*nously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""C"", ""reason"": ""Candidate C uses regular expressions for more flexibility and can handle a wider range of adverb variations, making it more robust.""}","def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'abso*lutely', 'immediately', 'quickl*y', 'slowl*y', 'cautio*nously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1",476,37,513,0.2946724999928847,,0,1,False,Completed with failing tests.,,0.0545762800029479,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",C,"Candidate C uses regular expressions for more flexibility and can handle a wider range of adverb variations, making it more robust.",0.37356433272361755,1.0,1.0,0.43243243243243246,0.85,0.07,0.06,0.02,0.515,0.4561783314637236,False,below_threshold_skip_las,gate_score=0.456178 < threshold=0.515000,0.0047343409969471395,193,0,193,0.0029832999571226537,0.0047343409969471395,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:25.808312+00:00,test,440,find_adverb_position,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Selected code:
+def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'abso*lutely', 'immediately', 'quickl*y', 'slowl*y', 'cautio*nously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1
+
+Return only one Python code block.","```python
+def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1
+```","def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1",299,160,459,1.0442891159909777,,0,1,False,Completed with failing tests.,,0.05866958404658362,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3773680031299591,1.0,1.0,0.4444444444444444,0.85,0.07,0.06,0.02,0.515,0.45965169154935415,False,below_threshold_skip_las,gate_score=0.459652 < threshold=0.515000,0.005499194958247244,177,0,177,0.003831328998785466,0.005499194958247244,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:26.911271+00:00,test,440,find_adverb_position,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Current code:
+def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1
+
+Return only one Python code block.","```python
+def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1
+```","def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1",301,160,461,1.0370092859957367,,0,1,False,Completed with failing tests.,,0.06010466901352629,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3773680031299591,1.0,1.0,0.4411764705882353,0.85,0.07,0.06,0.02,0.515,0.45958633207223,False,below_threshold_skip_las,gate_score=0.459586 < threshold=0.515000,0.005736081977374852,177,0,177,0.004065282002557069,0.005736081977374852,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:26.972280+00:00,test,440,find_adverb_position,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1",0,0,0,0.05486340302741155,,0,1,False,Completed with failing tests.,,0.05486340302741155,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,8.666479651001282,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:28.072520+00:00,test,440,find_adverb_position,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: find_adverb_position
+
+Problem:
+Write a function to find the first adverb and their positions in a given sentence.
+
+Function stub:
+def find_adverb_position(text):
+    """"""Write a function to find the first adverb and their positions in a given sentence.""""""
+    pass
+
+
+Code to fix:
+def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1
+
+Official test examples:
+1. assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1
+```","def find_adverb_position(text):
+    import re
+
+    adverbs = ['always', 'often', 'sometimes', 'never', 'occasionally', 'rarely', 'seldom', 'usually', 'hardly', 'nearly', 'absolutely', 'immediately', 'quickly', 'slowly', 'cautiously']
+    match = re.search(r'\b(' + '|'.join(adverbs) + r')\b', text, re.IGNORECASE)
+    if match:
+        adverb = match.group(0)
+        start_index = match.start()
+        end_index = start_index + len(adverb)
+        return adverb, start_index, end_index
+    else:
+        return None, -1, -1",407,160,567,1.0455418259953149,,0,1,False,Completed with failing tests.,,0.054389568977057934,"Test #1: AssertionError |  | assert find_adverb_position(""clearly!! we can see the sky"")==(0, 7, 'clearly')","[{""index"": 0, ""test_case"": ""assert find_adverb_position(\""clearly!! we can see the sky\"")==(0, 7, 'clearly')"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,8.666479651001282,1,0,3,False

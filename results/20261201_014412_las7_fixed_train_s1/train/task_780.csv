@@ -1,0 +1,566 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:42.976235+00:00,train,780,find_combinations,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list):
+    """"""
+    Write a function to find the combinations of sums with tuples in the given tuple list.
+    """"""
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    """"""
+    Write a function to find the combinations of sums with tuples in the given tuple list.
+    """"""
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result",182,102,284,0.7838240719866008,,0,3,False,Completed with failing tests.,,0.06122130999574438,"Test #1: AssertionError |  | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: AssertionError |  | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: AssertionError |  | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4931018352508545,1.0,1.0,0.6467391304347826,0.85,0.07,0.06,0.02,2.0,0.5620713425719219,False,below_threshold_skip_las,gate_score=0.562071 < threshold=2.000000,0.005679422989487648,112,0,112,0.003845738945528865,0.005679422989487648,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:43.670335+00:00,train,780,find_combinations,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result",182,80,262,0.6313890379969962,,0,3,False,Completed with failing tests.,,0.05663578602252528,"Test #1: AssertionError |  | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: AssertionError |  | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: AssertionError |  | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4899406433105469,1.0,0.6176470588235294,0.6086956521739131,0.85,0.07,0.06,0.02,2.0,0.5318587539750902,False,below_threshold_skip_las,gate_score=0.531859 < threshold=2.000000,0.005514614982530475,87,0,87,0.0036893129581585526,0.005514614982530475,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:44.360145+00:00,train,780,find_combinations,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result",182,80,262,0.6277532459935173,,0,3,False,Completed with failing tests.,,0.056080969981849194,"Test #1: AssertionError |  | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: AssertionError |  | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: AssertionError |  | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4899406433105469,1.0,0.7450980392156863,0.6141304347826086,0.85,0.07,0.06,0.02,2.0,0.540889018254715,False,below_threshold_skip_las,gate_score=0.540889 < threshold=2.000000,0.0060313839931041,87,0,87,0.00405967200640589,0.0060313839931041,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:46.330775+00:00,train,780,find_combinations,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Your previous code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    """"""
+    Write a function to find the combinations of sums with tuples in the given tuple list.
+    """"""
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Peer implementations:
+Agent B code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Agent C code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for x in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, x):
+            if sum(x[1] for x in combo) == sum(x[0] for x in combo):
+                result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for x in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, x):
+            if sum(x[1] for x in combo) == sum(x[0] for x in combo):
+                result.append(combo)
+    return result",448,80,528,0.6619853219599463,,0,3,False,Completed with failing tests.,,0.06220028700772673,"Test #1: AssertionError |  | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: AssertionError |  | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: AssertionError |  | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4898601174354553,1.0,0.9682539682539683,0.6432432432432432,0.85,0.07,0.06,0.02,2.0,0.5570237424627795,False,below_threshold_skip_las,gate_score=0.557024 < threshold=2.000000,0.005568997003138065,87,0,87,0.0037350219790823758,0.005568997003138065,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:46.384501+00:00,train,780,find_combinations,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Your previous code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Peer implementations:
+Agent A code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    """"""
+    Write a function to find the combinations of sums with tuples in the given tuple list.
+    """"""
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Agent C code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[1] for x in combo) > 0:
+                result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[1] for x in combo) > 0:
+                result.append(combo)
+    return result",448,73,521,1.269766955054365,,0,3,False,Completed with failing tests.,,0.053477253997698426,"Test #1: AssertionError |  | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: AssertionError |  | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: AssertionError |  | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4930504262447357,1.0,0.9682539682539683,0.6054054054054054,0.85,0.07,0.06,0.02,2.0,0.5589787481939112,False,below_threshold_skip_las,gate_score=0.558979 < threshold=2.000000,0.0030443399446085095,76,0,76,0.0017455220222473145,0.0030443399446085095,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:46.436448+00:00,train,780,find_combinations,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Your previous code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Peer implementations:
+Agent A code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    """"""
+    Write a function to find the combinations of sums with tuples in the given tuple list.
+    """"""
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Agent B code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) == sum(x[1] for x in combo):
+                result.append(combo)
+    return result
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[1] for x in combo) > 0:
+                result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[1] for x in combo) > 0:
+                result.append(combo)
+    return result",448,73,521,1.898557754990179,,0,3,False,Completed with failing tests.,,0.05166791600640863,"Test #1: AssertionError |  | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: AssertionError |  | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: AssertionError |  | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4930504262447357,1.0,0.9682539682539683,0.6108108108108108,0.85,0.07,0.06,0.02,2.0,0.5590868563020194,False,below_threshold_skip_las,gate_score=0.559087 < threshold=2.000000,0.0029250700026750565,76,0,76,0.0016519110067747533,0.0029250700026750565,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:47.122188+00:00,train,780,find_combinations,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for x in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, x):
+            if sum(x[1] for x in combo) == sum(x[0] for x in combo):
+                result.append(combo)
+    return result
+
+Candidate B:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[1] for x in combo) > 0:
+                result.append(combo)
+    return result
+
+Candidate C:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[1] for x in combo) > 0:
+                result.append(combo)
+    return result
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","```json
+{
+  ""selected_candidate"": 2,
+  ""reason"": ""This implementation uses Python's itertools.combinations to find all possible combinations of the given list of tuples. It then checks each combination to see if the sum of the elements in the combination equals the target sum. The implementation is clear, concise, and leverages Python's standard library for efficient combination generation.""
+}
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for x in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, x):
+            if sum(x[1] for x in combo) == sum(x[0] for x in combo):
+                result.append(combo)
+    return result",398,80,478,0.6739007779979147,,0,3,False,Completed with failing tests.,,0.06220028700772673,"Test #1: AssertionError |  | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: AssertionError |  | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: AssertionError |  | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"This implementation uses Python's itertools.combinations to find all possible combinations of the given list of tuples. It then checks each combination to see if the sum of the elements in the combination equals the target sum. The implementation is clear, concise, and leverages Python's standard library for efficient combination generation. | Consensus output parse failed; fallback to best pass count.",0.4898601174354553,1.0,1.0,0.6304347826086957,0.85,0.07,0.06,0.02,2.0,0.558989795472311,False,below_threshold_skip_las,gate_score=0.558990 < threshold=2.000000,0.003930376027710736,87,0,87,0.0024705050163902342,0.003930376027710736,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:47.817103+00:00,train,780,find_combinations,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Selected code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for x in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, x):
+            if sum(x[1] for x in combo) == sum(x[0] for x in combo):
+                result.append(combo)
+    return result
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) in map(sum, combinations(test_list, r-1)):
+                continue
+            result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) in map(sum, combinations(test_list, r-1)):
+                continue
+            result.append(combo)
+    return result",255,84,339,0.6376640800153837,,0,3,False,Completed with failing tests.,,0.05316721700364724,"Test #1: TypeError | unsupported operand type(s) for +: 'int' and 'tuple' | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: TypeError | unsupported operand type(s) for +: 'int' and 'tuple' | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: TypeError | unsupported operand type(s) for +: 'int' and 'tuple' | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""TypeError"", ""error_message"": ""unsupported operand type(s) for +: 'int' and 'tuple'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 7, in find_combinations\nTypeError: unsupported operand type(s) for +: 'int' and 'tuple'\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""TypeError"", ""error_message"": ""unsupported operand type(s) for +: 'int' and 'tuple'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 7, in find_combinations\nTypeError: unsupported operand type(s) for +: 'int' and 'tuple'\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""TypeError"", ""error_message"": ""unsupported operand type(s) for +: 'int' and 'tuple'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 7, in find_combinations\nTypeError: unsupported operand type(s) for +: 'int' and 'tuple'\n""}]",,,0.49161309003829956,1.0,1.0,0.5108695652173914,0.85,0.07,0.06,0.02,2.0,0.5580885178369025,False,below_threshold_skip_las,gate_score=0.558089 < threshold=2.000000,0.005621817021165043,91,0,91,0.0037887030048295856,0.005621817021165043,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:48.417951+00:00,train,780,find_combinations,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Current code:
+from itertools import combinations
+
+def find_combinations(test_list):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(x[0] for x in combo) in map(sum, combinations(test_list, r-1)):
+                continue
+            result.append(combo)
+    return result
+
+Return only one Python code block.","```python
+from itertools import combinations
+
+def find_combinations(test_list, sum_val):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(combo) == sum_val:
+                result.append(combo)
+    return result
+```","from itertools import combinations
+
+def find_combinations(test_list, sum_val):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(combo) == sum_val:
+                result.append(combo)
+    return result",267,70,337,0.5388709180406295,,0,3,False,Completed with failing tests.,,0.0560437940293923,"Test #1: TypeError | find_combinations() missing 1 required positional argument: 'sum_val' | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: TypeError | find_combinations() missing 1 required positional argument: 'sum_val' | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: TypeError | find_combinations() missing 1 required positional argument: 'sum_val' | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}]",,,0.49091285467147827,1.0,1.0,0.6195652173913043,0.85,0.07,0.06,0.02,2.0,0.5596672308185826,False,below_threshold_skip_las,gate_score=0.559667 < threshold=2.000000,0.005683079012669623,76,0,76,0.0038973360206000507,0.005683079012669623,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:19:48.476329+00:00,train,780,find_combinations,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}]}","from itertools import combinations
+
+def find_combinations(test_list, sum_val):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(combo) == sum_val:
+                result.append(combo)
+    return result",0,0,0,0.05220455501694232,,0,3,False,Completed with failing tests.,,0.05220455501694232,"Test #1: TypeError | find_combinations() missing 1 required positional argument: 'sum_val' | assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+Test #2: TypeError | find_combinations() missing 1 required positional argument: 'sum_val' | assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+Test #3: TypeError | find_combinations() missing 1 required positional argument: 'sum_val' | assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]","[{""index"": 0, ""test_case"": ""assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}, {""index"": 1, ""test_case"": ""assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}, {""index"": 2, ""test_case"": ""assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]"", ""error_type"": ""TypeError"", ""error_message"": ""find_combinations() missing 1 required positional argument: 'sum_val'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: find_combinations() missing 1 required positional argument: 'sum_val'\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,21.00290199596202,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:20:03.133490+00:00,train,780,find_combinations,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: find_combinations
+
+Problem:
+Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+
+Function stub:
+def find_combinations(test_list):
+    """"""Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/""""""
+    pass
+
+
+Code to fix:
+from itertools import combinations
+
+def find_combinations(test_list, sum_val):
+    result = []
+    for r in range(1, len(test_list) + 1):
+        for combo in combinations(test_list, r):
+            if sum(combo) == sum_val:
+                result.append(combo)
+    return result
+
+Official test examples:
+1. assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+2. assert find_combinations([(3, 5), (7, 8), (6, 2), (7, 11)]) == [(10, 13), (9, 7), (10, 16), (13, 10), (14, 19), (13, 13)]
+3. assert find_combinations([(4, 6), (8, 9), (7, 3), (8, 12)]) == [(12, 15), (11, 9), (12, 18), (15, 12), (16, 21), (15, 15)]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: TypeError: find_combinations() missing 1 required positional argument: 'sum_val'
+- Test #2: TypeError: find_combinations() missing 1 required positional argument: 'sum_val'
+- Test #3: TypeError: find_combinations() missing 1 required positional argument: 'sum_val'
+
+Return only one Python code block.",", (11, 20)12, 11)12, 20), (13, 11)13, 20), (14, 11)14, 20)12, 13, 14), (15, 11)15, 20), (16, 11)16, 20), (17, 11)17, 20), (18, 11)18, 20), (19, 11)19, 20), (20, 11)20, 20)12, 13, 14, 15, 16, 17, 18, 19, 20), (21, 11)21, 20), (22, 11)22, 20), (23, 11)23, 20), (24, 11)24, 20), (25, 11)25, 20), (26, 11)26, 20), (27, 11)27, 20), (28, 11)28, 20), (29, 11)29, 20), (30, 11)30, 20)]11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), (31, 11)31, 20), (32, 11)32, 20), (33, 11)33, 20), (34, 11)34, 20), (35, 11)35, 20), (36, 11)36, 20), (37, 11)37, 20), (38, 11)38, 20), (39, 11)39, 20), (40, 11)40, 20), (41, 11)41, 20), (42, 11)42, 20), (43, 11)43, 20), (44, 11)44, 20), (45, 11)45, 20), (46, 11)46, 20), (47, 11)47, 20), (48, 11)48, 20), (49, 11)49, 20), (50, 11)50, 20)]12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (13, 12)13, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (14, 12)14, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (15, 12)15, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (16, 12)16, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (17, 12)17, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (18, 12)18, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (19, 12)19, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, ",", (11, 20)12, 11)12, 20), (13, 11)13, 20), (14, 11)14, 20)12, 13, 14), (15, 11)15, 20), (16, 11)16, 20), (17, 11)17, 20), (18, 11)18, 20), (19, 11)19, 20), (20, 11)20, 20)12, 13, 14, 15, 16, 17, 18, 19, 20), (21, 11)21, 20), (22, 11)22, 20), (23, 11)23, 20), (24, 11)24, 20), (25, 11)25, 20), (26, 11)26, 20), (27, 11)27, 20), (28, 11)28, 20), (29, 11)29, 20), (30, 11)30, 20)]11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), (31, 11)31, 20), (32, 11)32, 20), (33, 11)33, 20), (34, 11)34, 20), (35, 11)35, 20), (36, 11)36, 20), (37, 11)37, 20), (38, 11)38, 20), (39, 11)39, 20), (40, 11)40, 20), (41, 11)41, 20), (42, 11)42, 20), (43, 11)43, 20), (44, 11)44, 20), (45, 11)45, 20), (46, 11)46, 20), (47, 11)47, 20), (48, 11)48, 20), (49, 11)49, 20), (50, 11)50, 20)]12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (13, 12)13, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (14, 12)14, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (15, 12)15, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (16, 12)16, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (17, 12)17, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (18, 12)18, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (19, 12)19, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,",622,2048,2670,14.594539294950664,,0,3,False,Compilation failed.,"Syntax error: unmatched ')' (<unknown>, line 1)",0.06235163501696661,"Syntax error: unmatched ')' (<unknown>, line 1)
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 795, in _evaluate_code_worker
+    ast.parse(code)
+  File ""/usr/lib/python3.12/ast.py"", line 52, in parse
+    return compile(source, filename, mode, flags,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""<unknown>"", line 1
+    , (11, 20)12, 11)12, 20), (13, 11)13, 20), (14, 11)14, 20)12, 13, 14), (15, 11)15, 20), (16, 11)16, 20), (17, 11)17, 20), (18, 11)18, 20), (19, 11)19, 20), (20, 11)20, 20)12, 13, 14, 15, 16, 17, 18, 19, 20), (21, 11)21, 20), (22, 11)22, 20), (23, 11)23, 20), (24, 11)24, 20), (25, 11)25, 20), (26, 11)26, 20), (27, 11)27, 20), (28, 11)28, 20), (29, 11)29, 20), (30, 11)30, 20)]11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), (31, 11)31, 20), (32, 11)32, 20), (33, 11)33, 20), (34, 11)34, 20), (35, 11)35, 20), (36, 11)36, 20), (37, 11)37, 20), (38, 11)38, 20), (39, 11)39, 20), (40, 11)40, 20), (41, 11)41, 20), (42, 11)42, 20), (43, 11)43, 20), (44, 11)44, 20), (45, 11)45, 20), (46, 11)46, 20), (47, 11)47, 20), (48, 11)48, 20), (49, 11)49, 20), (50, 11)50, 20)]12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (13, 12)13, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (14, 12)14, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (15, 12)15, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (16, 12)16, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (17, 12)17, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (18, 12)18, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50), (19, 12)19, 12)12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
+                    ^
+SyntaxError: unmatched ')'
+",[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,21.00290199596202,3,0,3,False

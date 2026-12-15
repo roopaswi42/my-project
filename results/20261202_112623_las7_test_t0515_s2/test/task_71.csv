@@ -1,0 +1,1024 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:29.602327+00:00,test,71,comb_sort,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def bubble_pass(arr, n, gap):
+        for i in range(n - gap):
+            if arr[i] > arr[i + gap]:
+                swap(i, i + gap)
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink_factor)
+        if gap > 1:
+            sorted = False
+        else:
+            if gap == 1:
+                bubble_pass(nums, n, 1)
+                if not sorted:
+                    return
+            gap = 1
+            sorted = True
+        for i in range(0, n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+```","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def bubble_pass(arr, n, gap):
+        for i in range(n - gap):
+            if arr[i] > arr[i + gap]:
+                swap(i, i + gap)
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink_factor)
+        if gap > 1:
+            sorted = False
+        else:
+            if gap == 1:
+                bubble_pass(nums, n, 1)
+                if not sorted:
+                    return
+            gap = 1
+            sorted = True
+        for i in range(0, n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False",122,198,320,1.2430565530085005,,0,1,False,Completed with failing tests.,,0.05806846299674362,"Test #1: AssertionError |  | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3107049763202667,1.0,1.0,0.7777777777777778,0.85,0.07,0.06,0.02,0.515,0.4096547854277823,False,below_threshold_skip_las,gate_score=0.409655 < threshold=0.515000,0.005572322988882661,198,0,198,0.00387078698258847,0.005572322988882661,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:30.568230+00:00,test,71,comb_sort,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink)
+        if gap > 1:
+            sorted = False
+        else:
+            gap = 1
+            sorted = True
+        
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+            i += 1
+    
+    return nums
+```","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink)
+        if gap > 1:
+            sorted = False
+        else:
+            gap = 1
+            sorted = True
+        
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+            i += 1
+    
+    return nums",122,144,266,0.902607252006419,,1,1,True,All tests passed.,,0.0573870760272257,All tests passed.,[],,,0.3543868958950043,1.0,0.75,0.6875,0.85,0.07,0.06,0.02,0.515,0.4274788615107536,False,below_threshold_skip_las,gate_score=0.427479 < threshold=0.515000,0.004853550053667277,131,0,131,0.003191502997651696,0.004853550053667277,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:31.516265+00:00,test,71,comb_sort,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        """"""Calculate the gap for the current iteration.""""""
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                nums[i], nums[i + gap] = nums[i + gap], nums[i]
+                swapped = True
+    return nums
+```","def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        """"""Calculate the gap for the current iteration.""""""
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                nums[i], nums[i + gap] = nums[i + gap], nums[i]
+                swapped = True
+    return nums",122,141,263,0.8782518619555049,,0,1,False,Completed with failing tests.,,0.06451820000074804,"Test #1: TypeError | 'float' object cannot be interpreted as an integer | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""'float' object cannot be interpreted as an integer"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 14, in comb_sort\nTypeError: 'float' object cannot be interpreted as an integer\n""}]",,,0.3467753827571869,1.0,0.5499999999999999,0.6363636363636364,0.85,0.07,0.06,0.02,0.515,0.4059863480708816,False,below_threshold_skip_las,gate_score=0.405986 < threshold=0.515000,0.005253603041637689,154,0,154,0.0034423809847794473,0.005253603041637689,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:34.485653+00:00,test,71,comb_sort,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Your previous code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def bubble_pass(arr, n, gap):
+        for i in range(n - gap):
+            if arr[i] > arr[i + gap]:
+                swap(i, i + gap)
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink_factor)
+        if gap > 1:
+            sorted = False
+        else:
+            if gap == 1:
+                bubble_pass(nums, n, 1)
+                if not sorted:
+                    return
+            gap = 1
+            sorted = True
+        for i in range(0, n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+
+Peer implementations:
+Agent B code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink)
+        if gap > 1:
+            sorted = False
+        else:
+            gap = 1
+            sorted = True
+        
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+            i += 1
+    
+    return nums
+
+Agent C code:
+def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        """"""Calculate the gap for the current iteration.""""""
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                nums[i], nums[i + gap] = nums[i + gap], nums[i]
+                swapped = True
+    return nums
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while gap > 1 or not sorted:
+        gap = int(gap / shrink_factor)
+        if gap < 1:
+            gap = 1
+        sorted = True
+        for i in range(n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+    return nums
+```","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while gap > 1 or not sorted:
+        gap = int(gap / shrink_factor)
+        if gap < 1:
+            gap = 1
+        sorted = True
+        for i in range(n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+    return nums",609,132,741,2.9065996080171317,,1,1,True,All tests passed.,,0.05661729502025992,All tests passed.,[],,,0.33998799324035645,1.0,0.7014899957428694,0.75,0.85,0.07,0.06,0.02,0.515,0.41309409395630386,False,below_threshold_skip_las,gate_score=0.413094 < threshold=0.515000,0.005158188985660672,130,0,130,0.003492066985927522,0.005158188985660672,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:34.540351+00:00,test,71,comb_sort,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Your previous code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink)
+        if gap > 1:
+            sorted = False
+        else:
+            gap = 1
+            sorted = True
+        
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+            i += 1
+    
+    return nums
+
+Peer implementations:
+Agent A code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def bubble_pass(arr, n, gap):
+        for i in range(n - gap):
+            if arr[i] > arr[i + gap]:
+                swap(i, i + gap)
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink_factor)
+        if gap > 1:
+            sorted = False
+        else:
+            if gap == 1:
+                bubble_pass(nums, n, 1)
+                if not sorted:
+                    return
+            gap = 1
+            sorted = True
+        for i in range(0, n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+
+Agent C code:
+def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        """"""Calculate the gap for the current iteration.""""""
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                nums[i], nums[i + gap] = nums[i + gap], nums[i]
+                swapped = True
+    return nums
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+```","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums",609,163,772,1.0484059020527638,,0,1,False,Completed with failing tests.,,0.054492009978275746,"Test #1: TypeError | list indices must be integers or slices, not float | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""list indices must be integers or slices, not float"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 19, in comb_sort\nTypeError: list indices must be integers or slices, not float\n""}]",,,0.3218652307987213,1.0,0.7014899957428694,0.7058823529411765,0.85,0.07,0.06,0.02,0.515,0.3968073929397375,False,below_threshold_skip_las,gate_score=0.396807 < threshold=0.515000,0.00292140495730564,163,0,163,0.0017247110372409225,0.00292140495730564,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:34.596650+00:00,test,71,comb_sort,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Your previous code:
+def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        """"""Calculate the gap for the current iteration.""""""
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                nums[i], nums[i + gap] = nums[i + gap], nums[i]
+                swapped = True
+    return nums
+
+Peer implementations:
+Agent A code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def bubble_pass(arr, n, gap):
+        for i in range(n - gap):
+            if arr[i] > arr[i + gap]:
+                swap(i, i + gap)
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink_factor)
+        if gap > 1:
+            sorted = False
+        else:
+            if gap == 1:
+                bubble_pass(nums, n, 1)
+                if not sorted:
+                    return
+            gap = 1
+            sorted = True
+        for i in range(0, n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+
+Agent B code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink = 1.3
+    sorted = False
+    
+    while not sorted:
+        gap = int(gap / shrink)
+        if gap > 1:
+            sorted = False
+        else:
+            gap = 1
+            sorted = True
+        
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+            i += 1
+    
+    return nums
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+    return nums
+```","def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+    return nums",609,143,752,2.004059415019583,,0,1,False,Completed with failing tests.,,0.05599229200743139,"Test #1: TypeError | 'float' object cannot be interpreted as an integer | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""'float' object cannot be interpreted as an integer"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 16, in comb_sort\nTypeError: 'float' object cannot be interpreted as an integer\n""}]",,,0.3314123749732971,1.0,0.7014899957428694,0.5833333333333334,0.85,0.07,0.06,0.02,0.515,0.4024714850959701,False,below_threshold_skip_las,gate_score=0.402471 < threshold=0.515000,0.002776367007754743,152,0,152,0.001598119968548417,0.002776367007754743,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:34.958330+00:00,test,71,comb_sort,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    sorted = False
+    
+    while gap > 1 or not sorted:
+        gap = int(gap / shrink_factor)
+        if gap < 1:
+            gap = 1
+        sorted = True
+        for i in range(n - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                sorted = False
+    return nums
+
+Candidate B:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+
+Candidate C:
+def comb_sort(nums):
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    size = len(nums)
+    gap = size
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        for i in range(size - gap):
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+    return nums
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""B"", ""reason"": ""Candidate B's implementation includes a utility function for gap calculation, which makes the code more modular and easier to understand. It also handles the gap calculation more cleanly.""}","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums",550,45,595,0.35037385002942756,,0,1,False,Completed with failing tests.,,0.054492009978275746,"Test #1: TypeError | list indices must be integers or slices, not float | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""list indices must be integers or slices, not float"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 19, in comb_sort\nTypeError: list indices must be integers or slices, not float\n""}]",B,"Candidate B's implementation includes a utility function for gap calculation, which makes the code more modular and easier to understand. It also handles the gap calculation more cleanly.",0.3218652307987213,1.0,1.0,0.8,0.85,0.07,0.06,0.02,0.515,0.41958544617891314,False,below_threshold_skip_las,gate_score=0.419585 < threshold=0.515000,0.004531293991021812,163,0,163,0.00278477999381721,0.004531293991021812,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:36.062050+00:00,test,71,comb_sort,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Selected code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+```","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums",278,163,441,1.0338869479601271,,0,1,False,Completed with failing tests.,,0.0651422209921293,"Test #1: TypeError | list indices must be integers or slices, not float | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""list indices must be integers or slices, not float"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 19, in comb_sort\nTypeError: list indices must be integers or slices, not float\n""}]",,,0.3218652307987213,1.0,1.0,0.75,0.85,0.07,0.06,0.02,0.515,0.41858544617891313,False,below_threshold_skip_las,gate_score=0.418585 < threshold=0.515000,0.0059545799740590155,163,0,163,0.003863066027406603,0.0059545799740590155,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:37.158580+00:00,test,71,comb_sort,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Current code:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+```","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums",286,163,449,1.0280585389700718,,0,1,False,Completed with failing tests.,,0.06221029901644215,"Test #1: TypeError | list indices must be integers or slices, not float | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""list indices must be integers or slices, not float"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 19, in comb_sort\nTypeError: list indices must be integers or slices, not float\n""}]",,,0.3218652307987213,1.0,1.0,0.75,0.85,0.07,0.06,0.02,0.515,0.41858544617891313,False,below_threshold_skip_las,gate_score=0.418585 < threshold=0.515000,0.005676842003595084,163,0,163,0.0038368059904314578,0.005676842003595084,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:37.219655+00:00,test,71,comb_sort,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""list indices must be integers or slices, not float"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 19, in comb_sort\nTypeError: list indices must be integers or slices, not float\n""}]}","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums",0,0,0,0.05503033101558685,,0,1,False,Completed with failing tests.,,0.05503033101558685,"Test #1: TypeError | list indices must be integers or slices, not float | assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]","[{""index"": 0, ""test_case"": ""assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"", ""error_type"": ""TypeError"", ""error_message"": ""list indices must be integers or slices, not float"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 19, in comb_sort\nTypeError: list indices must be integers or slices, not float\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,10.042023033020087,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:27:38.342565+00:00,test,71,comb_sort,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: comb_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def comb_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Code to fix:
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return new_gap if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+
+Official test examples:
+1. assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: TypeError: list indices must be integers or slices, not float
+
+Return only one Python code block.","```python
+def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return int(new_gap) if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums
+```","def comb_sort(nums):
+    def swap(i, j):
+        nums[i], nums[j] = nums[j], nums[i]
+    
+    def get_gap(size, shrink_factor=1.3):
+        new_gap = size // shrink_factor
+        return int(new_gap) if new_gap >= 1 else 1
+    
+    n = len(nums)
+    gap = n
+    shrink_factor = 1.3
+    swapped = True
+    
+    while gap != 1 or swapped:
+        gap = get_gap(gap)
+        swapped = False
+        i = 0
+        while i + gap < n:
+            if nums[i] > nums[i + gap]:
+                swap(i, i + gap)
+                swapped = True
+            i += 1
+    
+    return nums",419,165,584,1.0654465950210579,,1,1,True,All tests passed.,,0.05719878198578954,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,10.042023033020087,1,3,3,True

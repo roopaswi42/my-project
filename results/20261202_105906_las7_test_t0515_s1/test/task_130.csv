@@ -1,0 +1,531 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:34.699323+00:00,test,130,max_occurrences,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_occurrences
+
+Problem:
+Write a function to find the item with maximum frequency in a given list.
+
+Function stub:
+def max_occurrences(nums):
+    """"""Write a function to find the item with maximum frequency in a given list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+```","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num",134,56,190,0.3671409119851887,,1,1,True,All tests passed.,,0.05518479796592146,All tests passed.,[],,,0.5153167843818665,1.0,1.0,0.7415730337078652,0.85,0.07,0.06,0.02,0.515,0.5828507273987438,True,passed_threshold_call_las,gate_score=0.582851 >= threshold=0.515000,0.005395358020905405,66,0,66,0.003695824008900672,0.005395358020905405,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22600783099187538,320,8,328,0.22600783099187538,320,8,,,False,,,4.166180644999258,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:35.466257+00:00,test,130,max_occurrences,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_occurrences
+
+Problem:
+Write a function to find the item with maximum frequency in a given list.
+
+Function stub:
+def max_occurrences(nums):
+    """"""Write a function to find the item with maximum frequency in a given list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = 0
+    max_num = None
+    
+    for num, count in num_counts.items():
+        if count > max_occurrence:
+            max_occurrence = count
+            max_num = num
+            
+    return max_num
+```","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = 0
+    max_num = None
+    
+    for num, count in num_counts.items():
+        if count > max_occurrence:
+            max_occurrence = count
+            max_num = num
+            
+    return max_num",134,74,208,0.47632940695621073,,1,1,True,All tests passed.,,0.05885416397359222,All tests passed.,[],,,0.4708734452724457,1.0,0.7619047619047619,0.6428571428571429,0.85,0.07,0.06,0.02,0.515,0.5264329046720551,True,passed_threshold_call_las,gate_score=0.526433 >= threshold=0.515000,0.0053995950147509575,75,0,75,0.003650947008281946,0.0053995950147509575,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = 0
+    max_num = None
+    
+    for num, count in num_counts.items():
+        if count > max_occurrence:
+            max_occurrence = count
+            max_num = num
+            
+    return max_num
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2247442960506305,338,8,346,0.2247442960506305,338,8,,,False,,,4.166180644999258,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:36.226291+00:00,test,130,max_occurrences,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_occurrences
+
+Problem:
+Write a function to find the item with maximum frequency in a given list.
+
+Function stub:
+def max_occurrences(nums):
+    """"""Write a function to find the item with maximum frequency in a given list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq_item = None
+    max_freq = 0
+    
+    for num, freq in num_counts.items():
+        if freq > max_freq:
+            max_freq = freq
+            max_freq_item = num
+            
+    return max_freq_item
+```","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq_item = None
+    max_freq = 0
+    
+    for num, freq in num_counts.items():
+        if freq > max_freq:
+            max_freq = freq
+            max_freq_item = num
+            
+    return max_freq_item",134,74,208,0.47305285604670644,,1,1,True,All tests passed.,,0.05648296698927879,All tests passed.,[],,,0.4375748932361603,1.0,0.6992910471171342,0.6111111111111112,0.85,0.07,0.06,0.02,0.515,0.49311125477115786,False,below_threshold_skip_las,gate_score=0.493111 < threshold=0.515000,0.0049532209523022175,96,0,96,0.003324884979519993,0.0049532209523022175,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.166180644999258,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:37.388935+00:00,test,130,max_occurrences,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_occurrences
+
+Problem:
+Write a function to find the item with maximum frequency in a given list.
+
+Function stub:
+def max_occurrences(nums):
+    """"""Write a function to find the item with maximum frequency in a given list.""""""
+    pass
+
+
+Your previous code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+
+Peer implementations:
+Agent B code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = 0
+    max_num = None
+    
+    for num, count in num_counts.items():
+        if count > max_occurrence:
+            max_occurrence = count
+            max_num = num
+            
+    return max_num
+
+Agent C code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq_item = None
+    max_freq = 0
+    
+    for num, freq in num_counts.items():
+        if freq > max_freq:
+            max_freq = freq
+            max_freq_item = num
+            
+    return max_freq_item
+
+Return only one Python code block.","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_freq:
+            return num","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_freq:
+            return num",342,49,391,0.3399043990066275,,1,1,True,All tests passed.,,0.052878631046041846,All tests passed.,[],,,0.5282305479049683,1.0,0.9298245614035089,0.7444444444444445,0.85,0.07,0.06,0.02,0.515,0.5889725739063575,True,passed_threshold_call_las,gate_score=0.588973 >= threshold=0.515000,0.005340315983630717,70,0,70,0.0036799509543925524,0.005340315983630717,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_freq:
+            return num
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2319756830111146,321,8,329,0.2319756830111146,321,8,,,False,,,4.166180644999258,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:37.441730+00:00,test,130,max_occurrences,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_occurrences
+
+Problem:
+Write a function to find the item with maximum frequency in a given list.
+
+Function stub:
+def max_occurrences(nums):
+    """"""Write a function to find the item with maximum frequency in a given list.""""""
+    pass
+
+
+Your previous code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = 0
+    max_num = None
+    
+    for num, count in num_counts.items():
+        if count > max_occurrence:
+            max_occurrence = count
+            max_num = num
+            
+    return max_num
+
+Peer implementations:
+Agent A code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+
+Agent C code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq_item = None
+    max_freq = 0
+    
+    for num, freq in num_counts.items():
+        if freq > max_freq:
+            max_freq = freq
+            max_freq_item = num
+            
+    return max_freq_item
+
+Return only one Python code block.","```python
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+```","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num",342,56,398,0.7168938370305113,,1,1,True,All tests passed.,,0.05247735499870032,All tests passed.,[],,,0.5153167843818665,1.0,0.9298245614035089,0.6491228070175439,0.85,0.07,0.06,0.02,0.515,0.576089442163183,True,passed_threshold_call_las,gate_score=0.576089 >= threshold=0.515000,0.003546869964338839,66,0,66,0.0022503940272144973,0.003546869964338839,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21732709801290184,323,7,330,0.21732709801290184,323,7,,test,True,testing,debate_final,4.166180644999258,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:37.495560+00:00,test,130,max_occurrences,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_occurrences
+
+Problem:
+Write a function to find the item with maximum frequency in a given list.
+
+Function stub:
+def max_occurrences(nums):
+    """"""Write a function to find the item with maximum frequency in a given list.""""""
+    pass
+
+
+Your previous code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_freq_item = None
+    max_freq = 0
+    
+    for num, freq in num_counts.items():
+        if freq > max_freq:
+            max_freq = freq
+            max_freq_item = num
+            
+    return max_freq_item
+
+Peer implementations:
+Agent A code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+
+Agent B code:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = 0
+    max_num = None
+    
+    for num, count in num_counts.items():
+        if count > max_occurrence:
+            max_occurrence = count
+            max_num = num
+            
+    return max_num
+
+Return only one Python code block.","```python
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+```","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num",342,56,398,1.100811213022098,,1,1,True,All tests passed.,,0.053533096972387284,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.166180644999258,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:38.009017+00:00,test,130,max_occurrences,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num",0,0,0,0.05468093801755458,,1,1,True,All tests passed.,,0.05468093801755458,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,4.166180644999258,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:38.442470+00:00,test,130,max_occurrences,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: max_occurrences
+
+Problem:
+Write a function to find the item with maximum frequency in a given list.
+
+Function stub:
+def max_occurrences(nums):
+    """"""Write a function to find the item with maximum frequency in a given list.""""""
+    pass
+
+
+Code to fix:
+def max_occurrences(nums):
+    from collections import Counter
+    
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+
+Official test examples:
+1. assert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,2,4,6,9,1,2])==2
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+from collections import Counter
+
+def max_occurrences(nums):
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num
+```","from collections import Counter
+
+def max_occurrences(nums):
+    num_counts = Counter(nums)
+    max_occurrence = max(num_counts.values())
+    for num, count in num_counts.items():
+        if count == max_occurrence:
+            return num",294,55,349,0.3783595930435695,,1,1,True,All tests passed.,,0.054816472984384745,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,4.166180644999258,1,3,3,True

@@ -1,0 +1,223 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:04.806819+00:00,test,300,count_binary_seq,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_binary_seq
+
+Problem:
+Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.
+
+Function stub:
+def count_binary_seq(n):
+    """"""Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_binary_seq(n):
+    from math import comb
+    
+    return sum(comb(2 * n, i) for i in range(n + 1) if i <= n - i)
+```","def count_binary_seq(n):
+    from math import comb
+    
+    return sum(comb(2 * n, i) for i in range(n + 1) if i <= n - i)",168,44,212,0.28843906201655045,,0,1,False,Completed with failing tests.,,0.05230685602873564,"Test #1: AssertionError |  | assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)","[{""index"": 0, ""test_case"": ""assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6170814633369446,1.0,1.0,0.7135678391959799,0.85,0.07,0.06,0.02,0.515,0.6687906006203225,True,passed_threshold_call_las,gate_score=0.668791 >= threshold=0.515000,0.005318271985743195,45,0,45,0.0036811429890803993,0.005318271985743195,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_binary_seq(n):
+    from math import comb
+    
+    return sum(comb(2 * n, i) for i in range(n + 1) if i <= n - i)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.18533592898165807,308,8,316,0.18533592898165807,308,8,,,False,,,2.009702115028631,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:05.333814+00:00,test,300,count_binary_seq,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_binary_seq
+
+Problem:
+Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.
+
+Function stub:
+def count_binary_seq(n):
+    """"""Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_binary_seq(n):
+    from math import comb
+    
+    return sum(comb(2 * n - i - 1, i) for i in range(n + 1))
+```","def count_binary_seq(n):
+    from math import comb
+    
+    return sum(comb(2 * n - i - 1, i) for i in range(n + 1))",168,42,210,0.27636783500202,,0,1,False,Completed with failing tests.,,0.059595148952212185,"Test #1: AssertionError |  | assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)","[{""index"": 0, ""test_case"": ""assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6238430738449097,1.0,0.9375,0.4945054945054945,0.85,0.07,0.06,0.02,0.515,0.6657817226582832,True,passed_threshold_call_las,gate_score=0.665782 >= threshold=0.515000,0.005069527018349618,42,0,42,0.003423793998081237,0.005069527018349618,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_binary_seq(n):
+    from math import comb
+    
+    return sum(comb(2 * n - i - 1, i) for i in range(n + 1))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.223948018043302,306,8,314,0.223948018043302,306,8,,,False,,,2.009702115028631,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:05.874654+00:00,test,300,count_binary_seq,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_binary_seq
+
+Problem:
+Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.
+
+Function stub:
+def count_binary_seq(n):
+    """"""Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_binary_seq(n):
+    from math import comb
+    
+    def helper(k):
+        return comb(2 * k, k)
+    
+    return helper(n)
+```","def count_binary_seq(n):
+    from math import comb
+    
+    def helper(k):
+        return comb(2 * k, k)
+    
+    return helper(n)",168,38,206,0.2531698350212537,,1,1,True,All tests passed.,,0.05819609900936484,All tests passed.,[],,,0.6065155267715454,1.0,0.6556372549019608,0.5633802816901409,0.85,0.07,0.06,0.02,0.515,0.6327004112327537,True,passed_threshold_call_las,gate_score=0.632700 >= threshold=0.515000,0.005032640998251736,39,0,39,0.003402482019737363,0.005032640998251736,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_binary_seq(n):
+    from math import comb
+    
+    def helper(k):
+        return comb(2 * k, k)
+    
+    return helper(n)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21442859998205677,302,7,309,0.21442859998205677,302,7,,test,True,testing,debate_initial,2.009702115028631,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:06.143200+00:00,test,300,count_binary_seq,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def count_binary_seq(n):
+    from math import comb
+    
+    def helper(k):
+        return comb(2 * k, k)
+    
+    return helper(n)",0,0,0,0.04856525297509506,,1,1,True,All tests passed.,,0.04856525297509506,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,2.009702115028631,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:06.475202+00:00,test,300,count_binary_seq,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: count_binary_seq
+
+Problem:
+Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.
+
+Function stub:
+def count_binary_seq(n):
+    """"""Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.""""""
+    pass
+
+
+Code to fix:
+def count_binary_seq(n):
+    from math import comb
+    
+    def helper(k):
+        return comb(2 * k, k)
+    
+    return helper(n)
+
+Official test examples:
+1. assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def count_binary_seq(n):
+    from math import comb
+    
+    def helper(k):
+        return comb(2 * k, k)
+    
+    return helper(n)
+```","def count_binary_seq(n):
+    from math import comb
+    
+    def helper(k):
+        return comb(2 * k, k)
+    
+    return helper(n)",285,38,323,0.2742311320034787,,1,1,True,All tests passed.,,0.0575177360442467,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,2.009702115028631,1,3,3,True

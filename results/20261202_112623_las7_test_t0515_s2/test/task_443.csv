@@ -1,0 +1,249 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:32.001402+00:00,test,443,largest_neg,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: largest_neg
+
+Problem:
+Write a python function to find the largest negative number from the given list.
+
+Function stub:
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = None
+    for num in list1:
+        if num < 0:
+            if largest is None or num > largest:
+                largest = num
+    return largest
+```","def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = None
+    for num in list1:
+        if num < 0:
+            if largest is None or num > largest:
+                largest = num
+    return largest",133,66,199,0.42805672000395134,,0,1,False,Completed with failing tests.,,0.05727439001202583,"Test #1: AssertionError |  | assert largest_neg([1,2,3,-4,-6]) == -6","[{""index"": 0, ""test_case"": ""assert largest_neg([1,2,3,-4,-6]) == -6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5676022171974182,1.0,1.0,0.6531365313653137,0.85,0.07,0.06,0.02,0.515,0.6255246152451118,True,passed_threshold_call_las,gate_score=0.625525 >= threshold=0.515000,0.005175196041818708,65,0,65,0.0035333589767105877,0.005175196041818708,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = None
+    for num in list1:
+        if num < 0:
+            if largest is None or num > largest:
+                largest = num
+    return largest
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23092987400013953,330,8,338,0.23092987400013953,330,8,,,False,,,2.8351146730128676,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:32.752220+00:00,test,443,largest_neg,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: largest_neg
+
+Problem:
+Write a python function to find the largest negative number from the given list.
+
+Function stub:
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None
+```","def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None",133,71,204,0.44926754402695224,,0,1,False,Completed with failing tests.,,0.06511069997213781,"Test #1: AssertionError |  | assert largest_neg([1,2,3,-4,-6]) == -6","[{""index"": 0, ""test_case"": ""assert largest_neg([1,2,3,-4,-6]) == -6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5803869962692261,1.0,0.7931034482758621,0.40476190476190477,0.85,0.07,0.06,0.02,0.515,0.6169414263033904,True,passed_threshold_call_las,gate_score=0.616941 >= threshold=0.515000,0.005653677973896265,81,0,81,0.0038672529626637697,0.005653677973896265,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22955635201651603,335,8,343,0.22955635201651603,335,8,,,False,,,2.8351146730128676,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:33.499378+00:00,test,443,largest_neg,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: largest_neg
+
+Problem:
+Write a python function to find the largest negative number from the given list.
+
+Function stub:
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None
+```","def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None",133,71,204,0.4467676130007021,,0,1,False,Completed with failing tests.,,0.06474682100815699,"Test #1: AssertionError |  | assert largest_neg([1,2,3,-4,-6]) == -6","[{""index"": 0, ""test_case"": ""assert largest_neg([1,2,3,-4,-6]) == -6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5803869962692261,1.0,0.8620689655172414,0.44,0.85,0.07,0.06,0.02,0.515,0.6224737744150491,True,passed_threshold_call_las,gate_score=0.622474 >= threshold=0.515000,0.0053910010028630495,81,0,81,0.0036357639473862946,0.0053910010028630495,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""test""
+}",test,,,0.24824282800545916,335,10,345,0.24824282800545916,335,10,,test,True,testing,debate_initial,2.8351146730128676,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:33.812846+00:00,test,443,largest_neg,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert largest_neg([1,2,3,-4,-6]) == -6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None",0,0,0,0.059403310995548964,,0,1,False,Completed with failing tests.,,0.059403310995548964,"Test #1: AssertionError |  | assert largest_neg([1,2,3,-4,-6]) == -6","[{""index"": 0, ""test_case"": ""assert largest_neg([1,2,3,-4,-6]) == -6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,2.8351146730128676,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:42:34.350716+00:00,test,443,largest_neg,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: largest_neg
+
+Problem:
+Write a python function to find the largest negative number from the given list.
+
+Function stub:
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    pass
+
+
+Code to fix:
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None
+
+Official test examples:
+1. assert largest_neg([1,2,3,-4,-6]) == -6
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None
+```","def largest_neg(list1):
+    """"""Write a python function to find the largest negative number from the given list.""""""
+    largest = float('-inf')
+    for num in list1:
+        if num < 0 and num > largest:
+            largest = num
+    return largest if largest != float('-inf') else None",304,71,375,0.47068092302652076,,0,1,False,Completed with failing tests.,,0.06696784100495279,"Test #1: AssertionError |  | assert largest_neg([1,2,3,-4,-6]) == -6","[{""index"": 0, ""test_case"": ""assert largest_neg([1,2,3,-4,-6]) == -6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,2.8351146730128676,1,1,3,False

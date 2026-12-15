@@ -1,0 +1,122 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:29:14.752166+00:00,test,117,list_to_float,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: list_to_float
+
+Problem:
+Write a function to convert all possible convertible elements in a list of lists to floats.
+
+Function stub:
+def list_to_float(test_list):
+    """"""Write a function to convert all possible convertible elements in a list of lists to floats.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def list_to_float(test_list):
+    result = []
+    for sublist in test_list:
+        if isinstance(sublist, list):
+            converted_sublist = [float(item) if item.replace('.', '', 1).isdigit() else item for item in sublist]
+            result.append(converted_sublist)
+        else:
+            converted_sublist = float(sublist) if isinstance(sublist, (int, float, str)) and (sublist.replace('.', '', 1).isdigit() or sublist.isdigit()) else sublist
+            result.append(converted_sublist)
+    return result
+```","def list_to_float(test_list):
+    result = []
+    for sublist in test_list:
+        if isinstance(sublist, list):
+            converted_sublist = [float(item) if item.replace('.', '', 1).isdigit() else item for item in sublist]
+            result.append(converted_sublist)
+        else:
+            converted_sublist = float(sublist) if isinstance(sublist, (int, float, str)) and (sublist.replace('.', '', 1).isdigit() or sublist.isdigit()) else sublist
+            result.append(converted_sublist)
+    return result",139,120,259,0.7581856919568963,,0,1,False,Completed with failing tests.,,0.05566657398594543,"Test #1: AssertionError |  | assert list_to_float( [(""3"", ""4""), (""1"", ""26.45""), (""7.32"", ""8""), (""4"", ""8"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]","[{""index"": 0, ""test_case"": ""assert list_to_float( [(\""3\"", \""4\""), (\""1\"", \""26.45\""), (\""7.32\"", \""8\""), (\""4\"", \""8\"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3514840602874756,1.0,1.0,0.7105263157894737,0.85,0.07,0.06,0.02,0.515,0.44297197756014367,False,below_threshold_skip_las,gate_score=0.442972 < threshold=0.515000,0.005199862003792077,161,0,161,0.003503865038510412,0.005199862003792077,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,1.807217216992285,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:29:15.091236+00:00,test,117,list_to_float,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: list_to_float
+
+Problem:
+Write a function to convert all possible convertible elements in a list of lists to floats.
+
+Function stub:
+def list_to_float(test_list):
+    """"""Write a function to convert all possible convertible elements in a list of lists to floats.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def list_to_float(test_list):
+    return [[float(i) if isinstance(i, (int, float)) else i for i in sub_list] for sub_list in test_list]
+```","def list_to_float(test_list):
+    return [[float(i) if isinstance(i, (int, float)) else i for i in sub_list] for sub_list in test_list]",139,42,181,0.2765960399992764,,0,1,False,Completed with failing tests.,,0.056990851007867604,"Test #1: AssertionError |  | assert list_to_float( [(""3"", ""4""), (""1"", ""26.45""), (""7.32"", ""8""), (""4"", ""8"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]","[{""index"": 0, ""test_case"": ""assert list_to_float( [(\""3\"", \""4\""), (\""1\"", \""26.45\""), (\""7.32\"", \""8\""), (\""4\"", \""8\"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5669570565223694,1.0,0.44,0.5526315789473685,0.85,0.07,0.06,0.02,0.515,0.5837661296229615,True,passed_threshold_call_las,gate_score=0.583766 >= threshold=0.515000,0.005097968969494104,52,0,52,0.0032955100177787244,0.005097968969494104,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def list_to_float(test_list):
+    return [[float(i) if isinstance(i, (int, float)) else i for i in sub_list] for sub_list in test_list]
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21319903701078147,306,7,313,0.21319903701078147,306,7,,test,True,testing,debate_initial,1.807217216992285,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:29:15.374726+00:00,test,117,list_to_float,3,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert list_to_float( [(\""3\"", \""4\""), (\""1\"", \""26.45\""), (\""7.32\"", \""8\""), (\""4\"", \""8\"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def list_to_float(test_list):
+    return [[float(i) if isinstance(i, (int, float)) else i for i in sub_list] for sub_list in test_list]",0,0,0,0.06484756001736969,,0,1,False,Completed with failing tests.,,0.06484756001736969,"Test #1: AssertionError |  | assert list_to_float( [(""3"", ""4""), (""1"", ""26.45""), (""7.32"", ""8""), (""4"", ""8"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]","[{""index"": 0, ""test_case"": ""assert list_to_float( [(\""3\"", \""4\""), (\""1\"", \""26.45\""), (\""7.32\"", \""8\""), (\""4\"", \""8\"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,1.807217216992285,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:29:15.745014+00:00,test,117,list_to_float,4,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: list_to_float
+
+Problem:
+Write a function to convert all possible convertible elements in a list of lists to floats.
+
+Function stub:
+def list_to_float(test_list):
+    """"""Write a function to convert all possible convertible elements in a list of lists to floats.""""""
+    pass
+
+
+Code to fix:
+def list_to_float(test_list):
+    return [[float(i) if isinstance(i, (int, float)) else i for i in sub_list] for sub_list in test_list]
+
+Official test examples:
+1. assert list_to_float( [(""3"", ""4""), (""1"", ""26.45""), (""7.32"", ""8""), (""4"", ""8"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def list_to_float(test_list):
+    return [[float(i) if isinstance(i, (int, float, str)) else i for i in sub_list] for sub_list in test_list]
+```","def list_to_float(test_list):
+    return [[float(i) if isinstance(i, (int, float, str)) else i for i in sub_list] for sub_list in test_list]",344,44,388,0.31073639902751893,,0,1,False,Completed with failing tests.,,0.05933680903399363,"Test #1: AssertionError |  | assert list_to_float( [(""3"", ""4""), (""1"", ""26.45""), (""7.32"", ""8""), (""4"", ""8"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]","[{""index"": 0, ""test_case"": ""assert list_to_float( [(\""3\"", \""4\""), (\""1\"", \""26.45\""), (\""7.32\"", \""8\""), (\""4\"", \""8\"")] ) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,1.807217216992285,1,0,3,False

@@ -1,0 +1,210 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:40.226523+00:00,test,279,is_num_decagonal,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_num_decagonal
+
+Problem:
+Write a function to find the nth decagonal number.
+
+Function stub:
+def is_num_decagonal(n):
+    """"""Write a function to find the nth decagonal number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_num_decagonal(n):
+    if n < 1:
+        return False
+    # Decagonal numbers are given by the formula: Dn = n(8n - 6) / 2
+    # To check if a number is decagonal, we can rearrange the formula to a quadratic equation:
+    # 8n^2 - 6n - 2Dn = 0 and solve for n
+    # Using the quadratic formula: n = (6 + sqrt(36 + 32 * 2 * Dn)) / 16
+    # n must be a positive integer
+    discriminant = 36 + 64 * n
+    if discriminant < 0:
+        return False
+    sqrt_discriminant = int(discriminant**0.5)
+    if sqrt_discriminant * sqrt_discriminant != discriminant:
+        return False
+    n_val = (6 + sqrt_discriminant) / 16
+    return n_val.is_integer()
+```","def is_num_decagonal(n):
+    if n < 1:
+        return False
+    # Decagonal numbers are given by the formula: Dn = n(8n - 6) / 2
+    # To check if a number is decagonal, we can rearrange the formula to a quadratic equation:
+    # 8n^2 - 6n - 2Dn = 0 and solve for n
+    # Using the quadratic formula: n = (6 + sqrt(36 + 32 * 2 * Dn)) / 16
+    # n must be a positive integer
+    discriminant = 36 + 64 * n
+    if discriminant < 0:
+        return False
+    sqrt_discriminant = int(discriminant**0.5)
+    if sqrt_discriminant * sqrt_discriminant != discriminant:
+        return False
+    n_val = (6 + sqrt_discriminant) / 16
+    return n_val.is_integer()",128,220,348,1.358586965012364,,0,1,False,Completed with failing tests.,,0.049425686011090875,Test #1: AssertionError |  | assert is_num_decagonal(3) == 27,"[{""index"": 0, ""test_case"": ""assert is_num_decagonal(3) == 27"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3570963144302368,1.0,1.0,0.7528089887640449,0.85,0.07,0.06,0.02,0.515,0.4485880470409822,False,below_threshold_skip_las,gate_score=0.448588 < threshold=0.515000,0.005443250993266702,212,0,212,0.0037613040185533464,0.005443250993266702,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.986588894040324,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:41.708785+00:00,test,279,is_num_decagonal,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_num_decagonal
+
+Problem:
+Write a function to find the nth decagonal number.
+
+Function stub:
+def is_num_decagonal(n):
+    """"""Write a function to find the nth decagonal number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_num_decagonal(n):
+    if n < 1:
+        return False
+    # Decagonal numbers are given by the formula: D_n = n * (8 * n - 6)
+    # To check if a number is decagonal, we can rearrange the formula to a quadratic equation:
+    # 8 * n^2 - 6 * n - D_n = 0
+    # and solve for n using the quadratic formula.
+    a = 8
+    b = -6
+    c = -n
+    # Calculate the discriminant
+    discriminant = b**2 - 4*a*c
+    # Check if the discriminant is a perfect square
+    if discriminant < 0 or (discriminant**0.5) != int(discriminant**0.5):
+        return False
+    # Calculate the positive root of the quadratic equation
+    n_value = (-b + discriminant**0.5) / (2*a)
+    # Check if the root is an integer
+    return n_value.is_integer()
+```","def is_num_decagonal(n):
+    if n < 1:
+        return False
+    # Decagonal numbers are given by the formula: D_n = n * (8 * n - 6)
+    # To check if a number is decagonal, we can rearrange the formula to a quadratic equation:
+    # 8 * n^2 - 6 * n - D_n = 0
+    # and solve for n using the quadratic formula.
+    a = 8
+    b = -6
+    c = -n
+    # Calculate the discriminant
+    discriminant = b**2 - 4*a*c
+    # Check if the discriminant is a perfect square
+    if discriminant < 0 or (discriminant**0.5) != int(discriminant**0.5):
+        return False
+    # Calculate the positive root of the quadratic equation
+    n_value = (-b + discriminant**0.5) / (2*a)
+    # Check if the root is an integer
+    return n_value.is_integer()",128,228,356,1.424349563953001,,0,1,False,Completed with failing tests.,,0.052141752967145294,Test #1: AssertionError |  | assert is_num_decagonal(3) == 27,"[{""index"": 0, ""test_case"": ""assert is_num_decagonal(3) == 27"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33614879846572876,1.0,0.6333333333333333,0.6372549019607843,0.85,0.07,0.06,0.02,0.515,0.40280491006841845,False,below_threshold_skip_las,gate_score=0.402805 < threshold=0.515000,0.005236038006842136,230,0,230,0.0035680829896591604,0.005236038006842136,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.986588894040324,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:42.120446+00:00,test,279,is_num_decagonal,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_num_decagonal
+
+Problem:
+Write a function to find the nth decagonal number.
+
+Function stub:
+def is_num_decagonal(n):
+    """"""Write a function to find the nth decagonal number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_num_decagonal(n):
+    if n < 1:
+        return False
+    decagonal_number = (4 * n - 2) * n / 2
+    return decagonal_number == int(decagonal_number)
+```","def is_num_decagonal(n):
+    if n < 1:
+        return False
+    decagonal_number = (4 * n - 2) * n / 2
+    return decagonal_number == int(decagonal_number)",128,53,181,0.34800449601607397,,0,1,False,Completed with failing tests.,,0.05790047999471426,Test #1: AssertionError |  | assert is_num_decagonal(3) == 27,"[{""index"": 0, ""test_case"": ""assert is_num_decagonal(3) == 27"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6156477332115173,1.0,0.3364705882352941,0.6111111111111112,0.85,0.07,0.06,0.02,0.515,0.6190757366284826,True,passed_threshold_call_las,gate_score=0.619076 >= threshold=0.515000,0.005398033012170345,55,0,55,0.0036370870075188577,0.005398033012170345,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_num_decagonal(n):
+    if n < 1:
+        return False
+    decagonal_number = (4 * n - 2) * n / 2
+    return decagonal_number == int(decagonal_number)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21100938599556684,317,7,324,0.21100938599556684,317,7,,test,True,testing,debate_initial,3.986588894040324,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:42.392878+00:00,test,279,is_num_decagonal,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert is_num_decagonal(3) == 27"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def is_num_decagonal(n):
+    if n < 1:
+        return False
+    decagonal_number = (4 * n - 2) * n / 2
+    return decagonal_number == int(decagonal_number)",0,0,0,0.05546029901597649,,0,1,False,Completed with failing tests.,,0.05546029901597649,Test #1: AssertionError |  | assert is_num_decagonal(3) == 27,"[{""index"": 0, ""test_case"": ""assert is_num_decagonal(3) == 27"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,3.986588894040324,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:42.804502+00:00,test,279,is_num_decagonal,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: is_num_decagonal
+
+Problem:
+Write a function to find the nth decagonal number.
+
+Function stub:
+def is_num_decagonal(n):
+    """"""Write a function to find the nth decagonal number.""""""
+    pass
+
+
+Code to fix:
+def is_num_decagonal(n):
+    if n < 1:
+        return False
+    decagonal_number = (4 * n - 2) * n / 2
+    return decagonal_number == int(decagonal_number)
+
+Official test examples:
+1. assert is_num_decagonal(3) == 27
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def is_num_decagonal(n):
+    if n < 1:
+        return False
+    decagonal_number = (4 * n - 2) * n / 2
+    return decagonal_number.is_integer()
+```","def is_num_decagonal(n):
+    if n < 1:
+        return False
+    decagonal_number = (4 * n - 2) * n / 2
+    return decagonal_number.is_integer()",276,50,326,0.35289070702856407,,0,1,False,Completed with failing tests.,,0.058527524990495294,Test #1: AssertionError |  | assert is_num_decagonal(3) == 27,"[{""index"": 0, ""test_case"": ""assert is_num_decagonal(3) == 27"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,3.986588894040324,1,0,3,False

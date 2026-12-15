@@ -1,0 +1,788 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:25.731994+00:00,test,129,magic_square_test,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(row[i] for row in my_matrix) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(row[i] for row in my_matrix) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",131,144,275,0.9034088960033841,,1,1,True,All tests passed.,,0.05775157001335174,All tests passed.,[],,,0.3219841420650482,1.0,1.0,0.735632183908046,0.85,0.07,0.06,0.02,0.515,0.41839916443345193,False,below_threshold_skip_las,gate_score=0.418399 < threshold=0.515000,0.005567637970671058,168,0,168,0.0038342929910868406,0.005567637970671058,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:26.694908+00:00,test,129,magic_square_test,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    magic_sum = sum(my_matrix[0])
+    for row in my_matrix:
+        if sum(row) != magic_sum:
+            return False
+    for i in range(n):
+        if sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    magic_sum = sum(my_matrix[0])
+    for row in my_matrix:
+        if sum(row) != magic_sum:
+            return False
+    for i in range(n):
+        if sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    return True",131,144,275,0.8985663219937123,,1,1,True,All tests passed.,,0.05841741501353681,All tests passed.,[],,,0.324242502450943,1.0,0.7692307692307693,0.6296296296296297,0.85,0.07,0.06,0.02,0.515,0.402044873522048,False,below_threshold_skip_las,gate_score=0.402045 < threshold=0.515000,0.005215075972955674,170,0,170,0.003485187015030533,0.005215075972955674,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:27.682759+00:00,test,129,magic_square_test,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",131,147,278,0.9187553240335546,,1,1,True,All tests passed.,,0.06344009999884292,All tests passed.,[],,,0.31723013520240784,1.0,0.8461538461538461,0.5882352941176471,0.85,0.07,0.06,0.02,0.515,0.40064109003516885,False,below_threshold_skip_las,gate_score=0.400641 < threshold=0.515000,0.006162916019093245,174,0,174,0.003705879964400083,0.006162916019093245,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:30.673975+00:00,test,129,magic_square_test,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Your previous code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(row[i] for row in my_matrix) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Peer implementations:
+Agent B code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    magic_sum = sum(my_matrix[0])
+    for row in my_matrix:
+        if sum(row) != magic_sum:
+            return False
+    for i in range(n):
+        if sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    return True
+
+Agent C code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",570,147,717,0.9624423410277814,,1,1,True,All tests passed.,,0.0634691949817352,All tests passed.,[],,,0.31723013520240784,1.0,1.0,0.7386363636363636,0.85,0.07,0.06,0.02,0.515,0.4144183421947739,False,below_threshold_skip_las,gate_score=0.414418 < threshold=0.515000,0.005480927007738501,174,0,174,0.003742254979442805,0.005480927007738501,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:30.725689+00:00,test,129,magic_square_test,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Your previous code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    magic_sum = sum(my_matrix[0])
+    for row in my_matrix:
+        if sum(row) != magic_sum:
+            return False
+    for i in range(n):
+        if sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    return True
+
+Peer implementations:
+Agent A code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(row[i] for row in my_matrix) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Agent C code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",570,147,717,1.9498421160387807,,1,1,True,All tests passed.,,0.05139169696485624,All tests passed.,[],,,0.31723013520240784,1.0,1.0,0.6363636363636364,0.85,0.07,0.06,0.02,0.515,0.4123728876493194,False,below_threshold_skip_las,gate_score=0.412373 < threshold=0.515000,0.0029188329936005175,174,0,174,0.0017328030080534518,0.0029188329936005175,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:30.781188+00:00,test,129,magic_square_test,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Your previous code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Peer implementations:
+Agent A code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(row[i] for row in my_matrix) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Agent B code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    magic_sum = sum(my_matrix[0])
+    for row in my_matrix:
+        if sum(row) != magic_sum:
+            return False
+    for i in range(n):
+        if sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    return True
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",570,147,717,2.9186145960120484,,1,1,True,All tests passed.,,0.05517332098679617,All tests passed.,[],,,0.31723013520240784,1.0,1.0,0.6,0.85,0.07,0.06,0.02,0.515,0.41164561492204665,False,below_threshold_skip_las,gate_score=0.411646 < threshold=0.515000,0.0029848929843865335,174,0,174,0.001719633990433067,0.0029848929843865335,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:31.003387+00:00,test,129,magic_square_test,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Candidate B:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Candidate C:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A, B, and C are identical.""}","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",562,23,585,0.21039827697677538,,1,1,True,All tests passed.,,0.0634691949817352,All tests passed.,[],A,"Candidate A, B, and C are identical.",0.31723013520240784,1.0,1.0,0.6,0.85,0.07,0.06,0.02,0.515,0.41164561492204665,False,below_threshold_skip_las,gate_score=0.411646 < threshold=0.515000,0.004624524968676269,174,0,174,0.002873063029255718,0.004624524968676269,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:32.024146+00:00,test,129,magic_square_test,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Selected code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",271,147,418,0.9529869089601561,,1,1,True,All tests passed.,,0.06292568502249196,All tests passed.,[],,,0.31723013520240784,1.0,1.0,0.6,0.85,0.07,0.06,0.02,0.515,0.41164561492204665,False,below_threshold_skip_las,gate_score=0.411646 < threshold=0.515000,0.005623472039587796,174,0,174,0.0037442780449055135,0.005623472039587796,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:33.031723+00:00,test,129,magic_square_test,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Current code:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",279,147,426,0.9461747049936093,,1,1,True,All tests passed.,,0.05550262797623873,All tests passed.,[],,,0.31723013520240784,1.0,1.0,0.6,0.85,0.07,0.06,0.02,0.515,0.41164561492204665,False,below_threshold_skip_las,gate_score=0.411646 < threshold=0.515000,0.006336298014502972,174,0,174,0.004165102960541844,0.006336298014502972,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:33.095461+00:00,test,129,magic_square_test,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",0,0,0,0.05717815499519929,,1,1,True,All tests passed.,,0.05717815499519929,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,9.34904037398519,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:34.119278+00:00,test,129,magic_square_test,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: magic_square_test
+
+Problem:
+Write a function to calculate whether the matrix is a magic square.
+
+Function stub:
+def magic_square_test(my_matrix):
+    """"""Write a function to calculate whether the matrix is a magic square.""""""
+    pass
+
+
+Code to fix:
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+
+Official test examples:
+1. assert magic_square_test([[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]])==True
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True
+```","def magic_square_test(my_matrix):
+    n = len(my_matrix)
+    if any(len(row) != n for row in my_matrix):
+        return False
+    
+    magic_sum = sum(my_matrix[0])
+    
+    # Check rows and columns
+    for i in range(n):
+        if sum(my_matrix[i]) != magic_sum or sum(my_matrix[j][i] for j in range(n)) != magic_sum:
+            return False
+    
+    # Check diagonals
+    if sum(my_matrix[i][i] for i in range(n)) != magic_sum or sum(my_matrix[i][n-1-i] for i in range(n)) != magic_sum:
+        return False
+    
+    return True",395,147,542,0.9600514560006559,,1,1,True,All tests passed.,,0.06355423299828544,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,9.34904037398519,1,3,3,True

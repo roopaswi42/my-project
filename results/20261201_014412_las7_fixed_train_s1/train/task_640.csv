@@ -1,0 +1,608 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:30.542603+00:00,train,640,remove_parenthesis,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+```","def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')",140,97,237,1.9583164699724875,,0,3,False,Completed with failing tests.,,0.059184674988500774,"Test #1: AssertionError |  | assert remove_parenthesis([""python (chrome)""])==(""python"")
+Test #2: AssertionError |  | assert remove_parenthesis([""string(.abc)""])==(""string"")
+Test #3: AssertionError |  | assert remove_parenthesis([""alpha(num)""])==(""alpha"")","[{""index"": 0, ""test_case"": ""assert remove_parenthesis([\""python (chrome)\""])==(\""python\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert remove_parenthesis([\""string(.abc)\""])==(\""string\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_parenthesis([\""alpha(num)\""])==(\""alpha\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4775301218032837,1.0,1.0,0.6060606060606061,0.85,0.07,0.06,0.02,2.0,0.5480218156540032,False,below_threshold_skip_las,gate_score=0.548022 < threshold=2.000000,0.0065406080102548,126,0,126,0.004559422028250992,0.0065406080102548,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:32.573477+00:00,train,640,remove_parenthesis,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+```","def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')",140,97,237,1.9685029489919543,,0,3,False,Completed with failing tests.,,0.05549214000348002,"Test #1: AssertionError |  | assert remove_parenthesis([""python (chrome)""])==(""python"")
+Test #2: AssertionError |  | assert remove_parenthesis([""string(.abc)""])==(""string"")
+Test #3: AssertionError |  | assert remove_parenthesis([""alpha(num)""])==(""alpha"")","[{""index"": 0, ""test_case"": ""assert remove_parenthesis([\""python (chrome)\""])==(\""python\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert remove_parenthesis([\""string(.abc)\""])==(\""string\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_parenthesis([\""alpha(num)\""])==(\""alpha\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4775301218032837,1.0,1.0,0.5909090909090909,0.85,0.07,0.06,0.02,2.0,0.547718785350973,False,below_threshold_skip_las,gate_score=0.547719 < threshold=2.000000,0.00594760401872918,126,0,126,0.004097686032764614,0.00594760401872918,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:34.440372+00:00,train,640,remove_parenthesis,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+```","def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')",140,97,237,1.8051288920105435,,0,3,False,Completed with failing tests.,,0.055523836985230446,"Test #1: AssertionError |  | assert remove_parenthesis([""python (chrome)""])==(""python"")
+Test #2: AssertionError |  | assert remove_parenthesis([""string(.abc)""])==(""string"")
+Test #3: AssertionError |  | assert remove_parenthesis([""alpha(num)""])==(""alpha"")","[{""index"": 0, ""test_case"": ""assert remove_parenthesis([\""python (chrome)\""])==(\""python\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert remove_parenthesis([\""string(.abc)\""])==(\""string\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_parenthesis([\""alpha(num)\""])==(\""alpha\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4775301218032837,1.0,1.0,0.5606060606060606,0.85,0.07,0.06,0.02,2.0,0.5471127247449123,False,below_threshold_skip_las,gate_score=0.547113 < threshold=2.000000,0.005413550010416657,126,0,126,0.0035963309928774834,0.005413550010416657,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:36.699375+00:00,train,640,remove_parenthesis,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Your previous code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Peer implementations:
+Agent B code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Agent C code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Return only one Python code block."," 
+Explanation:
+- Use a stack to keep track of the opening parentheses.
+- When an opening parenthesis is encountered, push its index onto the stack.
+- When a closing parenthesis is encountered, pop the stack and ignore both the opening and closing parentheses.
+- Append all other characters to the result string.
+- Finally, return the result string with all parentheses removed.","Explanation:
+- Use a stack to keep track of the opening parentheses.
+- When an opening parenthesis is encountered, push its index onto the stack.
+- When a closing parenthesis is encountered, pop the stack and ignore both the opening and closing parentheses.
+- Append all other characters to the result string.
+- Finally, return the result string with all parentheses removed.",435,73,508,1.5244809750001878,,0,3,False,Compilation failed.,"Syntax error: invalid syntax (<unknown>, line 1)",0.05661787698045373,"Syntax error: invalid syntax (<unknown>, line 1)
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 795, in _evaluate_code_worker
+    ast.parse(code)
+  File ""/usr/lib/python3.12/ast.py"", line 52, in parse
+    return compile(source, filename, mode, flags,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""<unknown>"", line 1
+    Explanation:
+                ^
+SyntaxError: invalid syntax
+",[],,,0.4892742931842804,0.6666666666666666,0.3703703703703704,0.5970149253731343,0.85,0.07,0.06,0.02,2.0,0.4937493736400269,False,below_threshold_skip_las,gate_score=0.493749 < threshold=2.000000,0.005222640989813954,76,0,76,0.003493295982480049,0.005222640989813954,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:36.753302+00:00,train,640,remove_parenthesis,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Your previous code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Peer implementations:
+Agent A code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Agent C code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Return only one Python code block.",    return ''.join(result),return ''.join(result),435,7,442,1.800615462998394,,0,3,False,Runtime failure before tests.,"Execution failed: 'return' outside function (<string>, line 1)",0.05363266705535352,"Execution failed: 'return' outside function (<string>, line 1)
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 811, in _evaluate_code_worker
+    exec(code, namespace)
+  File ""<string>"", line 1
+SyntaxError: 'return' outside function
+",[],,,0.4978446066379547,0.8333333333333334,0.3703703703703704,0.582089552238806,0.85,0.07,0.06,0.02,2.0,0.5107356326129635,False,below_threshold_skip_las,gate_score=0.510736 < threshold=2.000000,0.0028761450084857643,10,0,10,0.0016081429785117507,0.0028761450084857643,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:36.796090+00:00,train,640,remove_parenthesis,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Your previous code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Peer implementations:
+Agent A code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Agent B code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+            result.append(char)
+        elif char == ')':
+            if stack:
+                start_index = stack.pop()
+                result = result[:start_index] + result[start_index+1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('(', '').replace(')', '')
+
+Return only one Python code block.",    return ''.join(result),return ''.join(result),435,7,442,2.1899884889717214,,0,3,False,Runtime failure before tests.,"Execution failed: 'return' outside function (<string>, line 1)",0.04255022300640121,"Execution failed: 'return' outside function (<string>, line 1)
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 811, in _evaluate_code_worker
+    exec(code, namespace)
+  File ""<string>"", line 1
+SyntaxError: 'return' outside function
+",[],,,0.4978446066379547,0.8333333333333334,0.3703703703703704,0.5522388059701493,0.85,0.07,0.06,0.02,2.0,0.5101386176875904,False,below_threshold_skip_las,gate_score=0.510139 < threshold=2.000000,0.0027163340128026903,10,0,10,0.0014935020008124411,0.0027163340128026903,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:37.317802+00:00,train,640,remove_parenthesis,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+Explanation:
+- Use a stack to keep track of the opening parentheses.
+- When an opening parenthesis is encountered, push its index onto the stack.
+- When a closing parenthesis is encountered, pop the stack and ignore both the opening and closing parentheses.
+- Append all other characters to the result string.
+- Finally, return the result string with all parentheses removed.
+
+Candidate B:
+return ''.join(result)
+
+Candidate C:
+return ''.join(result)
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","```json
+{
+  ""selected_agent"": ""Candidate A""
+}
+```",return ''.join(result),226,16,242,0.5106606250046752,,0,3,False,Runtime failure before tests.,"Execution failed: 'return' outside function (<string>, line 1)",0.04255022300640121,"Execution failed: 'return' outside function (<string>, line 1)
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 811, in _evaluate_code_worker
+    exec(code, namespace)
+  File ""<string>"", line 1
+SyntaxError: 'return' outside function
+",[],C,,0.4978446066379547,0.8571428571428571,1.0,0.5757575757575758,0.85,0.07,0.06,0.02,2.0,0.5561116385859843,False,below_threshold_skip_las,gate_score=0.556112 < threshold=2.000000,0.003545523970387876,10,0,10,0.0020239510340616107,0.003545523970387876,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:38.878623+00:00,train,640,remove_parenthesis,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Selected code:
+return ''.join(result)
+
+Return only one Python code block.","Here is the improved code:
+```python
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+        elif char == ')':
+            start_index = stack.pop()
+            result = result[:start_index] + result[start_index+len(s) - 1:]
+        else:
+            result.append(char)
+    return ''.join(result)
+```","def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+        elif char == ')':
+            start_index = stack.pop()
+            result = result[:start_index] + result[start_index+len(s) - 1:]
+        else:
+            result.append(char)
+    return ''.join(result)",143,90,233,1.505381311988458,,0,3,False,Completed with failing tests.,,0.05175850196974352,"Test #1: AssertionError |  | assert remove_parenthesis([""python (chrome)""])==(""python"")
+Test #2: AssertionError |  | assert remove_parenthesis([""string(.abc)""])==(""string"")
+Test #3: AssertionError |  | assert remove_parenthesis([""alpha(num)""])==(""alpha"")","[{""index"": 0, ""test_case"": ""assert remove_parenthesis([\""python (chrome)\""])==(\""python\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert remove_parenthesis([\""string(.abc)\""])==(\""string\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_parenthesis([\""alpha(num)\""])==(\""alpha\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4842412769794464,1.0,1.0,0.45454545454545453,0.85,0.07,0.06,0.02,2.0,0.5506959945234384,False,below_threshold_skip_las,gate_score=0.550696 < threshold=2.000000,0.006082297011744231,101,0,101,0.00398725998820737,0.006082297011744231,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:40.655694+00:00,train,640,remove_parenthesis,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Current code:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for char in s:
+        if char == '(':
+            stack.append(len(result))
+        elif char == ')':
+            start_index = stack.pop()
+            result = result[:start_index] + result[start_index+len(s) - 1:]
+        else:
+            result.append(char)
+    return ''.join(result)
+
+Return only one Python code block.","```python
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for i, char in enumerate(s):
+        if char == '(':
+            stack.append(i)
+        elif char == ')' and stack:
+            start_index = stack.pop()
+            result = result[:start_index] + result[len(s) - 1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('()', '')
+```","def remove_parenthesis(s):
+    stack = []
+    result = []
+    for i, char in enumerate(s):
+        if char == '(':
+            stack.append(i)
+        elif char == ')' and stack:
+            start_index = stack.pop()
+            result = result[:start_index] + result[len(s) - 1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('()', '')",225,90,315,1.7042842190130614,,0,3,False,Completed with failing tests.,,0.06646067200927064,"Test #1: AssertionError |  | assert remove_parenthesis([""python (chrome)""])==(""python"")
+Test #2: AssertionError |  | assert remove_parenthesis([""string(.abc)""])==(""string"")
+Test #3: AssertionError |  | assert remove_parenthesis([""alpha(num)""])==(""alpha"")","[{""index"": 0, ""test_case"": ""assert remove_parenthesis([\""python (chrome)\""])==(\""python\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert remove_parenthesis([\""string(.abc)\""])==(\""string\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_parenthesis([\""alpha(num)\""])==(\""alpha\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48017433285713196,1.0,1.0,0.5757575757575758,0.85,0.07,0.06,0.02,2.0,0.5496633344437136,False,below_threshold_skip_las,gate_score=0.549663 < threshold=2.000000,0.006131611997261643,114,0,114,0.004026820010039955,0.006131611997261643,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:40.714801+00:00,train,640,remove_parenthesis,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert remove_parenthesis([\""python (chrome)\""])==(\""python\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert remove_parenthesis([\""string(.abc)\""])==(\""string\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_parenthesis([\""alpha(num)\""])==(\""alpha\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def remove_parenthesis(s):
+    stack = []
+    result = []
+    for i, char in enumerate(s):
+        if char == '(':
+            stack.append(i)
+        elif char == ')' and stack:
+            start_index = stack.pop()
+            result = result[:start_index] + result[len(s) - 1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('()', '')",0,0,0,0.05270151299191639,,0,3,False,Completed with failing tests.,,0.05270151299191639,"Test #1: AssertionError |  | assert remove_parenthesis([""python (chrome)""])==(""python"")
+Test #2: AssertionError |  | assert remove_parenthesis([""string(.abc)""])==(""string"")
+Test #3: AssertionError |  | assert remove_parenthesis([""alpha(num)""])==(""alpha"")","[{""index"": 0, ""test_case"": ""assert remove_parenthesis([\""python (chrome)\""])==(\""python\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert remove_parenthesis([\""string(.abc)\""])==(\""string\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_parenthesis([\""alpha(num)\""])==(\""alpha\"")"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,14.181356043030974,3,0,3,False
+20261201_014412_las7_fixed_train_s1,2026-12-01T07:00:42.705910+00:00,train,640,remove_parenthesis,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: remove_parenthesis
+
+Problem:
+Write a function to remove the parenthesis and what is inbetween them from a string.
+
+Function stub:
+def remove_parenthesis(items):
+    """"""Write a function to remove the parenthesis and what is inbetween them from a string.""""""
+    pass
+
+
+Code to fix:
+def remove_parenthesis(s):
+    stack = []
+    result = []
+    for i, char in enumerate(s):
+        if char == '(':
+            stack.append(i)
+        elif char == ')' and stack:
+            start_index = stack.pop()
+            result = result[:start_index] + result[len(s) - 1:]
+        else:
+            result.append(char)
+    return ''.join(result).replace('()', '')
+
+Official test examples:
+1. assert remove_parenthesis([""python (chrome)""])==(""python"")
+2. assert remove_parenthesis([""string(.abc)""])==(""string"")
+3. assert remove_parenthesis([""alpha(num)""])==(""alpha"")
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def remove_parenthesis(s):
+    stack = []
+    for i, char in enumerate(s):
+        if char == '(':
+            stack.append(i)
+        elif char == ')' and stack:
+            stack.pop()
+    return ''.join(s[i] for i in range(len(s)) if i not in stack)
+
+official_test = remove_parenthesis
+assert official_test(""abc"") == ""abc""
+assert official_test(""a(bc)d"") == ""ad""
+assert official_test(""(a(b)c)d"") == ""acd""
+```","def remove_parenthesis(s):
+    stack = []
+    for i, char in enumerate(s):
+        if char == '(':
+            stack.append(i)
+        elif char == ')' and stack:
+            stack.pop()
+    return ''.join(s[i] for i in range(len(s)) if i not in stack)
+
+official_test = remove_parenthesis
+assert official_test(""abc"") == ""abc""
+assert official_test(""a(bc)d"") == ""ad""
+assert official_test(""(a(b)c)d"") == ""acd""",376,111,487,1.928618990990799,,0,3,False,Runtime failure before tests.,Execution failed: ,0.06229367101332173,"Execution failed: 
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 811, in _evaluate_code_worker
+    exec(code, namespace)
+  File ""<string>"", line 12, in <module>
+AssertionError
+",[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,14.181356043030974,3,0,3,False

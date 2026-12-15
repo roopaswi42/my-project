@@ -1,0 +1,930 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:33.354512+00:00,test,160,find_solution,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+```","def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)",162,150,312,0.9471229229820892,,0,1,False,Completed with failing tests.,,0.053547760006040335,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.40287065505981445,1.0,1.0,0.7289719626168224,0.85,0.07,0.06,0.02,0.515,0.48701949605317874,False,below_threshold_skip_las,gate_score=0.487019 < threshold=0.515000,0.005582910031080246,141,0,141,0.0037717079976573586,0.005582910031080246,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:34.495165+00:00,test,160,find_solution,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+```","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None",162,169,331,1.0695107769570313,,0,1,False,Completed with failing tests.,,0.06519594800192863,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3715963661670685,1.0,0.5909090909090909,0.5818181818181818,0.85,0.07,0.06,0.02,0.515,0.4288569112420082,False,below_threshold_skip_las,gate_score=0.428857 < threshold=0.515000,0.005897294031456113,166,0,166,0.003987794043496251,0.005897294031456113,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:35.512721+00:00,test,160,find_solution,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+```","def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)",162,150,312,0.9502934250049293,,0,1,False,Completed with failing tests.,,0.060873488953802735,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.40287065505981445,1.0,0.7272727272727272,0.6222222222222222,0.85,0.07,0.06,0.02,0.515,0.4657935921543776,False,below_threshold_skip_las,gate_score=0.465794 < threshold=0.515000,0.00587610196089372,141,0,141,0.003970898978877813,0.00587610196089372,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:39.202420+00:00,test,160,find_solution,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Your previous code:
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+
+Peer implementations:
+Agent B code:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+
+Agent C code:
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+
+Return only one Python code block.","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None",635,164,799,1.0822085399995558,,0,1,False,Completed with failing tests.,,0.057059176033362746,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3776593506336212,1.0,0.903968253968254,0.7222222222222222,0.85,0.07,0.06,0.02,0.515,0.4587326702608002,False,below_threshold_skip_las,gate_score=0.458733 < threshold=0.515000,0.0052643700037151575,164,0,164,0.0035536999930627644,0.0052643700037151575,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:39.253553+00:00,test,160,find_solution,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Your previous code:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+
+Peer implementations:
+Agent A code:
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+
+Agent C code:
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+
+Return only one Python code block.","```python
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x, y = y1 - (y // x) * x1, x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(abs(a), abs(b))
+    if n % gcd_val != 0:
+        return None
+    x *= n // gcd_val
+    y *= n // gcd_val
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+```","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x, y = y1 - (y // x) * x1, x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(abs(a), abs(b))
+    if n % gcd_val != 0:
+        return None
+    x *= n // gcd_val
+    y *= n // gcd_val
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)",635,193,828,2.35125203296775,,0,1,False,Completed with failing tests.,,0.05078043701360002,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3378255069255829,1.0,0.903968253968254,0.5714285714285714,0.85,0.07,0.06,0.02,0.515,0.42185803009309464,False,below_threshold_skip_las,gate_score=0.421858 < threshold=0.515000,0.003043489996343851,189,0,189,0.0018212770228274167,0.003043489996343851,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:39.304814+00:00,test,160,find_solution,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Your previous code:
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+
+Peer implementations:
+Agent A code:
+def find_solution(a, b, n):
+    def egcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        else:
+            g, y, x = egcd(b % a, a)
+            return (g, x - (b // a) * y, y)
+
+    g, x, y = egcd(abs(a), abs(b))
+    if n % g != 0:
+        return None
+    x *= n // g
+    y *= n // g
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+
+Agent B code:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+
+Return only one Python code block.","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(abs(a), abs(b))
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        if a < 0:
+            x = -x
+        if b < 0:
+            y = -y
+        return (x, y)
+    else:
+        return None","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(abs(a), abs(b))
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        if a < 0:
+            x = -x
+        if b < 0:
+            y = -y
+        return (x, y)
+    else:
+        return None",635,192,827,3.6226486950181425,,0,1,False,Completed with failing tests.,,0.050932164944242686,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3556123673915863,1.0,0.903968253968254,0.6086956521739131,0.85,0.07,0.06,0.02,0.515,0.43772220310410437,False,below_threshold_skip_las,gate_score=0.437722 < threshold=0.515000,0.002970891015138477,190,0,190,0.001774074975401163,0.002970891015138477,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:39.613344+00:00,test,160,find_solution,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+
+Candidate B:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x, y = y1 - (y // x) * x1, x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(abs(a), abs(b))
+    if n % gcd_val != 0:
+        return None
+    x *= n // gcd_val
+    y *= n // gcd_val
+    if a < 0:
+        x = -x
+    if b < 0:
+        y = -y
+    return (x, y)
+
+Candidate C:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(x, y):
+        if x == 0:
+            return (y, 0, 1)
+        gcd, x1, y1 = extended_gcd(y % x, x)
+        x = y1 - (y // x) * x1
+        y = x1
+        return gcd, x, y
+
+    gcd_val, x, y = extended_gcd(abs(a), abs(b))
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        if a < 0:
+            x = -x
+        if b < 0:
+            y = -y
+        return (x, y)
+    else:
+        return None
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A is correct and more concise, avoiding unnecessary checks for negative values of a and b.""}","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None",711,32,743,0.29686733399285004,,0,1,False,Completed with failing tests.,,0.057059176033362746,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Candidate A is correct and more concise, avoiding unnecessary checks for negative values of a and b.",0.3776593506336212,1.0,1.0,0.6,0.85,0.07,0.06,0.02,0.515,0.46301044803857805,False,below_threshold_skip_las,gate_score=0.463010 < threshold=0.515000,0.004184681980405003,164,0,164,0.002675976022146642,0.004184681980405003,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:40.767141+00:00,test,160,find_solution,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Selected code:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+
+Return only one Python code block.","```python
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+```","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None",324,169,493,1.085051950009074,,0,1,False,Completed with failing tests.,,0.06435015302849934,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3776593506336212,1.0,1.0,0.5789473684210527,0.85,0.07,0.06,0.02,0.515,0.4625893954069991,False,below_threshold_skip_las,gate_score=0.462589 < threshold=0.515000,0.0056833819835446775,164,0,164,0.003802424995228648,0.0056833819835446775,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:41.920055+00:00,test,160,find_solution,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Current code:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+
+Return only one Python code block.","```python
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+```","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None",332,169,501,1.080978536978364,,0,1,False,Completed with failing tests.,,0.06597264000447467,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3776593506336212,1.0,1.0,0.5555555555555556,0.85,0.07,0.06,0.02,0.515,0.46212155914968917,False,below_threshold_skip_las,gate_score=0.462122 < threshold=0.515000,0.006000520021189004,164,0,164,0.004133564012590796,0.006000520021189004,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:41.981900+00:00,test,160,find_solution,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None",0,0,0,0.055434727051761,,0,1,False,Completed with failing tests.,,0.055434727051761,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,10.803507482050918,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:43.156681+00:00,test,160,find_solution,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: find_solution
+
+Problem:
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+
+Function stub:
+def find_solution(a, b, n):
+    """"""Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.""""""
+    pass
+
+
+Code to fix:
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+
+Official test examples:
+1. assert find_solution(2, 3, 7) == (2, 1)
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None
+```","def find_solution(a, b, n):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+
+    def extended_gcd(a, b):
+        if a == 0:
+            return (b, 0, 1)
+        g, x1, y1 = extended_gcd(b % a, a)
+        x = y1 - (b // a) * x1
+        y = x1
+        return g, x, y
+
+    gcd_val, x, y = extended_gcd(a, b)
+    if n % gcd_val == 0:
+        x *= n // gcd_val
+        y *= n // gcd_val
+        return (x, y)
+    else:
+        return None",432,169,601,1.1090149510418996,,0,1,False,Completed with failing tests.,,0.06548357201972976,"Test #1: AssertionError |  | assert find_solution(2, 3, 7) == (2, 1)","[{""index"": 0, ""test_case"": ""assert find_solution(2, 3, 7) == (2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,10.803507482050918,1,1,3,False

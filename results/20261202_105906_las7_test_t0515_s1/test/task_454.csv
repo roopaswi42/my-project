@@ -1,0 +1,341 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:52.863788+00:00,test,454,text_match_wordz,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: text_match_wordz
+
+Problem:
+Write a function that matches a word containing 'z'.
+
+Function stub:
+def text_match_wordz(text):
+    """"""Write a function that matches a word containing 'z'.""""""
+    pass
+
+
+Return only one Python code block.","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))",129,28,157,0.2117938440060243,,0,1,False,Completed with failing tests.,,0.05671526299556717,"Test #1: AssertionError |  | assert text_match_wordz(""pythonz."")==True","[{""index"": 0, ""test_case"": ""assert text_match_wordz(\""pythonz.\"")==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6926336288452148,1.0,1.0,0.6632653061224489,0.85,0.07,0.06,0.02,0.515,0.7320038906408817,True,passed_threshold_call_las,gate_score=0.732004 >= threshold=0.515000,0.005242468032520264,41,0,41,0.0035949230077676475,0.005242468032520264,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2699548189993948,296,8,304,0.2699548189993948,296,8,,,False,,,3.1305757450172678,1,1,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:53.432806+00:00,test,454,text_match_wordz,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: text_match_wordz
+
+Problem:
+Write a function that matches a word containing 'z'.
+
+Function stub:
+def text_match_wordz(text):
+    """"""Write a function that matches a word containing 'z'.""""""
+    pass
+
+
+Return only one Python code block.","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))",129,34,163,0.2365049800137058,,1,1,True,All tests passed.,,0.05694622203009203,All tests passed.,[],,,0.6738463640213013,1.0,0.6666666666666666,0.5245901639344263,0.85,0.07,0.06,0.02,0.515,0.6899278793634611,True,passed_threshold_call_las,gate_score=0.689928 >= threshold=0.515000,0.005152311990968883,46,0,46,0.0035456980112940073,0.005152311990968883,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22155306598870084,302,8,310,0.22155306598870084,302,8,,,False,,,3.1305757450172678,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:53.976553+00:00,test,454,text_match_wordz,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: text_match_wordz
+
+Problem:
+Write a function that matches a word containing 'z'.
+
+Function stub:
+def text_match_wordz(text):
+    """"""Write a function that matches a word containing 'z'.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def text_match_wordz(text):
+    patterns = r'\b\w*z\w*\b'
+    return bool(re.search(patterns, text))
+```","import re
+
+def text_match_wordz(text):
+    patterns = r'\b\w*z\w*\b'
+    return bool(re.search(patterns, text))",129,39,168,0.2521545569761656,,1,1,True,All tests passed.,,0.06452313100453466,All tests passed.,[],,,0.6855748891830444,1.0,0.6954365079365079,0.48120300751879697,0.85,0.07,0.06,0.02,0.515,0.7010432715115192,True,passed_threshold_call_las,gate_score=0.701043 >= threshold=0.515000,0.006055795005522668,44,0,44,0.004018442006781697,0.006055795005522668,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+import re
+
+def text_match_wordz(text):
+    patterns = r'\b\w*z\w*\b'
+    return bool(re.search(patterns, text))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2290954630007036,303,8,311,0.2290954630007036,303,8,,,False,,,3.1305757450172678,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:55.023444+00:00,test,454,text_match_wordz,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: text_match_wordz
+
+Problem:
+Write a function that matches a word containing 'z'.
+
+Function stub:
+def text_match_wordz(text):
+    """"""Write a function that matches a word containing 'z'.""""""
+    pass
+
+
+Your previous code:
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))
+
+Peer implementations:
+Agent B code:
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+
+Agent C code:
+import re
+
+def text_match_wordz(text):
+    patterns = r'\b\w*z\w*\b'
+    return bool(re.search(patterns, text))
+
+Return only one Python code block.","```python
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+```","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))",242,38,280,0.26616985897999257,,1,1,True,All tests passed.,,0.057669812988024205,All tests passed.,[],,,0.6738463640213013,1.0,0.7777777777777777,0.6610169491525424,0.85,0.07,0.06,0.02,0.515,0.7004341928456014,True,passed_threshold_call_las,gate_score=0.700434 >= threshold=0.515000,0.00505433400394395,46,0,46,0.00346275296760723,0.00505433400394395,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.2061255740118213,305,7,312,0.2061255740118213,305,7,,test,True,testing,debate_final,3.1305757450172678,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:55.072539+00:00,test,454,text_match_wordz,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: text_match_wordz
+
+Problem:
+Write a function that matches a word containing 'z'.
+
+Function stub:
+def text_match_wordz(text):
+    """"""Write a function that matches a word containing 'z'.""""""
+    pass
+
+
+Your previous code:
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+
+Peer implementations:
+Agent A code:
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))
+
+Agent C code:
+import re
+
+def text_match_wordz(text):
+    patterns = r'\b\w*z\w*\b'
+    return bool(re.search(patterns, text))
+
+Return only one Python code block.","```python
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))
+```","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))",242,32,274,0.48964911099756137,,0,1,False,Completed with failing tests.,,0.04881073901196942,"Test #1: AssertionError |  | assert text_match_wordz(""pythonz."")==True","[{""index"": 0, ""test_case"": ""assert text_match_wordz(\""pythonz.\"")==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.1305757450172678,1,1,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:55.127488+00:00,test,454,text_match_wordz,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: text_match_wordz
+
+Problem:
+Write a function that matches a word containing 'z'.
+
+Function stub:
+def text_match_wordz(text):
+    """"""Write a function that matches a word containing 'z'.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def text_match_wordz(text):
+    patterns = r'\b\w*z\w*\b'
+    return bool(re.search(patterns, text))
+
+Peer implementations:
+Agent A code:
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\bz\S*', text, re.IGNORECASE))
+
+Agent B code:
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+
+Return only one Python code block.","```python
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+```","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))",242,38,280,0.7508041340042837,,1,1,True,All tests passed.,,0.054641785041894764,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.1305757450172678,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:55.400585+00:00,test,454,text_match_wordz,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))",0,0,0,0.06150156300282106,,1,1,True,All tests passed.,,0.06150156300282106,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,3.1305757450172678,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:17:55.725232+00:00,test,454,text_match_wordz,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: text_match_wordz
+
+Problem:
+Write a function that matches a word containing 'z'.
+
+Function stub:
+def text_match_wordz(text):
+    """"""Write a function that matches a word containing 'z'.""""""
+    pass
+
+
+Code to fix:
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+
+Official test examples:
+1. assert text_match_wordz(""pythonz."")==True
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))
+```","def text_match_wordz(text):
+    import re
+    return bool(re.search(r'\b\w*z\w*\b', text, re.IGNORECASE))",234,38,272,0.2726449460024014,,1,1,True,All tests passed.,,0.05180122097954154,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,3.1305757450172678,1,3,3,True

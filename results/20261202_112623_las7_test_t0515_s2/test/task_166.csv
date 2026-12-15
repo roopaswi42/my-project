@@ -1,0 +1,488 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:51.007885+00:00,test,166,find_even_pair,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_even_pair
+
+Problem:
+Write a function that counts the number of pairs of integers in a list that xor to an even number.
+
+Function stub:
+def find_even_pair(A):
+    """"""Write a function that counts the number of pairs of integers in a list that xor to an even number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_even_pair(A):
+    from collections import defaultdict
+    
+    count = 0
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count += even_count * (even_count - 1) // 2
+    count += odd_count * (odd_count - 1) // 2
+    
+    return count
+```","def find_even_pair(A):
+    from collections import defaultdict
+    
+    count = 0
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count += even_count * (even_count - 1) // 2
+    count += odd_count * (odd_count - 1) // 2
+    
+    return count",146,108,254,0.6920928639592603,,1,1,True,All tests passed.,,0.05829435895429924,All tests passed.,[],,,0.4447064697742462,1.0,1.0,0.7105263157894737,0.85,0.07,0.06,0.02,0.515,0.5222110256238988,True,passed_threshold_call_las,gate_score=0.522211 >= threshold=0.515000,0.005152511002961546,95,0,95,0.0034154009772464633,0.005152511002961546,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def find_even_pair(A):
+    from collections import defaultdict
+    
+    count = 0
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count += even_count * (even_count - 1) // 2
+    count += odd_count * (odd_count - 1) // 2
+    
+    return count
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23036063002655283,372,8,380,0.23036063002655283,372,8,,,False,,,4.364677814999595,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:51.808622+00:00,test,166,find_even_pair,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_even_pair
+
+Problem:
+Write a function that counts the number of pairs of integers in a list that xor to an even number.
+
+Function stub:
+def find_even_pair(A):
+    """"""Write a function that counts the number of pairs of integers in a list that xor to an even number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_even_pair(A):
+    def count_even_pairs(arr):
+        count = 0
+        n = len(arr)
+        for i in range(n):
+            for j in i + 1:
+                if (arr[i] ^ arr[j]) % 2 == 0:
+                    count += 1
+        return count
+    
+    return count_even_pairs(A)
+```","def find_even_pair(A):
+    def count_even_pairs(arr):
+        count = 0
+        n = len(arr)
+        for i in range(n):
+            for j in i + 1:
+                if (arr[i] ^ arr[j]) % 2 == 0:
+                    count += 1
+        return count
+    
+    return count_even_pairs(A)",146,80,226,0.5058601879864,,0,1,False,Completed with failing tests.,,0.05905540700769052,"Test #1: TypeError | 'int' object is not iterable | assert find_even_pair([5, 4, 7, 2, 1]) == 4","[{""index"": 0, ""test_case"": ""assert find_even_pair([5, 4, 7, 2, 1]) == 4"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 11, in find_even_pair\n  File \""<string>\"", line 6, in count_even_pairs\nTypeError: 'int' object is not iterable\n""}]",,,0.4243392050266266,1.0,0.4230769230769231,0.5517241379310345,0.85,0.07,0.06,0.02,0.515,0.46133819164663786,False,below_threshold_skip_las,gate_score=0.461338 < threshold=0.515000,0.005710151977837086,83,0,83,0.0033129159710370004,0.005710151977837086,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.364677814999595,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:52.353457+00:00,test,166,find_even_pair,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_even_pair
+
+Problem:
+Write a function that counts the number of pairs of integers in a list that xor to an even number.
+
+Function stub:
+def find_even_pair(A):
+    """"""Write a function that counts the number of pairs of integers in a list that xor to an even number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_even_pair(A):
+    def is_even(x):
+        return x % 2 == 0
+    
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if is_even(A[i] ^ A[j]):
+                count += 1
+    return count
+```","def find_even_pair(A):
+    def is_even(x):
+        return x % 2 == 0
+    
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if is_even(A[i] ^ A[j]):
+                count += 1
+    return count",146,75,221,0.4749826189945452,,1,1,True,All tests passed.,,0.06382724503055215,All tests passed.,[],,,0.4663878381252289,1.0,0.5376923076923077,0.5957446808510638,0.85,0.07,0.06,0.02,0.515,0.5059830175619274,False,below_threshold_skip_las,gate_score=0.505983 < threshold=0.515000,0.0054309809929691255,78,0,78,0.0035820920020341873,0.0054309809929691255,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.364677814999595,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:53.981332+00:00,test,166,find_even_pair,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_even_pair
+
+Problem:
+Write a function that counts the number of pairs of integers in a list that xor to an even number.
+
+Function stub:
+def find_even_pair(A):
+    """"""Write a function that counts the number of pairs of integers in a list that xor to an even number.""""""
+    pass
+
+
+Your previous code:
+def find_even_pair(A):
+    from collections import defaultdict
+    
+    count = 0
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count += even_count * (even_count - 1) // 2
+    count += odd_count * (odd_count - 1) // 2
+    
+    return count
+
+Peer implementations:
+Agent B code:
+def find_even_pair(A):
+    def count_even_pairs(arr):
+        count = 0
+        n = len(arr)
+        for i in range(n):
+            for j in i + 1:
+                if (arr[i] ^ arr[j]) % 2 == 0:
+                    count += 1
+        return count
+    
+    return count_even_pairs(A)
+
+Agent C code:
+def find_even_pair(A):
+    def is_even(x):
+        return x % 2 == 0
+    
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if is_even(A[i] ^ A[j]):
+                count += 1
+    return count
+
+Return only one Python code block.","def find_even_pair(A):
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if (A[i] ^ A[j]) % 2 == 0:
+                count += 1
+    return count","def find_even_pair(A):
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if (A[i] ^ A[j]) % 2 == 0:
+                count += 1
+    return count",413,60,473,0.41424069699132815,,1,1,True,All tests passed.,,0.05644855595892295,All tests passed.,[],,,0.5229752063751221,1.0,0.6795321637426901,0.7130434782608696,0.85,0.07,0.06,0.02,0.515,0.5663570464460596,True,passed_threshold_call_las,gate_score=0.566357 >= threshold=0.515000,0.004987631982658058,65,0,65,0.0033605489879846573,0.004987631982658058,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def find_even_pair(A):
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if (A[i] ^ A[j]) % 2 == 0:
+                count += 1
+    return count
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.25494199397508055,332,8,340,0.25494199397508055,332,8,,,False,,,4.364677814999595,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:54.033494+00:00,test,166,find_even_pair,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_even_pair
+
+Problem:
+Write a function that counts the number of pairs of integers in a list that xor to an even number.
+
+Function stub:
+def find_even_pair(A):
+    """"""Write a function that counts the number of pairs of integers in a list that xor to an even number.""""""
+    pass
+
+
+Your previous code:
+def find_even_pair(A):
+    def count_even_pairs(arr):
+        count = 0
+        n = len(arr)
+        for i in range(n):
+            for j in i + 1:
+                if (arr[i] ^ arr[j]) % 2 == 0:
+                    count += 1
+        return count
+    
+    return count_even_pairs(A)
+
+Peer implementations:
+Agent A code:
+def find_even_pair(A):
+    from collections import defaultdict
+    
+    count = 0
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count += even_count * (even_count - 1) // 2
+    count += odd_count * (odd_count - 1) // 2
+    
+    return count
+
+Agent C code:
+def find_even_pair(A):
+    def is_even(x):
+        return x % 2 == 0
+    
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if is_even(A[i] ^ A[j]):
+                count += 1
+    return count
+
+Return only one Python code block.","def find_even_pair(A):
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    return even_count * (even_count - 1) // 2 + odd_count * (odd_count - 1) // 2","def find_even_pair(A):
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    return even_count * (even_count - 1) // 2 + odd_count * (odd_count - 1) // 2",413,83,496,0.9747943539987318,,1,1,True,All tests passed.,,0.05194699700223282,All tests passed.,[],,,0.5206555724143982,1.0,0.6795321637426901,0.5423728813559322,0.85,0.07,0.06,0.02,0.515,0.5609719456413454,True,passed_threshold_call_las,gate_score=0.560972 >= threshold=0.515000,0.003781332983635366,81,0,81,0.002462774980813265,0.003781332983635366,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def find_even_pair(A):
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    return even_count * (even_count - 1) // 2 + odd_count * (odd_count - 1) // 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""next_action"": ""early_exit_to:final""}",early_exit,,,0.27285486995242536,355,12,367,0.27285486995242536,355,12,,early_exit,True,final_output_unit,debate_final,4.364677814999595,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:54.084825+00:00,test,166,find_even_pair,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_even_pair
+
+Problem:
+Write a function that counts the number of pairs of integers in a list that xor to an even number.
+
+Function stub:
+def find_even_pair(A):
+    """"""Write a function that counts the number of pairs of integers in a list that xor to an even number.""""""
+    pass
+
+
+Your previous code:
+def find_even_pair(A):
+    def is_even(x):
+        return x % 2 == 0
+    
+    count = 0
+    for i in range(len(A)):
+        for j in range(i + 1, len(A)):
+            if is_even(A[i] ^ A[j]):
+                count += 1
+    return count
+
+Peer implementations:
+Agent A code:
+def find_even_pair(A):
+    from collections import defaultdict
+    
+    count = 0
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count += even_count * (even_count - 1) // 2
+    count += odd_count * (odd_count - 1) // 2
+    
+    return count
+
+Agent B code:
+def find_even_pair(A):
+    def count_even_pairs(arr):
+        count = 0
+        n = len(arr)
+        for i in range(n):
+            for j in i + 1:
+                if (arr[i] ^ arr[j]) % 2 == 0:
+                    count += 1
+        return count
+    
+    return count_even_pairs(A)
+
+Return only one Python code block.","def find_even_pair(A):
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count = even_count * (even_count - 1) // 2 + odd_count * (odd_count - 1) // 2
+    
+    return count","def find_even_pair(A):
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    count = even_count * (even_count - 1) // 2 + odd_count * (odd_count - 1) // 2
+    
+    return count",413,88,501,1.562460273038596,,1,1,True,All tests passed.,,0.051034940988756716,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.364677814999595,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:54.621803+00:00,test,166,find_even_pair,7,final_output_unit,las_router,router_local_control,,Apply LAS early-exit decision.,"{""action"": ""early_exit"", ""source_stage"": ""debate_final"", ""source_agent"": ""debate_agent_B"", ""reason"": ""gate_score=0.560972 >= threshold=0.515000""}","def find_even_pair(A):
+    even_count = 0
+    odd_count = 0
+    
+    for num in A:
+        if num % 2 == 0:
+            even_count += 1
+        else:
+            odd_count += 1
+    
+    return even_count * (even_count - 1) // 2 + odd_count * (odd_count - 1) // 2",0,0,0,0.0,,1,1,True,All tests passed.,,0.05194699700223282,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,early_exit,True,final_output_unit,debate_final,4.364677814999595,1,3,3,True

@@ -1,0 +1,529 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:13.859170+00:00,test,138,is_Sum_Of_Powers_Of_Two,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""
+    Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+    """"""
+    return n & (n - 1) == 0 and n != 0
+```","def is_Sum_Of_Powers_Of_Two(n):
+    """"""
+    Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+    """"""
+    return n & (n - 1) == 0 and n != 0",164,65,229,0.42091864201938733,,0,1,False,Completed with failing tests.,,0.0643404969596304,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6097460985183716,1.0,1.0,0.7346938775510204,0.85,0.07,0.06,0.02,0.515,0.6629780612916363,True,passed_threshold_call_las,gate_score=0.662978 >= threshold=0.515000,0.005199681967496872,65,0,65,0.0034180040238425136,0.005199681967496872,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""
+    Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+    """"""
+    return n & (n - 1) == 0 and n != 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""continue processing""}",refinement,,,0.232938673987519,329,8,337,0.232938673987519,329,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:14.394980+00:00,test,138,is_Sum_Of_Powers_Of_Two,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+```","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",164,36,200,0.24102419900009409,,0,1,False,Completed with failing tests.,,0.05634797300444916,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6294713020324707,1.0,0.2413793103448276,0.62,0.85,0.07,0.06,0.02,0.515,0.6243471584517379,True,passed_threshold_call_las,gate_score=0.624347 >= threshold=0.515000,0.004660287988372147,35,0,35,0.003085403994191438,0.004660287988372147,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23209957900689915,300,8,308,0.23209957900689915,300,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:14.933774+00:00,test,138,is_Sum_Of_Powers_Of_Two,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+```","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",164,36,200,0.24106485000811517,,0,1,False,Completed with failing tests.,,0.060519624035805464,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6294713020324707,1.0,0.4942528735632184,0.6585365853658537,0.85,0.07,0.06,0.02,0.515,0.6428190395843425,True,passed_threshold_call_las,gate_score=0.642819 >= threshold=0.515000,0.004425183986313641,35,0,35,0.0028664330020546913,0.004425183986313641,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22438523400342092,300,8,308,0.22438523400342092,300,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:15.912727+00:00,test,138,is_Sum_Of_Powers_Of_Two,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Your previous code:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""
+    Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+    """"""
+    return n & (n - 1) == 0 and n != 0
+
+Peer implementations:
+Agent B code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Agent C code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Return only one Python code block.","```python
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+```","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",305,36,341,0.25730234902584925,,0,1,False,Completed with failing tests.,,0.05614724999759346,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6294713020324707,1.0,1.0,0.7272727272727273,0.85,0.07,0.06,0.02,0.515,0.6795960612730546,True,passed_threshold_call_las,gate_score=0.679596 >= threshold=0.515000,0.004731526016257703,35,0,35,0.003115848987363279,0.004731526016257703,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23229341203114018,303,8,311,0.23229341203114018,303,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:15.961610+00:00,test,138,is_Sum_Of_Powers_Of_Two,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Your previous code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Peer implementations:
+Agent A code:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""
+    Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+    """"""
+    return n & (n - 1) == 0 and n != 0
+
+Agent C code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Return only one Python code block.","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",305,31,336,0.47541337099391967,,0,1,False,Completed with failing tests.,,0.04857304797042161,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6294713020324707,1.0,1.0,0.6078431372549019,0.85,0.07,0.06,0.02,0.515,0.6772074694726982,True,passed_threshold_call_las,gate_score=0.677207 >= threshold=0.515000,0.0034271689946763217,35,0,35,0.002159547002520412,0.0034271689946763217,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22391596698435023,303,8,311,0.22391596698435023,303,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:16.013192+00:00,test,138,is_Sum_Of_Powers_Of_Two,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Your previous code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Peer implementations:
+Agent A code:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""
+    Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+    """"""
+    return n & (n - 1) == 0 and n != 0
+
+Agent B code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Return only one Python code block.","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",305,31,336,0.6902940099826083,,0,1,False,Completed with failing tests.,,0.05125975899863988,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6294713020324707,1.0,1.0,0.6428571428571429,0.85,0.07,0.06,0.02,0.515,0.677907749584743,True,passed_threshold_call_las,gate_score=0.677908 >= threshold=0.515000,0.003388690995052457,35,0,35,0.002133497968316078,0.003388690995052457,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 6
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.21979378000833094,303,8,311,0.21979378000833094,303,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:16.927879+00:00,test,138,is_Sum_Of_Powers_Of_Two,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Candidate B:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Candidate C:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""All candidates are identical and correct, but A is selected for being the first distinct implementation.""}","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",262,31,293,0.2268259449629113,,0,1,False,Completed with failing tests.,,0.05614724999759346,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"All candidates are identical and correct, but A is selected for being the first distinct implementation.",0.6294713020324707,1.0,1.0,0.6111111111111112,0.85,0.07,0.06,0.02,0.515,0.6772728289498223,True,passed_threshold_call_las,gate_score=0.677273 >= threshold=0.515000,0.00421722000464797,35,0,35,0.0025857100263237953,0.00421722000464797,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""consensus_agent""
+agent_role: ""Select the strongest candidate implementation.""
+step_id: 7
+stage_name: ""consensus""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.24477666895836592,299,8,307,0.24477666895836592,299,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:17.488153+00:00,test,138,is_Sum_Of_Powers_Of_Two,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Selected code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Return only one Python code block.","```python
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+```","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",193,36,229,0.25208792503690347,,0,1,False,Completed with failing tests.,,0.05897071800427511,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6294713020324707,1.0,1.0,0.5882352941176471,0.85,0.07,0.06,0.02,0.515,0.676815312609953,True,passed_threshold_call_las,gate_score=0.676815 >= threshold=0.515000,0.0049526700167916715,35,0,35,0.0033706339891068637,0.0049526700167916715,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""reflection_agent""
+agent_role: ""Self-reflect and improve selected code.""
+step_id: 8
+stage_name: ""reflection""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22943403903627768,299,8,307,0.22943403903627768,299,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:18.030310+00:00,test,138,is_Sum_Of_Powers_Of_Two,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Current code:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Return only one Python code block.","```python
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+```","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",201,36,237,0.2485098890028894,,0,1,False,Completed with failing tests.,,0.05889917101012543,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6294713020324707,1.0,1.0,0.625,0.85,0.07,0.06,0.02,0.515,0.6775506067276,True,passed_threshold_call_las,gate_score=0.677551 >= threshold=0.515000,0.004565055016428232,35,0,35,0.0030105699552223086,0.004565055016428232,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""verification_agent""
+agent_role: ""Verify against edge cases and refine if needed.""
+step_id: 9
+stage_name: ""verification""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2202315600006841,300,8,308,0.2202315600006841,300,8,,,False,,,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:18.312572+00:00,test,138,is_Sum_Of_Powers_Of_Two,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",0,0,0,0.05708423396572471,,0,1,False,Completed with failing tests.,,0.05708423396572471,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,5.250742678006645,1,1,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:30:18.623931+00:00,test,138,is_Sum_Of_Powers_Of_Two,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: is_Sum_Of_Powers_Of_Two
+
+Problem:
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+
+Function stub:
+def is_Sum_Of_Powers_Of_Two(n):
+    """"""Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.""""""
+    pass
+
+
+Code to fix:
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+Official test examples:
+1. assert is_Sum_Of_Powers_Of_Two(10) == True
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0
+```","def is_Sum_Of_Powers_Of_Two(n):
+    return n > 0 and (n & (n - 1)) == 0",298,36,334,0.2516461599734612,,0,1,False,Completed with failing tests.,,0.0594444929738529,Test #1: AssertionError |  | assert is_Sum_Of_Powers_Of_Two(10) == True,"[{""index"": 0, ""test_case"": ""assert is_Sum_Of_Powers_Of_Two(10) == True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,5.250742678006645,1,1,3,False

@@ -1,0 +1,715 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:16.141681+00:00,test,126,sum,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)
+```","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)",135,118,253,0.7410735440207645,,0,1,False,Completed with failing tests.,,0.05693096196046099,"Test #1: TypeError | sum() missing 1 required positional argument: 'b' | assert sum(10,15) == 6","[{""index"": 0, ""test_case"": ""assert sum(10,15) == 6"", ""error_type"": ""TypeError"", ""error_message"": ""sum() missing 1 required positional argument: 'b'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 16, in sum\nTypeError: sum() missing 1 required positional argument: 'b'\n""}]",,,0.39115074276924133,1.0,1.0,0.7469879518072289,0.85,0.07,0.06,0.02,0.515,0.4774178903899997,False,below_threshold_skip_las,gate_score=0.477418 < threshold=0.515000,0.005496781028341502,130,0,130,0.003695154038723558,0.005496781028341502,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:16.788204+00:00,test,126,sum,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    for i in range(1, min(a, b) + 1):
+        if a % i == 0 and b % i == 0:
+            common_divisors_sum += i
+    return common_divisors_sum
+```","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    for i in range(1, min(a, b) + 1):
+        if a % i == 0 and b % i == 0:
+            common_divisors_sum += i
+    return common_divisors_sum",135,94,229,0.5866344550158828,,1,1,True,All tests passed.,,0.054033983033150434,All tests passed.,[],,,0.39954474568367004,1.0,0.5925925925925926,0.6346153846153846,0.85,0.07,0.06,0.02,0.515,0.45378682300490863,False,below_threshold_skip_las,gate_score=0.453787 < threshold=0.515000,0.005358332011383027,92,0,92,0.003666850971058011,0.005358332011383027,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:17.602295+00:00,test,126,sum,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def common_divisors(n1, n2):
+        g = gcd(n1, n2)
+        divisors = set()
+        for i in range(1, int(g**0.5) + 1):
+            if g % i == 0:
+                divisors.add(i)
+                divisors.add(g // i)
+        return divisors
+    
+    return sum(common_divisors(a, b))
+```","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def common_divisors(n1, n2):
+        g = gcd(n1, n2)
+        divisors = set()
+        for i in range(1, int(g**0.5) + 1):
+            if g % i == 0:
+                divisors.add(i)
+                divisors.add(g // i)
+        return divisors
+    
+    return sum(common_divisors(a, b))",135,121,256,0.7536734190071002,,0,1,False,Completed with failing tests.,,0.0546533259912394,"Test #1: TypeError | sum() missing 1 required positional argument: 'b' | assert sum(10,15) == 6","[{""index"": 0, ""test_case"": ""assert sum(10,15) == 6"", ""error_type"": ""TypeError"", ""error_message"": ""sum() missing 1 required positional argument: 'b'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 16, in sum\nTypeError: sum() missing 1 required positional argument: 'b'\n""}]",,,0.39518532156944275,1.0,0.6596119929453262,0.59375,0.85,0.07,0.06,0.02,0.515,0.4539553628401992,False,below_threshold_skip_las,gate_score=0.453955 < threshold=0.515000,0.005958527966868132,130,0,130,0.004047445021569729,0.005958527966868132,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:19.950598+00:00,test,126,sum,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Your previous code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)
+
+Peer implementations:
+Agent B code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    for i in range(1, min(a, b) + 1):
+        if a % i == 0 and b % i == 0:
+            common_divisors_sum += i
+    return common_divisors_sum
+
+Agent C code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def common_divisors(n1, n2):
+        g = gcd(n1, n2)
+        divisors = set()
+        for i in range(1, int(g**0.5) + 1):
+            if g % i == 0:
+                divisors.add(i)
+                divisors.add(g // i)
+        return divisors
+    
+    return sum(common_divisors(a, b))
+
+Return only one Python code block.","```python
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+```","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum",472,115,587,2.2789632850326598,,1,1,True,All tests passed.,,0.06229964998783544,All tests passed.,[],,,0.40030360221862793,1.0,0.7948717948717948,0.7380952380952381,0.85,0.07,0.06,0.02,0.515,0.4706609922887641,False,below_threshold_skip_las,gate_score=0.470661 < threshold=0.515000,0.005978667992167175,119,0,119,0.004057160054799169,0.005978667992167175,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:20.002448+00:00,test,126,sum,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Your previous code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    for i in range(1, min(a, b) + 1):
+        if a % i == 0 and b % i == 0:
+            common_divisors_sum += i
+    return common_divisors_sum
+
+Peer implementations:
+Agent A code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)
+
+Agent C code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def common_divisors(n1, n2):
+        g = gcd(n1, n2)
+        divisors = set()
+        for i in range(1, int(g**0.5) + 1):
+            if g % i == 0:
+                divisors.add(i)
+                divisors.add(g // i)
+        return divisors
+    
+    return sum(common_divisors(a, b))
+
+Return only one Python code block.","```python
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)
+```","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)",472,118,590,1.5224055040162057,,0,1,False,Completed with failing tests.,,0.0515216930070892,"Test #1: TypeError | sum() missing 1 required positional argument: 'b' | assert sum(10,15) == 6","[{""index"": 0, ""test_case"": ""assert sum(10,15) == 6"", ""error_type"": ""TypeError"", ""error_message"": ""sum() missing 1 required positional argument: 'b'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 16, in sum\nTypeError: sum() missing 1 required positional argument: 'b'\n""}]",,,0.39115074276924133,1.0,0.7948717948717948,0.6415094339622641,0.85,0.07,0.06,0.02,0.515,0.46094934567412604,False,below_threshold_skip_las,gate_score=0.460949 < threshold=0.515000,0.00314796797465533,130,0,130,0.0018055940163321793,0.00314796797465533,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,0,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:20.056342+00:00,test,126,sum,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Your previous code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def common_divisors(n1, n2):
+        g = gcd(n1, n2)
+        divisors = set()
+        for i in range(1, int(g**0.5) + 1):
+            if g % i == 0:
+                divisors.add(i)
+                divisors.add(g // i)
+        return divisors
+    
+    return sum(common_divisors(a, b))
+
+Peer implementations:
+Agent A code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)
+
+Agent B code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    for i in range(1, min(a, b) + 1):
+        if a % i == 0 and b % i == 0:
+            common_divisors_sum += i
+    return common_divisors_sum
+
+Return only one Python code block.","```python
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    g = gcd(a, b)
+    common_divisors_sum = 0
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+```","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    g = gcd(a, b)
+    common_divisors_sum = 0
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum",472,115,587,0.7491519299801439,,1,1,True,All tests passed.,,0.053555320017039776,All tests passed.,[],,,0.40235134959220886,1.0,0.7948717948717948,0.5757575757575758,0.85,0.07,0.06,0.02,0.515,0.4691548243095547,False,below_threshold_skip_las,gate_score=0.469155 < threshold=0.515000,0.0030446519958786666,119,0,119,0.001746875001117587,0.0030446519958786666,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:20.330130+00:00,test,126,sum,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+
+Candidate B:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    def get_divisors(n):
+        divisors = set()
+        for i in range(1, int(n**0.5) + 1):
+            if n % i == 0:
+                divisors.add(i)
+                divisors.add(n // i)
+        return divisors
+    
+    common_divisors = get_divisors(gcd(a, b))
+    return sum(common_divisors)
+
+Candidate C:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    g = gcd(a, b)
+    common_divisors_sum = 0
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A is more efficient and directly calculates the sum of common divisors without unnecessary function calls.""}","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum",473,32,505,0.26117085001897067,,1,1,True,All tests passed.,,0.06229964998783544,All tests passed.,[],A,Candidate A is more efficient and directly calculates the sum of common divisors without unnecessary function calls.,0.40030360221862793,1.0,1.0,0.5555555555555556,0.85,0.07,0.06,0.02,0.515,0.48136917299694487,False,below_threshold_skip_las,gate_score=0.481369 < threshold=0.515000,0.0038337529986165464,119,0,119,0.0025030950200743973,0.0038337529986165464,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:21.165472+00:00,test,126,sum,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Selected code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+
+Return only one Python code block.","```python
+def sum_common_divisors(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+```","def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum",243,118,361,0.7723112829844467,,1,1,True,All tests passed.,,0.05860559898428619,All tests passed.,[],,,0.40030360221862793,1.0,1.0,0.5555555555555556,0.85,0.07,0.06,0.02,0.515,0.48136917299694487,False,below_threshold_skip_las,gate_score=0.481369 < threshold=0.515000,0.00536976003786549,119,0,119,0.003638327994849533,0.00536976003786549,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:22.094573+00:00,test,126,sum,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Current code:
+def sum(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+
+Return only one Python code block.","```python
+def sum(a, b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+```","def sum(a, b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum",251,134,385,0.8686126909451559,,1,1,True,All tests passed.,,0.05478233197936788,All tests passed.,[],,,0.40863075852394104,1.0,1.0,0.5555555555555556,0.85,0.07,0.06,0.02,0.515,0.488447255856461,False,below_threshold_skip_las,gate_score=0.488447 < threshold=0.515000,0.005512714968062937,143,0,143,0.0037990499986335635,0.005512714968062937,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.733734597975854,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:22.151663+00:00,test,126,sum,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def sum(a, b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum",0,0,0,0.05119069397915155,,1,1,True,All tests passed.,,0.05119069397915155,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,7.733734597975854,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:02:23.076864+00:00,test,126,sum,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: sum
+
+Problem:
+Write a python function to find the sum of common divisors of two given numbers.
+
+Function stub:
+def sum(a,b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    pass
+
+
+Code to fix:
+def sum(a, b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+
+Official test examples:
+1. assert sum(10,15) == 6
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def sum(a, b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum
+```","def sum(a, b):
+    """"""Write a python function to find the sum of common divisors of two given numbers.""""""
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    
+    common_divisors_sum = 0
+    g = gcd(a, b)
+    for i in range(1, int(g**0.5) + 1):
+        if g % i == 0:
+            common_divisors_sum += i
+            if i != g // i:
+                common_divisors_sum += g // i
+    return common_divisors_sum",337,134,471,0.8692950389813632,,1,1,True,All tests passed.,,0.05570052599068731,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,7.733734597975854,1,3,3,True

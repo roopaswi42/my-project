@@ -1,0 +1,740 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:18.003661+00:00,test,306,max_sum_increasing_subseq,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or index == n - 1:
+        return a[index]
+    
+    max_sum = a[index]
+    max_val = a[k]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_val = max(max_val, a[i])
+    
+    max_sum += max_val
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_sum = max(max_sum, max_sum_increasing_subseq(a, n, i, k))
+    
+    return max_sum
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or index == n - 1:
+        return a[index]
+    
+    max_sum = a[index]
+    max_val = a[k]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_val = max(max_val, a[i])
+    
+    max_sum += max_val
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_sum = max(max_sum, max_sum_increasing_subseq(a, n, i, k))
+    
+    return max_sum",191,149,340,0.9549751439481042,,0,1,False,Completed with failing tests.,,0.06432176800444722,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3244674801826477,1.0,1.0,0.697560975609756,0.85,0.07,0.06,0.02,0.515,0.41974857766744567,False,below_threshold_skip_las,gate_score=0.419749 < threshold=0.515000,0.005932518048211932,162,0,162,0.004053163982462138,0.005932518048211932,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:18.871640+00:00,test,306,max_sum_increasing_subseq,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    max_sum = 0
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    max_sum = 0
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum",191,127,318,0.8086675429949537,,0,1,False,Completed with failing tests.,,0.053108505031559616,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.38580814003944397,1.0,0.8,0.46875,0.85,0.07,0.06,0.02,0.515,0.45331191903352736,False,below_threshold_skip_las,gate_score=0.453312 < threshold=0.515000,0.0055986050283536315,133,0,133,0.00376900500850752,0.0055986050283536315,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:19.722672+00:00,test,306,max_sum_increasing_subseq,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = a[i] + dp[i - 1]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    return max_sum
+```","def max_sum_increasing_subseq(a, n, index, k):
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = a[i] + dp[i - 1]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    return max_sum",191,121,312,0.7779135159798898,,0,1,False,Completed with failing tests.,,0.06706257304176688,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3995805084705353,1.0,0.8324561403508772,0.5394736842105263,0.85,0.07,0.06,0.02,0.515,0.4687048357087269,False,below_threshold_skip_las,gate_score=0.468705 < threshold=0.515000,0.005679286026861519,139,0,139,0.0038328819791786373,0.005679286026861519,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:22.323956+00:00,test,306,max_sum_increasing_subseq,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Your previous code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or index == n - 1:
+        return a[index]
+    
+    max_sum = a[index]
+    max_val = a[k]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_val = max(max_val, a[i])
+    
+    max_sum += max_val
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_sum = max(max_sum, max_sum_increasing_subseq(a, n, i, k))
+    
+    return max_sum
+
+Peer implementations:
+Agent B code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    max_sum = 0
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+
+Agent C code:
+def max_sum_increasing_subseq(a, n, index, k):
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = a[i] + dp[i - 1]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    return max_sum
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])",592,113,705,0.7757094619446434,,0,1,False,Completed with failing tests.,,0.053235707979183644,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4162306785583496,1.0,0.9649122807017543,0.6941747572815534,0.85,0.07,0.06,0.02,0.515,0.49522343156935106,False,below_threshold_skip_las,gate_score=0.495223 < threshold=0.515000,0.005092010949738324,121,0,121,0.003418406005948782,0.005092010949738324,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:22.376213+00:00,test,306,max_sum_increasing_subseq,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Your previous code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    max_sum = 0
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+
+Peer implementations:
+Agent A code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or index == n - 1:
+        return a[index]
+    
+    max_sum = a[index]
+    max_val = a[k]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_val = max(max_val, a[i])
+    
+    max_sum += max_val
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_sum = max(max_sum, max_sum_increasing_subseq(a, n, i, k))
+    
+    return max_sum
+
+Agent C code:
+def max_sum_increasing_subseq(a, n, index, k):
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = a[i] + dp[i - 1]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    return max_sum
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum",592,127,719,1.61916141200345,,0,1,False,Completed with failing tests.,,0.0519931529997848,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3867948055267334,1.0,0.9649122807017543,0.4639175257731959,0.85,0.07,0.06,0.02,0.515,0.4655977948623101,False,below_threshold_skip_las,gate_score=0.465598 < threshold=0.515000,0.002904580964241177,136,0,136,0.0016989930300042033,0.002904580964241177,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:22.438029+00:00,test,306,max_sum_increasing_subseq,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Your previous code:
+def max_sum_increasing_subseq(a, n, index, k):
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = a[i] + dp[i - 1]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    return max_sum
+
+Peer implementations:
+Agent A code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or index == n - 1:
+        return a[index]
+    
+    max_sum = a[index]
+    max_val = a[k]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_val = max(max_val, a[i])
+    
+    max_sum += max_val
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            max_sum = max(max_sum, max_sum_increasing_subseq(a, n, i, k))
+    
+    return max_sum
+
+Agent B code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    max_sum = 0
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    
+    return max_sum",592,138,730,2.5385657040169463,,0,1,False,Completed with failing tests.,,0.061556927976198494,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3798457682132721,1.0,0.9649122807017543,0.5324675324675324,0.85,0.07,0.06,0.02,0.515,0.4610621132797547,False,below_threshold_skip_las,gate_score=0.461062 < threshold=0.515000,0.0028324320446699858,152,0,152,0.0016237689997069538,0.0028324320446699858,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:22.795663+00:00,test,306,max_sum_increasing_subseq,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])
+
+Candidate B:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+
+Candidate C:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+            max_sum = max(max_sum, dp[i])
+        else:
+            dp[i] = a[i]
+            max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""B"", ""reason"": ""Candidate B correctly updates and returns the maximum sum of the increasing subsequence, ensuring the final result is the maximum value in the dp array from the index to k.""}","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum",559,46,605,0.3463513750466518,,0,1,False,Completed with failing tests.,,0.0519931529997848,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",B,"Candidate B correctly updates and returns the maximum sum of the increasing subsequence, ensuring the final result is the maximum value in the dp array from the index to k.",0.3867948055267334,1.0,1.0,0.4838709677419355,0.85,0.07,0.06,0.02,0.515,0.4684530040525621,False,below_threshold_skip_las,gate_score=0.468453 < threshold=0.515000,0.003891711006872356,136,0,136,0.0025154240429401398,0.003891711006872356,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:23.598942+00:00,test,306,max_sum_increasing_subseq,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Selected code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    max_sum = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+        max_sum = max(max_sum, dp[i])
+    
+    return max_sum
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])",311,113,424,0.7378649300080724,,0,1,False,Completed with failing tests.,,0.061302273999899626,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4162306785583496,1.0,1.0,0.5,0.85,0.07,0.06,0.02,0.515,0.4937960767745972,False,below_threshold_skip_las,gate_score=0.493796 < threshold=0.515000,0.005468379007652402,121,0,121,0.0036434149951674044,0.005468379007652402,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:24.423532+00:00,test,306,max_sum_increasing_subseq,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Current code:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k + 1):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k + 1):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])",305,116,421,0.754998161981348,,0,1,False,Completed with failing tests.,,0.06377940101083368,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.41709333658218384,1.0,1.0,0.5,0.85,0.07,0.06,0.02,0.515,0.4945293360948563,False,below_threshold_skip_las,gate_score=0.494529 < threshold=0.515000,0.005538854980841279,123,0,123,0.003834163013380021,0.005538854980841279,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:24.484539+00:00,test,306,max_sum_increasing_subseq,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k + 1):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])",0,0,0,0.05508725997060537,,0,1,False,Completed with failing tests.,,0.05508725997060537,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,8.324830923986156,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:40:25.308531+00:00,test,306,max_sum_increasing_subseq,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: max_sum_increasing_subseq
+
+Problem:
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+
+Function stub:
+def max_sum_increasing_subseq(a, n, index, k):
+    """"""Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .""""""
+    pass
+
+
+Code to fix:
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k + 1):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])
+
+Official test examples:
+1. assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k + 1):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])
+```","def max_sum_increasing_subseq(a, n, index, k):
+    if index >= k or k >= n:
+        return 0
+    
+    dp = [0] * n
+    dp[index] = a[index]
+    
+    for i in range(index + 1, k + 1):
+        if a[i] > a[i - 1]:
+            dp[i] = dp[i - 1] + a[i]
+        else:
+            dp[i] = a[i]
+    
+    return max(dp[index:k+1])",435,116,551,0.7716375010204501,,0,1,False,Completed with failing tests.,,0.052080334979109466,"Test #1: AssertionError |  | assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11","[{""index"": 0, ""test_case"": ""assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,8.324830923986156,1,0,3,False

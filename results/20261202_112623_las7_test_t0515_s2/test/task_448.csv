@@ -1,0 +1,543 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:41.748606+00:00,test,448,cal_sum,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: cal_sum
+
+Problem:
+Write a function to calculate the sum of perrin numbers.
+
+Function stub:
+def cal_sum(n):
+    """"""Write a function to calculate the sum of perrin numbers.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def cal_sum(n):
+    def perrin(m):
+        a, b = 3, 0
+        while a < m:
+            a, b = b, a + b
+            a, b = b, a - b
+        return a == m
+    
+    return sum(i for i in range(n) if perrin(i))
+```","def cal_sum(n):
+    def perrin(m):
+        a, b = 3, 0
+        while a < m:
+            a, b = b, a + b
+            a, b = b, a - b
+        return a == m
+    
+    return sum(i for i in range(n) if perrin(i))",128,78,206,0.5024776440113783,,0,1,False,Evaluation timeout after 60.0s.,Timeout,60.107414875994436,Evaluation timed out.,[],,,0.47544413805007935,1.0,1.0,0.644927536231884,0.85,0.07,0.06,0.02,0.515,0.5470260680672051,True,passed_threshold_call_las,gate_score=0.547026 >= threshold=0.515000,0.015007556998170912,68,0,68,0.013279460021294653,0.015007556998170912,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: failed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def cal_sum(n):
+    def perrin(m):
+        a, b = 3, 0
+        while a < m:
+            a, b = b, a + b
+            a, b = b, a - b
+        return a == m
+    
+    return sum(i for i in range(n) if perrin(i))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.21816156595014036,342,8,350,0.21816156595014036,342,8,,,False,,,65.78681822598446,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:42.943254+00:00,test,448,cal_sum,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: cal_sum
+
+Problem:
+Write a function to calculate the sum of perrin numbers.
+
+Function stub:
+def cal_sum(n):
+    """"""Write a function to calculate the sum of perrin numbers.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+```","def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin",128,141,269,0.8954459350206889,,1,1,True,All tests passed.,,0.06565984798362479,All tests passed.,[],,,0.371011346578598,1.0,0.5833333333333334,0.3953488372093023,0.85,0.07,0.06,0.02,0.515,0.4240999546693277,False,below_threshold_skip_las,gate_score=0.424100 < threshold=0.515000,0.0058748809969983995,110,0,110,0.0039552659727633,0.0058748809969983995,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,65.78681822598446,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:43.883002+00:00,test,448,cal_sum,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: cal_sum
+
+Problem:
+Write a function to calculate the sum of perrin numbers.
+
+Function stub:
+def cal_sum(n):
+    """"""Write a function to calculate the sum of perrin numbers.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+    
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+```","def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+    
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin",128,141,269,0.8759267230052501,,1,1,True,All tests passed.,,0.057495424000080675,All tests passed.,[],,,0.371011346578598,1.0,0.7222222222222223,0.42718446601941745,0.85,0.07,0.06,0.02,0.515,0.43445888946775224,False,below_threshold_skip_las,gate_score=0.434459 < threshold=0.515000,0.005885066988412291,110,0,110,0.003436073020566255,0.005885066988412291,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,65.78681822598446,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:45.869365+00:00,test,448,cal_sum,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: cal_sum
+
+Problem:
+Write a function to calculate the sum of perrin numbers.
+
+Function stub:
+def cal_sum(n):
+    """"""Write a function to calculate the sum of perrin numbers.""""""
+    pass
+
+
+Your previous code:
+def cal_sum(n):
+    def perrin(m):
+        a, b = 3, 0
+        while a < m:
+            a, b = b, a + b
+            a, b = b, a - b
+        return a == m
+    
+    return sum(i for i in range(n) if perrin(i))
+
+Peer implementations:
+Agent B code:
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+
+Agent C code:
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+    
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+
+Return only one Python code block.","```python
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+    
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+```","def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+    
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin",492,141,633,0.9244072480360046,,1,1,True,All tests passed.,,0.06097716500516981,All tests passed.,[],,,0.371011346578598,1.0,0.746345029239766,0.6425992779783394,0.85,0.07,0.06,0.02,0.515,0.44045578219815873,False,below_threshold_skip_las,gate_score=0.440456 < threshold=0.515000,0.005442800000309944,110,0,110,0.0036873419885523617,0.005442800000309944,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,65.78681822598446,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:45.922150+00:00,test,448,cal_sum,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: cal_sum
+
+Problem:
+Write a function to calculate the sum of perrin numbers.
+
+Function stub:
+def cal_sum(n):
+    """"""Write a function to calculate the sum of perrin numbers.""""""
+    pass
+
+
+Your previous code:
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+
+Peer implementations:
+Agent A code:
+def cal_sum(n):
+    def perrin(m):
+        a, b = 3, 0
+        while a < m:
+            a, b = b, a + b
+            a, b = b, a - b
+        return a == m
+    
+    return sum(i for i in range(n) if perrin(i))
+
+Agent C code:
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+    
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+
+Return only one Python code block.","```python
+def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    return sum(perrin(i) for i in range(n + 1))
+```","def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    return sum(perrin(i) for i in range(n + 1))",492,77,569,1.436878288979642,,0,1,False,Completed with failing tests.,,0.0525408600224182,Test #1: AssertionError |  | assert cal_sum(9) == 49,"[{""index"": 0, ""test_case"": ""assert cal_sum(9) == 49"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4801223576068878,1.0,0.746345029239766,0.4,0.85,0.07,0.06,0.02,0.515,0.5283481560126382,True,passed_threshold_call_las,gate_score=0.528348 >= threshold=0.515000,0.002731570042669773,67,0,67,0.0015672440058551729,0.002731570042669773,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    return sum(perrin(i) for i in range(n + 1))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.22158001299249008,344,7,351,0.22158001299249008,344,7,,test,True,testing,debate_final,65.78681822598446,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:45.967916+00:00,test,448,cal_sum,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: cal_sum
+
+Problem:
+Write a function to calculate the sum of perrin numbers.
+
+Function stub:
+def cal_sum(n):
+    """"""Write a function to calculate the sum of perrin numbers.""""""
+    pass
+
+
+Your previous code:
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+    
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+
+Peer implementations:
+Agent A code:
+def cal_sum(n):
+    def perrin(m):
+        a, b = 3, 0
+        while a < m:
+            a, b = b, a + b
+            a, b = b, a - b
+        return a == m
+    
+    return sum(i for i in range(n) if perrin(i))
+
+Agent B code:
+def cal_sum(n):
+    def perrin(n):
+        if n == 0:
+            return 3
+        elif n == 1:
+            return 0
+        elif n == 2:
+            return 2
+        else:
+            a, b, c = 3, 0, 2
+            for _ in range(3, n + 1):
+                a, b, c = b, c, a + b
+            return c
+
+    sum_perrin = 0
+    for i in range(n + 1):
+        sum_perrin += perrin(i)
+    return sum_perrin
+
+Return only one Python code block.","def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    return sum(perrin(i) for i in range(n))","def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    return sum(perrin(i) for i in range(n))",492,70,562,1.914531732967589,,0,1,False,Completed with failing tests.,,0.04545133700594306,Test #1: AssertionError |  | assert cal_sum(9) == 49,"[{""index"": 0, ""test_case"": ""assert cal_sum(9) == 49"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,65.78681822598446,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:46.264708+00:00,test,448,cal_sum,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert cal_sum(9) == 49"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    return sum(perrin(i) for i in range(n + 1))",0,0,0,0.06650436198106036,,0,1,False,Completed with failing tests.,,0.06650436198106036,Test #1: AssertionError |  | assert cal_sum(9) == 49,"[{""index"": 0, ""test_case"": ""assert cal_sum(9) == 49"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,65.78681822598446,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:43:46.924765+00:00,test,448,cal_sum,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: cal_sum
+
+Problem:
+Write a function to calculate the sum of perrin numbers.
+
+Function stub:
+def cal_sum(n):
+    """"""Write a function to calculate the sum of perrin numbers.""""""
+    pass
+
+
+Code to fix:
+def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    return sum(perrin(i) for i in range(n + 1))
+
+Official test examples:
+1. assert cal_sum(9) == 49
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    perrin_numbers = [i for i in range(n + 1) if perrin(i)]
+    return sum(perrin_numbers)
+```","def cal_sum(n):
+    def perrin(m):
+        a, b, c = 3, 0, 2
+        while c < m:
+            a, b, c = b, c, a + b
+        return c == m
+    
+    perrin_numbers = [i for i in range(n + 1) if perrin(i)]
+    return sum(perrin_numbers)",298,91,389,0.5985629079514183,,0,1,False,Completed with failing tests.,,0.061283708026167005,Test #1: AssertionError |  | assert cal_sum(9) == 49,"[{""index"": 0, ""test_case"": ""assert cal_sum(9) == 49"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,65.78681822598446,1,0,3,False

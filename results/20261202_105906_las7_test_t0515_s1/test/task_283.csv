@@ -1,0 +1,471 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:47.016103+00:00,test,283,validate,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: validate
+
+Problem:
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+
+Function stub:
+def validate(n):
+    """"""Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+```","def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True",158,50,208,0.3219055180088617,,1,1,True,All tests passed.,,0.05575926002347842,All tests passed.,[],,,0.5697967410087585,1.0,1.0,0.7527472527472527,0.85,0.07,0.06,0.02,0.515,0.6293821749123898,True,passed_threshold_call_las,gate_score=0.629382 >= threshold=0.515000,0.005281145975459367,50,0,50,0.0034546710085123777,0.005281145975459367,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.18419908499345183,314,8,322,0.18419908499345183,314,8,,,False,,,3.733963434002362,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:47.872812+00:00,test,283,validate,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: validate
+
+Problem:
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+
+Function stub:
+def validate(n):
+    """"""Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def validate(n):
+    from collections import Counter
+    
+    # Convert the number to string to iterate over digits
+    str_n = str(n)
+    # Count the frequency of each digit
+    digit_count = Counter(str_n)
+    
+    # Check if the frequency of each digit is less than or equal to the digit itself
+    for digit, freq in digit_count.items():
+        if int(digit) < freq:
+            return False
+    return True
+```","def validate(n):
+    from collections import Counter
+    
+    # Convert the number to string to iterate over digits
+    str_n = str(n)
+    # Count the frequency of each digit
+    digit_count = Counter(str_n)
+    
+    # Check if the frequency of each digit is less than or equal to the digit itself
+    for digit, freq in digit_count.items():
+        if int(digit) < freq:
+            return False
+    return True",158,98,256,0.6126567799947225,,1,1,True,All tests passed.,,0.054278947005514055,All tests passed.,[],,,0.4397033751010895,1.0,0.48717948717948717,0.6346153846153846,0.85,0.07,0.06,0.02,0.515,0.4805427406307978,False,below_threshold_skip_las,gate_score=0.480543 < threshold=0.515000,0.005083638010546565,98,0,98,0.0034470600076019764,0.005083638010546565,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.733963434002362,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:48.262655+00:00,test,283,validate,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: validate
+
+Problem:
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+
+Function stub:
+def validate(n):
+    """"""Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+```","def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True",158,50,208,0.3281958360457793,,1,1,True,All tests passed.,,0.05613295402145013,All tests passed.,[],,,0.5697967410087585,1.0,0.6581196581196581,0.6081081081081081,0.85,0.07,0.06,0.02,0.515,0.602557768087983,True,passed_threshold_call_las,gate_score=0.602558 >= threshold=0.515000,0.004885358968749642,50,0,50,0.003107747994363308,0.004885358968749642,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22661007900023833,314,8,322,0.22661007900023833,314,8,,,False,,,3.733963434002362,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:49.590266+00:00,test,283,validate,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: validate
+
+Problem:
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+
+Function stub:
+def validate(n):
+    """"""Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.""""""
+    pass
+
+
+Your previous code:
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Peer implementations:
+Agent B code:
+def validate(n):
+    from collections import Counter
+    
+    # Convert the number to string to iterate over digits
+    str_n = str(n)
+    # Count the frequency of each digit
+    digit_count = Counter(str_n)
+    
+    # Check if the frequency of each digit is less than or equal to the digit itself
+    for digit, freq in digit_count.items():
+        if int(digit) < freq:
+            return False
+    return True
+
+Agent C code:
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Return only one Python code block.","```python
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+```","def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True",360,50,410,0.34594282699981704,,1,1,True,All tests passed.,,0.056099603010807186,All tests passed.,[],,,0.5697967410087585,1.0,0.9333333333333332,0.7540983606557377,0.85,0.07,0.06,0.02,0.515,0.6247425304038928,True,passed_threshold_call_las,gate_score=0.624743 >= threshold=0.515000,0.0048335110186599195,50,0,50,0.003184313012752682,0.0048335110186599195,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21424939401913434,317,7,324,0.21424939401913434,317,7,,test,True,testing,debate_final,3.733963434002362,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:49.647655+00:00,test,283,validate,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: validate
+
+Problem:
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+
+Function stub:
+def validate(n):
+    """"""Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.""""""
+    pass
+
+
+Your previous code:
+def validate(n):
+    from collections import Counter
+    
+    # Convert the number to string to iterate over digits
+    str_n = str(n)
+    # Count the frequency of each digit
+    digit_count = Counter(str_n)
+    
+    # Check if the frequency of each digit is less than or equal to the digit itself
+    for digit, freq in digit_count.items():
+        if int(digit) < freq:
+            return False
+    return True
+
+Peer implementations:
+Agent A code:
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Agent C code:
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Return only one Python code block.","```python
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, freq in digit_count.items():
+        if int(digit) < freq:
+            return False
+    return True
+```","def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, freq in digit_count.items():
+        if int(digit) < freq:
+            return False
+    return True",360,50,410,1.037668788980227,,1,1,True,All tests passed.,,0.05712618201505393,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.733963434002362,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:49.694246+00:00,test,283,validate,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: validate
+
+Problem:
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+
+Function stub:
+def validate(n):
+    """"""Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.""""""
+    pass
+
+
+Your previous code:
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Peer implementations:
+Agent A code:
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Agent B code:
+def validate(n):
+    from collections import Counter
+    
+    # Convert the number to string to iterate over digits
+    str_n = str(n)
+    # Count the frequency of each digit
+    digit_count = Counter(str_n)
+    
+    # Check if the frequency of each digit is less than or equal to the digit itself
+    for digit, freq in digit_count.items():
+        if int(digit) < freq:
+            return False
+    return True
+
+Return only one Python code block.","```python
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+```","def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True",360,50,410,0.6875558610190637,,1,1,True,All tests passed.,,0.0463758860132657,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.733963434002362,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:49.974196+00:00,test,283,validate,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True",0,0,0,0.06054321600822732,,1,1,True,All tests passed.,,0.06054321600822732,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,3.733963434002362,1,3,3,True
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:11:50.371850+00:00,test,283,validate,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: validate
+
+Problem:
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+
+Function stub:
+def validate(n):
+    """"""Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.""""""
+    pass
+
+
+Code to fix:
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+
+Official test examples:
+1. assert validate(1234) == True
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True
+```","def validate(n):
+    from collections import Counter
+    
+    digit_count = Counter(str(n))
+    for digit, count in digit_count.items():
+        if int(digit) < count:
+            return False
+    return True",274,50,324,0.34102047100896016,,1,1,True,All tests passed.,,0.05642753798747435,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,3.733963434002362,1,3,3,True

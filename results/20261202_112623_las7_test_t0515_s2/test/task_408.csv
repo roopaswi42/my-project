@@ -1,0 +1,887 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:13.579074+00:00,test,408,k_smallest_pairs,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for num1 in nums1:
+        for num2 in nums2:
+            if len(min_heap) < k:
+                heappush(min_heap, (num1 + num2, num1, num2))
+            else:
+                if num1 + num2 < min_heap[0][0]:
+                    heappop(min_heap)
+                    heappush(min_heap, (num1 + num2, num1, num2))
+                else:
+                    break
+    
+    return [(x, y) for (_, x, y) in min_heap]
+```","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for num1 in nums1:
+        for num2 in nums2:
+            if len(min_heap) < k:
+                heappush(min_heap, (num1 + num2, num1, num2))
+            else:
+                if num1 + num2 < min_heap[0][0]:
+                    heappop(min_heap)
+                    heappush(min_heap, (num1 + num2, num1, num2))
+                else:
+                    break
+    
+    return [(x, y) for (_, x, y) in min_heap]",166,166,332,1.0582316880463623,,0,1,False,Completed with failing tests.,,0.059102186001837254,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.37111276388168335,1.0,1.0,0.6781115879828327,0.85,0.07,0.06,0.02,0.515,0.45900808105908747,False,below_threshold_skip_las,gate_score=0.459008 < threshold=0.515000,0.006399143021553755,186,0,186,0.00443662196630612,0.006399143021553755,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:14.718578+00:00,test,408,k_smallest_pairs,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def k_smallest_pairs(nums1, nums2, k):
+    from heapq import heappush, heappop
+    
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+```","def k_smallest_pairs(nums1, nums2, k):
+    from heapq import heappush, heappop
+    
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",166,171,337,1.0666279320139438,,0,1,False,Completed with failing tests.,,0.06610994599759579,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3528682291507721,1.0,0.5277777777777778,0.4485981308411215,0.85,0.07,0.06,0.02,0.515,0.4058544018394231,False,below_threshold_skip_las,gate_score=0.405854 < threshold=0.515000,0.006081653002183884,188,0,188,0.003946523007471114,0.006081653002183884,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:15.913474+00:00,test,408,k_smallest_pairs,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    def push(i, j):
+        if i < len(nums1) and j < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j], i, j))
+    
+    push(0, 0)
+    result = []
+    
+    for _ in range(min(k, len(nums1) * len(nums2))):
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        push(i, j + 1)
+        if j == 0:
+            push(i + 1, 0)
+    
+    return result
+```","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    def push(i, j):
+        if i < len(nums1) and j < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j], i, j))
+    
+    push(0, 0)
+    result = []
+    
+    for _ in range(min(k, len(nums1) * len(nums2))):
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        push(i, j + 1)
+        if j == 0:
+            push(i + 1, 0)
+    
+    return result",166,179,345,1.1227575949742459,,1,1,True,All tests passed.,,0.06564711796818301,All tests passed.,[],,,0.3356972932815552,1.0,0.662962962962963,0.49411764705882355,0.85,0.07,0.06,0.02,0.515,0.4016324596379057,False,below_threshold_skip_las,gate_score=0.401632 < threshold=0.515000,0.006229655991774052,197,0,197,0.004319896048400551,0.006229655991774052,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:19.313917+00:00,test,408,k_smallest_pairs,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Your previous code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for num1 in nums1:
+        for num2 in nums2:
+            if len(min_heap) < k:
+                heappush(min_heap, (num1 + num2, num1, num2))
+            else:
+                if num1 + num2 < min_heap[0][0]:
+                    heappop(min_heap)
+                    heappush(min_heap, (num1 + num2, num1, num2))
+                else:
+                    break
+    
+    return [(x, y) for (_, x, y) in min_heap]
+
+Peer implementations:
+Agent B code:
+def k_smallest_pairs(nums1, nums2, k):
+    from heapq import heappush, heappop
+    
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Agent C code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    def push(i, j):
+        if i < len(nums1) and j < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j], i, j))
+    
+    push(0, 0)
+    result = []
+    
+    for _ in range(min(k, len(nums1) * len(nums2))):
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        push(i, j + 1)
+        if j == 0:
+            push(i + 1, 0)
+    
+    return result
+
+Return only one Python code block.","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",686,170,856,1.1161053309915587,,0,1,False,Completed with failing tests.,,0.05891107802744955,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33939671516418457,1.0,0.9555555555555556,0.6752136752136753,0.85,0.07,0.06,0.02,0.515,0.4288803702827193,False,below_threshold_skip_las,gate_score=0.428880 < threshold=0.515000,0.005957505956757814,198,0,198,0.00415476702619344,0.005957505956757814,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:19.360295+00:00,test,408,k_smallest_pairs,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Your previous code:
+def k_smallest_pairs(nums1, nums2, k):
+    from heapq import heappush, heappop
+    
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Peer implementations:
+Agent A code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for num1 in nums1:
+        for num2 in nums2:
+            if len(min_heap) < k:
+                heappush(min_heap, (num1 + num2, num1, num2))
+            else:
+                if num1 + num2 < min_heap[0][0]:
+                    heappop(min_heap)
+                    heappush(min_heap, (num1 + num2, num1, num2))
+                else:
+                    break
+    
+    return [(x, y) for (_, x, y) in min_heap]
+
+Agent C code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    def push(i, j):
+        if i < len(nums1) and j < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j], i, j))
+    
+    push(0, 0)
+    result = []
+    
+    for _ in range(min(k, len(nums1) * len(nums2))):
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        push(i, j + 1)
+        if j == 0:
+            push(i + 1, 0)
+    
+    return result
+
+Return only one Python code block.","```python
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+```","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",686,170,856,2.2405695799971,,0,1,False,Completed with failing tests.,,0.04619839298538864,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3459920883178711,1.0,0.9555555555555556,0.4444444444444444,0.85,0.07,0.06,0.02,0.515,0.42987105284796817,False,below_threshold_skip_las,gate_score=0.429871 < threshold=0.515000,0.0032023899839259684,188,0,188,0.0019618190126493573,0.0032023899839259684,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:19.416264+00:00,test,408,k_smallest_pairs,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Your previous code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    def push(i, j):
+        if i < len(nums1) and j < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j], i, j))
+    
+    push(0, 0)
+    result = []
+    
+    for _ in range(min(k, len(nums1) * len(nums2))):
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        push(i, j + 1)
+        if j == 0:
+            push(i + 1, 0)
+    
+    return result
+
+Peer implementations:
+Agent A code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for num1 in nums1:
+        for num2 in nums2:
+            if len(min_heap) < k:
+                heappush(min_heap, (num1 + num2, num1, num2))
+            else:
+                if num1 + num2 < min_heap[0][0]:
+                    heappop(min_heap)
+                    heappush(min_heap, (num1 + num2, num1, num2))
+                else:
+                    break
+    
+    return [(x, y) for (_, x, y) in min_heap]
+
+Agent B code:
+def k_smallest_pairs(nums1, nums2, k):
+    from heapq import heappush, heappop
+    
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Return only one Python code block.","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",686,165,851,3.3313919869833626,,1,1,True,All tests passed.,,0.05575706099625677,All tests passed.,[],,,0.34564873576164246,1.0,0.9555555555555556,0.5,0.85,0.07,0.06,0.02,0.515,0.43069031428628496,False,below_threshold_skip_las,gate_score=0.430690 < threshold=0.515000,0.0029977609519846737,188,0,188,0.0017950469627976418,0.0029977609519846737,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,3,3,True
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:19.605526+00:00,test,408,k_smallest_pairs,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Candidate B:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Candidate C:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and heap:
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        if j + 1 < len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""consistent variable naming""}","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",671,16,687,0.17667548701865599,,0,1,False,Completed with failing tests.,,0.05891107802744955,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,consistent variable naming,0.33939671516418457,1.0,1.0,0.48484848484848486,0.85,0.07,0.06,0.02,0.515,0.4281841775865266,False,below_threshold_skip_las,gate_score=0.428184 < threshold=0.515000,0.0038633669610135257,198,0,198,0.0025040070177055895,0.0038633669610135257,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:20.806666+00:00,test,408,k_smallest_pairs,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Selected code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Return only one Python code block.","```python
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+```","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",334,175,509,1.130778182996437,,0,1,False,Completed with failing tests.,,0.06630029395455495,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33939671516418457,1.0,1.0,0.5,0.85,0.07,0.06,0.02,0.515,0.4284872078895569,False,below_threshold_skip_las,gate_score=0.428487 < threshold=0.515000,0.005927991005592048,198,0,198,0.004015867016278207,0.005927991005592048,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:22.008200+00:00,test,408,k_smallest_pairs,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Current code:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Return only one Python code block.","```python
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+```","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",342,175,517,1.1293894890113734,,0,1,False,Completed with failing tests.,,0.0658676010207273,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33939671516418457,1.0,1.0,0.5,0.85,0.07,0.06,0.02,0.515,0.4284872078895569,False,below_threshold_skip_las,gate_score=0.428487 < threshold=0.515000,0.006188954983372241,198,0,198,0.004106043023057282,0.006188954983372241,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:22.070429+00:00,test,408,k_smallest_pairs,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",0,0,0,0.05564277799567208,,0,1,False,Completed with failing tests.,,0.05564277799567208,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,10.809454903006554,1,0,3,False
+20261202_112623_las7_test_t0515_s2,2026-12-02T16:41:23.270579+00:00,test,408,k_smallest_pairs,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: k_smallest_pairs
+
+Problem:
+Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.
+
+Function stub:
+def k_smallest_pairs(nums1, nums2, k):
+    """"""Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.""""""
+    pass
+
+
+Code to fix:
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+
+Official test examples:
+1. assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result
+```","from heapq import heappush, heappop
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k == 0:
+        return []
+    
+    min_heap = []
+    for i in range(min(k, len(nums1))):
+        heappush(min_heap, (nums1[i] + nums2[0], i, 0))
+    
+    result = []
+    while k > 0 and min_heap:
+        _, i, j = heappop(min_heap)
+        result.append((nums1[i], nums2[j]))
+        if j + 1 < len(nums2):
+            heappush(min_heap, (nums1[i] + nums2[j + 1], i, j + 1))
+        k -= 1
+    
+    return result",455,175,630,1.133177693001926,,0,1,False,Completed with failing tests.,,0.06669202499324456,"Test #1: AssertionError |  | assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]","[{""index"": 0, ""test_case"": ""assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,10.809454903006554,1,0,3,False

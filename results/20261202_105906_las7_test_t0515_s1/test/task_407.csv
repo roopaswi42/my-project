@@ -1,0 +1,750 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:02.632980+00:00,test,407,rearrange_bigger,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return -1
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return -1",144,128,272,0.8059062540414743,,1,1,True,All tests passed.,,0.055646149965468794,All tests passed.,[],,,0.39571645855903625,1.0,1.0,0.7106382978723405,0.85,0.07,0.06,0.02,0.515,0.4805717557326276,False,below_threshold_skip_las,gate_score=0.480572 < threshold=0.515000,0.005390982027165592,140,0,140,0.0036586589994840324,0.005390982027165592,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:03.672488+00:00,test,407,rearrange_bigger,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))",144,153,297,0.9724635690217838,,1,1,True,All tests passed.,,0.061372356954962015,All tests passed.,[],,,0.3500255048274994,1.0,0.6129032258064516,0.5774647887323944,0.85,0.07,0.06,0.02,0.515,0.41197420068447393,False,below_threshold_skip_las,gate_score=0.411974 < threshold=0.515000,0.005423830996733159,163,0,163,0.0035850080312229693,0.005423830996733159,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:04.794122+00:00,test,407,rearrange_bigger,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    """"""
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = reversed(digits[pivot + 1:])
+    return int(''.join(digits))","def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    """"""
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = reversed(digits[pivot + 1:])
+    return int(''.join(digits))",144,169,313,1.0595585879636928,,1,1,True,All tests passed.,,0.05628016602713615,All tests passed.,[],,,0.3497229814529419,1.0,0.5999151103565364,0.5454545454545454,0.85,0.07,0.06,0.02,0.515,0.4101676828690491,False,below_threshold_skip_las,gate_score=0.410168 < threshold=0.515000,0.005837484961375594,185,0,185,0.003721173037774861,0.005837484961375594,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:07.633360+00:00,test,407,rearrange_bigger,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Your previous code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return -1
+
+Peer implementations:
+Agent B code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Agent C code:
+def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    """"""
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = reversed(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))",602,154,756,1.025521595031023,,1,1,True,All tests passed.,,0.06159875902812928,All tests passed.,[],,,0.3552519381046295,1.0,0.7419354838709676,0.711864406779661,0.85,0.07,0.06,0.02,0.515,0.42813691939549603,False,below_threshold_skip_las,gate_score=0.428137 < threshold=0.515000,0.005039232026319951,164,0,164,0.003329953004140407,0.005039232026319951,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:07.685964+00:00,test,407,rearrange_bigger,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Your previous code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Peer implementations:
+Agent A code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return -1
+
+Agent C code:
+def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    """"""
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = reversed(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[pivot]:
+                    swap = j
+            digits[pivot], digits[swap] = digits[swap], digits[pivot]
+            return int(''.join(digits[:pivot + 1] + sorted(digits[pivot + 1:])))
+    return None
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[pivot]:
+                    swap = j
+            digits[pivot], digits[swap] = digits[swap], digits[pivot]
+            return int(''.join(digits[:pivot + 1] + sorted(digits[pivot + 1:])))
+    return None",602,131,733,2.769133348017931,,1,1,True,All tests passed.,,0.052389967953786254,All tests passed.,[],,,0.37649670243263245,1.0,0.7419354838709676,0.5804195804195804,0.85,0.07,0.06,0.02,0.515,0.4435660725470969,False,below_threshold_skip_las,gate_score=0.443566 < threshold=0.515000,0.002811571001075208,144,0,144,0.001630629994906485,0.002811571001075208,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:07.739366+00:00,test,407,rearrange_bigger,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Your previous code:
+def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    """"""
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = reversed(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Peer implementations:
+Agent A code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return -1
+
+Agent B code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return None  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return None
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return None",602,127,729,1.8859963040449657,,1,1,True,All tests passed.,,0.05317851703148335,All tests passed.,[],,,0.3974069058895111,1.0,0.7419354838709676,0.55,0.85,0.07,0.06,0.02,0.515,0.46073135387705216,False,below_threshold_skip_las,gate_score=0.460731 < threshold=0.515000,0.002810320002026856,139,0,139,0.0015901779988780618,0.002810320002026856,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:07.936273+00:00,test,407,rearrange_bigger,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Candidate B:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[pivot]:
+                    swap = j
+            digits[pivot], digits[swap] = digits[swap], digits[pivot]
+            return int(''.join(digits[:pivot + 1] + sorted(digits[pivot + 1:])))
+    return None
+
+Candidate C:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            for j in range(len(digits) - 1, i, -1):
+                if digits[j] > digits[i]:
+                    swap = j
+            digits[i], digits[swap] = digits[swap], digits[i]
+            return int(''.join(digits[:i + 1] + sorted(digits[i + 1:])))
+    return None
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""More concise and direct implementation""}","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))",546,18,564,0.1858478140202351,,1,1,True,All tests passed.,,0.06159875902812928,All tests passed.,[],A,More concise and direct implementation,0.3552519381046295,1.0,1.0,0.6428571428571429,0.85,0.07,0.06,0.02,0.515,0.4448212902460779,False,below_threshold_skip_las,gate_score=0.444821 < threshold=0.515000,0.0042684689979068935,164,0,164,0.0028912010020576417,0.0042684689979068935,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:08.988214+00:00,test,407,rearrange_bigger,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Selected code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))",291,154,445,0.9914715719642118,,1,1,True,All tests passed.,,0.05599323398200795,All tests passed.,[],,,0.3552519381046295,1.0,1.0,0.6666666666666666,0.85,0.07,0.06,0.02,0.515,0.4452974807222684,False,below_threshold_skip_las,gate_score=0.445297 < threshold=0.515000,0.005061985983047634,164,0,164,0.003366819000802934,0.005061985983047634,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:10.055047+00:00,test,407,rearrange_bigger,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Current code:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))",299,154,453,1.0030115580302663,,1,1,True,All tests passed.,,0.05844534299103543,All tests passed.,[],,,0.3552519381046295,1.0,1.0,0.6538461538461539,0.85,0.07,0.06,0.02,0.515,0.44504107046585817,False,below_threshold_skip_las,gate_score=0.445041 < threshold=0.515000,0.004912499978672713,164,0,164,0.0032279790029861033,0.004912499978672713,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:10.116567+00:00,test,407,rearrange_bigger,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))",0,0,0,0.056265493971295655,,1,1,True,All tests passed.,,0.056265493971295655,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,9.410656285996083,1,2,3,False
+20261202_105906_las7_test_t0515_s1,2026-12-02T16:14:11.181421+00:00,test,407,rearrange_bigger,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Code to fix:
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+
+Official test examples:
+1. assert rearrange_bigger(12)==21
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    for i in range(len(digits) - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            pivot = i
+            break
+    else:
+        return -1  # No bigger number can be formed
+
+    for i in range(len(digits) - 1, pivot, -1):
+        if digits[i] > digits[pivot]:
+            swap_index = i
+            break
+
+    digits[pivot], digits[swap_index] = digits[swap_index], digits[pivot]
+    digits[pivot + 1:] = sorted(digits[pivot + 1:])
+    return int(''.join(digits))",365,154,519,1.0088150840019807,,1,1,True,All tests passed.,,0.05580531002487987,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,9.410656285996083,1,2,3,False
