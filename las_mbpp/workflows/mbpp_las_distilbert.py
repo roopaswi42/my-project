@@ -2215,20 +2215,21 @@ def load_mbpp_sanitized_tasks(
     split: str,
     limit: Optional[int] = None,
     task_ids: Optional[set[int]] = None,
+    dataset_config: str = "sanitized",
 ) -> List[Dict[str, Any]]:
-    ds = load_dataset("google-research-datasets/mbpp", "sanitized", split=split)
+    ds = load_dataset("google-research-datasets/mbpp", dataset_config, split=split)
     tasks: List[Dict[str, Any]] = []
     for rec in ds:
         task_id = int(rec["task_id"])
         if task_ids is not None and task_id not in task_ids:
             continue
-        description = (rec.get("prompt") or "").strip()
+        description = (rec.get("prompt") or rec.get("text") or "").strip()
         tests = list(rec.get("test_list") or [])
         function_name = extract_function_name_from_tests(tests)
         if not function_name:
             function_name = extract_function_name_from_code(rec.get("code", "") or "") or "solution"
         prompt_stub = build_prompt_stub(description, rec.get("code", "") or "", function_name)
-        setup_code = "\n".join(rec.get("test_imports") or [])
+        setup_code = "\n".join(rec.get("test_imports") or []) or (rec.get("test_setup_code") or "")
         tasks.append(
             {
                 "split": split,
@@ -2564,6 +2565,7 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Run seed for repeatable sampling (Ollama backend only). Omit for unseeded sampling.",
     )
+    ap.add_argument("--dataset_config", choices=["sanitized", "full"], default="sanitized")
     return ap.parse_args()
 
 
@@ -2641,6 +2643,7 @@ def main() -> None:
             split=split,
             limit=args.limit_per_split,
             task_ids=task_ids,
+            dataset_config=args.dataset_config,
         )
         for task in tasks:
             task["all_tests"] = list(task["tests"])
@@ -2778,6 +2781,7 @@ def main() -> None:
                 "run_id": run_id,
                 "timestamp_utc": _utc_now_iso(),
                 "splits": splits,
+                "dataset_config": args.dataset_config,
                 "limit_per_split": args.limit_per_split,
                 "task_ids": sorted(task_ids) if task_ids else None,
                 "model": args.model,
