@@ -132,3 +132,18 @@ Execute generated code only in an appropriately isolated environment.
 | Seconds/task | 3.00 | 2.52 |
 
 Accuracy difference is not statistically significant (p = 0.122).
+
+## Retrain DistilBERT
+
+    python scripts/train_gate.py train \
+      --runs results/*las7_fixed_train_s1 results/20261215_184639_las7_extra_train201_s1 \
+      --split train \
+      --val_frac 0.2 \
+      --epochs 10 \
+      --batch_size 16 \
+      --lr 2e-5 \
+      --seed 1 \
+      --out artifacts/gate/qwen7b_gate_train257_retrained.pt
+
+The training and validation task IDs are recorded in
+artifacts/gate/train257_split.json.
