@@ -35,7 +35,7 @@ The experiments use Ollama with Qwen2.5:7B agents and a Qwen2.5:14B LAS schedule
 Reconstruct the trained DistilBERT checkpoint:
 
 ```bash
-cat artifacts/gate/qwen7b_gate.part-* > artifacts/gate/qwen7b_gate.pt
+cat artifacts/gate/qwen7b_gate_train257.part-* > artifacts/gate/qwen7b_gate_train257.pt
 ```
 
 ## Reproduce Experiments
@@ -66,7 +66,7 @@ python scripts/live_all.py table --seeds 1 2
 ### LAS Comparison
 
 ```bash
-python scripts/compare_runs.py --a results/*las7_test_t0515_s* --b results/*live_gate_code_s* --name_a LAS --name_b Rules
+python scripts/compare_runs.py --a results/20261215_190942_las7_test_train257_t0145_s1 results/20261215_192652_las7_test_train257_t0145_s2 --b results/*live_gate_code_s* --name_a LAS --name_b Rules
 ```
 
 ### EvalPlus Results
@@ -81,7 +81,7 @@ Mean accuracy and total tokens per task across two seeds:
 
 | Method | MBPP | HumanEval | GSM8K |
 |---|---|---|---|
-| LAS | 69.65% / 1893 | - | - |
+| LAS | 69.84% / 1729 | - | - |
 | Full workflow | 68.29% / 2916 | 79.88% / 6662 | 91.00% / 4827 |
 | First agent | 63.42% / 199 | 80.49% / 423 | 89.75% / 344 |
 | Our rules | 71.60% / 1050 | 84.45% / 1359 | 93.12% / 1073 |
@@ -111,3 +111,24 @@ Visible tests, agent agreement, and generated programs may produce incorrect dec
 Transfer across different model families remains future work.
 
 Execute generated code only in an appropriately isolated environment.
+
+## DistilBERT Training
+
+- Training tasks: 257
+- Validation tasks: 64
+- Test tasks: 257
+- Epochs: 10
+- Best epoch: 7
+- Validation AUROC: 0.6830
+- Gate threshold: 0.145
+
+## LAS Efficiency Comparison
+
+| Metric | LAS | Our rules |
+|---|---:|---:|
+| Accuracy | 69.84% | 71.60% |
+| Tokens/task | 1728.70 | 1050.24 |
+| LLM calls/task | 5.63 | 3.55 |
+| Seconds/task | 3.00 | 2.52 |
+
+Accuracy difference is not statistically significant (p = 0.122).
