@@ -1,0 +1,421 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:22.579295+00:00,train,861,anagram_lambda,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+```","def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))",148,43,191,0.28752436791546643,,3,3,True,All tests passed.,,0.04677041596733034,All tests passed.,[],,,0.5762333273887634,1.0,1.0,0.6228070175438597,0.85,0.07,0.06,0.02,2.0,0.6322544686313261,False,below_threshold_skip_las,gate_score=0.632254 < threshold=2.000000,0.005544353974983096,46,0,46,0.0036856401711702347,0.005544353974983096,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:22.967268+00:00,train,861,anagram_lambda,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Return only one Python code block.","```python
+from typing import List
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))
+```","from typing import List
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))",148,52,200,0.33823380596004426,,0,3,False,Completed with failing tests.,,0.04384186817333102,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5148131251335144,1.0,0.45,0.6052631578947368,0.85,0.07,0.06,0.02,2.0,0.541196419521382,False,below_threshold_skip_las,gate_score=0.541196 < threshold=2.000000,0.0048316591419279575,62,0,62,0.0031910839024931192,0.0048316591419279575,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:23.302472+00:00,train,861,anagram_lambda,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+```","def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))",148,43,191,0.2819203739054501,,3,3,True,All tests passed.,,0.04802067205309868,All tests passed.,[],,,0.5762333273887634,1.0,0.6333333333333333,0.6052631578947368,0.85,0.07,0.06,0.02,2.0,0.6062369247716769,False,below_threshold_skip_las,gate_score=0.606237 < threshold=2.000000,0.005341468146070838,46,0,46,0.003560061100870371,0.005341468146070838,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:24.385350+00:00,train,861,anagram_lambda,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Your previous code:
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+
+Peer implementations:
+Agent B code:
+from typing import List
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))
+
+Agent C code:
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+
+Return only one Python code block.","```python
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))
+```","from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))",290,57,347,0.38086562789976597,,0,3,False,Completed with failing tests.,,0.04856497305445373,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4842604696750641,1.0,0.6838493292053663,0.6244541484716157,0.85,0.07,0.06,0.02,2.0,0.5319799352376123,False,below_threshold_skip_las,gate_score=0.531980 < threshold=2.000000,0.005922894924879074,66,0,66,0.003417165018618107,0.005922894924879074,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:24.423781+00:00,train,861,anagram_lambda,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Your previous code:
+from typing import List
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))
+
+Peer implementations:
+Agent A code:
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+
+Agent C code:
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+
+Return only one Python code block.","```python
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+```","from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))",290,57,347,0.7574460019823164,,0,3,False,Completed with failing tests.,,0.03819474903866649,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5082123875617981,1.0,0.6838493292053663,0.6026200873362445,0.85,0.07,0.06,0.02,2.0,0.5519023842186289,False,below_threshold_skip_las,gate_score=0.551902 < threshold=2.000000,0.0034318070393055677,66,0,66,0.002180468989536166,0.0034318070393055677,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:24.463235+00:00,train,861,anagram_lambda,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Your previous code:
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+
+Peer implementations:
+Agent A code:
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+
+Agent B code:
+from typing import List
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))
+
+Return only one Python code block.","def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))","def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))",290,39,329,1.024681381881237,,3,3,True,All tests passed.,,0.039134026039391756,All tests passed.,[],,,0.5762333273887634,1.0,0.6838493292053663,0.6069868995633187,0.85,0.07,0.06,0.02,2.0,0.6098075193160909,False,below_threshold_skip_las,gate_score=0.609808 < threshold=2.000000,0.002723037963733077,46,0,46,0.001490908907726407,0.002723037963733077,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:24.790261+00:00,train,861,anagram_lambda,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    sorted_text = sorted(texts)
+    return list(filter(lambda word: sorted(word) == sorted_text, words))
+
+Candidate B:
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+
+Candidate C:
+def anagram_lambda(texts, target):
+    from collections import Counter
+    
+    target_counter = Counter(target)
+    return list(filter(lambda x: Counter(x) == target_counter, texts))
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""B"", ""reason"": ""Candidate B uses Counter for comparison, which is more efficient for longer strings compared to sorting. It also correctly passes the list of words to the function.""}","from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))",295,43,338,0.3145961258560419,,0,3,False,Completed with failing tests.,,0.03819474903866649,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",B,"Candidate B uses Counter for comparison, which is more efficient for longer strings compared to sorting. It also correctly passes the list of words to the function.",0.5082123875617981,1.0,1.0,0.6140350877192983,0.85,0.07,0.06,0.02,2.0,0.5742612311819144,False,below_threshold_skip_las,gate_score=0.574261 < threshold=2.000000,0.004286397015675902,66,0,66,0.0025713490322232246,0.004286397015675902,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:25.227256+00:00,train,861,anagram_lambda,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Selected code:
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+
+Return only one Python code block.","```python
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+```","from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))",198,57,255,0.3842008200008422,,0,3,False,Completed with failing tests.,,0.0482853720895946,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5082123875617981,1.0,1.0,0.6052631578947368,0.85,0.07,0.06,0.02,2.0,0.5740857925854231,False,below_threshold_skip_las,gate_score=0.574086 < threshold=2.000000,0.0055526860523968935,66,0,66,0.0037533920258283615,0.0055526860523968935,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:25.654834+00:00,train,861,anagram_lambda,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Current code:
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+
+Return only one Python code block.","```python
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+```","from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))",206,57,263,0.3765145940706134,,0,3,False,Completed with failing tests.,,0.04515560995787382,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5082123875617981,1.0,1.0,0.5877192982456141,0.85,0.07,0.06,0.02,2.0,0.5737349153924407,False,below_threshold_skip_las,gate_score=0.573735 < threshold=2.000000,0.005059282993897796,66,0,66,0.0032760819885879755,0.005059282993897796,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8990181889384985,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:25.698407+00:00,train,861,anagram_lambda,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))",0,0,0,0.03814049810171127,,0,3,False,Completed with failing tests.,,0.03814049810171127,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,3.8990181889384985,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:26.143281+00:00,train,861,anagram_lambda,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: anagram_lambda
+
+Problem:
+Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Function stub:
+def anagram_lambda(texts,str):
+    """"""Write a function to find all anagrams of a string in a given list of strings using lambda function.""""""
+    pass
+
+
+Code to fix:
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+
+Official test examples:
+1. assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+2. assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+3. assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))
+```","from typing import List
+from collections import Counter
+
+def anagram_lambda(texts: str, words: List[str]) -> List[str]:
+    target_counter = Counter(texts)
+    return list(filter(lambda x: Counter(x) == target_counter, words))",382,57,439,0.3960506161674857,,0,3,False,Completed with failing tests.,,0.048560226103290915,"Test #1: AssertionError |  | assert anagram_lambda([""bcda"", ""abce"", ""cbda"", ""cbea"", ""adcb""],""abcd"")==['bcda', 'cbda', 'adcb']
+Test #2: AssertionError |  | assert anagram_lambda([""recitals"","" python""], ""articles"" )==[""recitals""]
+Test #3: AssertionError |  | assert anagram_lambda(["" keep"","" abcdef"","" xyz""],"" peek"")==["" keep""]","[{""index"": 0, ""test_case"": ""assert anagram_lambda([\""bcda\"", \""abce\"", \""cbda\"", \""cbea\"", \""adcb\""],\""abcd\"")==['bcda', 'cbda', 'adcb']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert anagram_lambda([\""recitals\"",\"" python\""], \""articles\"" )==[\""recitals\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert anagram_lambda([\"" keep\"",\"" abcdef\"",\"" xyz\""],\"" peek\"")==[\"" keep\""]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,3.8990181889384985,3,0,3,False

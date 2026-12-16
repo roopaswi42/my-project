@@ -1,0 +1,219 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:24.201725+00:00,test,141,pancake_sort,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: pancake_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def pancake_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+    
+    sorted_nums = nums.copy()
+    n = len(sorted_nums)
+    
+    for size in range(n, 1, -1):
+        max_index = sorted_nums.index(max(sorted_nums[:size]))
+        if max_index + 1 != size:
+            sorted_nums = flip(sorted_nums, max_index + 1)
+            sorted_nums = flip(sorted_nums, size)
+    
+    return sorted_nums
+```","def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+    
+    sorted_nums = nums.copy()
+    n = len(sorted_nums)
+    
+    for size in range(n, 1, -1):
+        max_index = sorted_nums.index(max(sorted_nums[:size]))
+        if max_index + 1 != size:
+            sorted_nums = flip(sorted_nums, max_index + 1)
+            sorted_nums = flip(sorted_nums, size)
+    
+    return sorted_nums",124,116,240,0.7390067449305207,,1,1,True,All tests passed.,,0.057088609086349607,All tests passed.,[],,,0.8963251113891602,1.0,1.0,0.7021276595744681,0.85,0.07,0.06,0.02,0.145,0.9059188978722756,True,passed_threshold_call_las,gate_score=0.905919 >= threshold=0.145000,0.005947517929598689,150,0,150,0.004169156076386571,0.005947517929598689,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+    
+    sorted_nums = nums.copy()
+    n = len(sorted_nums)
+    
+    for size in range(n, 1, -1):
+        max_index = sorted_nums.index(max(sorted_nums[:size]))
+        if max_index + 1 != size:
+            sorted_nums = flip(sorted_nums, max_index + 1)
+            sorted_nums = flip(sorted_nums, size)
+    
+    return sorted_nums
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23112070793285966,380,8,388,0.23112070793285966,380,8,,,False,,,2.6173870859201998,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:25.044146+00:00,test,141,pancake_sort,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: pancake_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def pancake_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Return only one Python code block.","def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+
+    n = len(nums)
+    for cur_size in range(n, 1, -1):
+        max_idx = nums.index(max(nums[:cur_size]))
+        nums = flip(nums, max_idx + 1)
+        nums = flip(nums, cur_size)
+    return nums","def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+
+    n = len(nums)
+    for cur_size in range(n, 1, -1):
+        max_idx = nums.index(max(nums[:cur_size]))
+        nums = flip(nums, max_idx + 1)
+        nums = flip(nums, cur_size)
+    return nums",124,86,210,0.5421768729574978,,1,1,True,All tests passed.,,0.06276206392794847,All tests passed.,[],,,0.24423298239707947,1.0,0.6818181818181818,0.6885245901639344,0.85,0.07,0.06,0.02,0.145,0.3290957995680689,True,passed_threshold_call_las,gate_score=0.329096 >= threshold=0.145000,0.005516698118299246,124,0,124,0.003815361997112632,0.005516698118299246,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+
+    n = len(nums)
+    for cur_size in range(n, 1, -1):
+        max_idx = nums.index(max(nums[:cur_size]))
+        nums = flip(nums, max_idx + 1)
+        nums = flip(nums, cur_size)
+    return nums
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21832621609792113,355,7,362,0.21832621609792113,355,7,,test,True,testing,debate_initial,2.6173870859201998,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:25.337370+00:00,test,141,pancake_sort,3,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+
+    n = len(nums)
+    for cur_size in range(n, 1, -1):
+        max_idx = nums.index(max(nums[:cur_size]))
+        nums = flip(nums, max_idx + 1)
+        nums = flip(nums, cur_size)
+    return nums",0,0,0,0.06884412397630513,,1,1,True,All tests passed.,,0.06884412397630513,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,2.6173870859201998,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:26.022428+00:00,test,141,pancake_sort,4,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: pancake_sort
+
+Problem:
+Write a function to sort a list of elements.
+
+Function stub:
+def pancake_sort(nums):
+    """"""Write a function to sort a list of elements.""""""
+    pass
+
+
+Code to fix:
+def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+
+    n = len(nums)
+    for cur_size in range(n, 1, -1):
+        max_idx = nums.index(max(nums[:cur_size]))
+        nums = flip(nums, max_idx + 1)
+        nums = flip(nums, cur_size)
+    return nums
+
+Official test examples:
+1. assert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+
+    n = len(nums)
+    for cur_size in range(n, 1, -1):
+        max_idx = nums[:cur_size].index(max(nums[:cur_size])) + 1
+        nums = flip(nums, max_idx)
+        nums = flip(nums, cur_size)
+    return nums
+```","def pancake_sort(nums):
+    def flip(sub_nums, k):
+        return sub_nums[:k][::-1] + sub_nums[k:]
+
+    n = len(nums)
+    for cur_size in range(n, 1, -1):
+        max_idx = nums[:cur_size].index(max(nums[:cur_size])) + 1
+        nums = flip(nums, max_idx)
+        nums = flip(nums, cur_size)
+    return nums",315,96,411,0.624926574062556,,1,1,True,All tests passed.,,0.0598834331613034,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,2.6173870859201998,1,3,3,True

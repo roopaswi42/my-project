@@ -1,0 +1,507 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:46.132379+00:00,train,652,matrix_to_list,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple
+```","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple",145,74,219,0.4805610638577491,,0,3,False,Completed with failing tests.,,0.04237415688112378,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4503372609615326,1.0,1.0,0.46153846153846156,0.85,0.07,0.06,0.02,2.0,0.5220174410480719,False,below_threshold_skip_las,gate_score=0.522017 < threshold=2.000000,0.005109928082674742,90,0,90,0.0034223420079797506,0.005109928082674742,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:46.451984+00:00,train,652,matrix_to_list,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+```","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))",145,40,185,0.26885255496017635,,0,3,False,Completed with failing tests.,,0.04528989503160119,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5936193466186523,1.0,0.5555555555555556,0.46153846153846156,0.85,0.07,0.06,0.02,2.0,0.6126961027455126,False,below_threshold_skip_las,gate_score=0.612696 < threshold=2.000000,0.005161745939403772,49,0,49,0.003356552915647626,0.005161745939403772,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:46.767395+00:00,train,652,matrix_to_list,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+```","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))",145,40,185,0.26315877703018486,,0,3,False,Completed with failing tests.,,0.04660667106509209,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5936193466186523,1.0,0.7037037037037037,0.5384615384615384,0.85,0.07,0.06,0.02,2.0,0.6246049346543444,False,below_threshold_skip_las,gate_score=0.624605 < threshold=2.000000,0.005749973002821207,49,0,49,0.004058551974594593,0.005749973002821207,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:47.991033+00:00,train,652,matrix_to_list,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Your previous code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple
+
+Peer implementations:
+Agent B code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Agent C code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Return only one Python code block.","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))",303,36,339,0.2586768460460007,,0,3,False,Completed with failing tests.,,0.04742420418187976,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5936193466186523,1.0,0.7037037037037037,0.4444444444444444,0.85,0.07,0.06,0.02,2.0,0.6227245927740025,False,below_threshold_skip_las,gate_score=0.622725 < threshold=2.000000,0.004825829062610865,49,0,49,0.003079775022342801,0.004825829062610865,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:48.027989+00:00,train,652,matrix_to_list,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Your previous code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Peer implementations:
+Agent A code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple
+
+Agent C code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Return only one Python code block.","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple",303,69,372,1.1681118309497833,,0,3,False,Completed with failing tests.,,0.03662480507045984,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4503372609615326,1.0,0.7037037037037037,0.4444444444444444,0.85,0.07,0.06,0.02,2.0,0.5009348199654509,False,below_threshold_skip_las,gate_score=0.500935 < threshold=2.000000,0.0035559639800339937,90,0,90,0.002236353000625968,0.0035559639800339937,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:48.069967+00:00,train,652,matrix_to_list,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Your previous code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Peer implementations:
+Agent A code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple
+
+Agent B code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Return only one Python code block.","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple",303,69,372,0.7076587271876633,,0,3,False,Completed with failing tests.,,0.04167409986257553,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4503372609615326,1.0,0.7037037037037037,0.5185185185185185,0.85,0.07,0.06,0.02,2.0,0.5024163014469324,False,below_threshold_skip_las,gate_score=0.502416 < threshold=2.000000,0.0029690780211240053,90,0,90,0.0017548471223562956,0.0029690780211240053,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:48.230779+00:00,train,652,matrix_to_list,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Candidate B:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple
+
+Candidate C:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return_tuple = ()
+    
+    for col in range(num_columns):
+        column_values = tuple(row[col] for row in test_list)
+        return_tuple += (column_values,)
+    
+    return return_tuple
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""more concise and efficient""}","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))",323,17,340,0.1490958749782294,,0,3,False,Completed with failing tests.,,0.04742420418187976,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,more concise and efficient,0.5936193466186523,1.0,1.0,0.46153846153846156,0.85,0.07,0.06,0.02,2.0,0.6438072138566239,False,below_threshold_skip_las,gate_score=0.643807 < threshold=2.000000,0.003850767854601145,49,0,49,0.00223908806219697,0.003850767854601145,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:48.553139+00:00,train,652,matrix_to_list,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Selected code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Return only one Python code block.","```python
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+```","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))",178,40,218,0.27402029000222683,,0,3,False,Completed with failing tests.,,0.044255685061216354,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5936193466186523,1.0,1.0,0.46153846153846156,0.85,0.07,0.06,0.02,2.0,0.6438072138566239,False,below_threshold_skip_las,gate_score=0.643807 < threshold=2.000000,0.004914112854748964,49,0,49,0.0032978449016809464,0.004914112854748964,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:48.917160+00:00,train,652,matrix_to_list,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Current code:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0])
+    return tuple(zip(*test_list))
+
+Return only one Python code block.","```python
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0]) if test_list else 0
+    return tuple(zip(*test_list))
+```","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0]) if test_list else 0
+    return tuple(zip(*test_list))",186,47,233,0.3111948440782726,,0,3,False,Completed with failing tests.,,0.04760925401933491,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5780761241912842,1.0,1.0,0.46153846153846156,0.85,0.07,0.06,0.02,2.0,0.6305954747933608,False,below_threshold_skip_las,gate_score=0.630595 < threshold=2.000000,0.005485024070367217,55,0,55,0.003666589967906475,0.005485024070367217,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:48.962742+00:00,train,652,matrix_to_list,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0]) if test_list else 0
+    return tuple(zip(*test_list))",0,0,0,0.0397621369920671,,0,3,False,Completed with failing tests.,,0.0397621369920671,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,3.7480402460787445,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:49.356857+00:00,train,652,matrix_to_list,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: matrix_to_list
+
+Problem:
+Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.
+
+Function stub:
+def matrix_to_list(test_list):
+    """"""Write a function to flatten the given tuple matrix into the tuple list with each tuple representing each column.""""""
+    pass
+
+
+Code to fix:
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0]) if test_list else 0
+    return tuple(zip(*test_list))
+
+Official test examples:
+1. assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+2. assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+3. assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0]) if test_list else 0
+    return tuple(zip(*test_list))
+```","def matrix_to_list(test_list):
+    if not test_list:
+        return ()
+    
+    num_columns = len(test_list[0]) if test_list else 0
+    return tuple(zip(*test_list))",571,47,618,0.34643447888083756,,0,3,False,Completed with failing tests.,,0.04742426401935518,"Test #1: AssertionError |  | assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'
+Test #2: AssertionError |  | assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'
+Test #3: AssertionError |  | assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'","[{""index"": 0, ""test_case"": ""assert matrix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) == '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert matrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) == '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert matrix_to_list([[(6, 7), (9, 10)], [(12, 15), (20, 21)], [(23, 7), (15, 8)]]) == '[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,3.7480402460787445,3,0,3,False

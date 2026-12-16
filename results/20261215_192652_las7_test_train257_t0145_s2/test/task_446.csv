@@ -1,0 +1,269 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:55.080452+00:00,test,446,count_Occurrence,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Occurrence
+
+Problem:
+Write a python function to count the occurence of all elements of list in a tuple.
+
+Function stub:
+def count_Occurrence(tup, lst):
+    """"""Write a python function to count the occurence of all elements of list in a tuple.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+    
+    count_dict = defaultdict(int)
+    for item in lst:
+        count_dict[item] = tup.count(item)
+    
+    return dict(count_dict)
+```","def count_Occurrence(tup, lst):
+    from collections import defaultdict
+    
+    count_dict = defaultdict(int)
+    for item in lst:
+        count_dict[item] = tup.count(item)
+    
+    return dict(count_dict)",145,51,196,0.33477617404423654,,0,1,False,Completed with failing tests.,,0.07442078599706292,"Test #1: AssertionError |  | assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3","[{""index"": 0, ""test_case"": ""assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.962946355342865,1.0,1.0,0.6086956521739131,0.85,0.07,0.06,0.02,0.145,0.9606783150849135,True,passed_threshold_call_las,gate_score=0.960678 >= threshold=0.145000,0.005252219969406724,59,0,59,0.0034552370198071003,0.005252219969406724,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+    
+    count_dict = defaultdict(int)
+    for item in lst:
+        count_dict[item] = tup.count(item)
+    
+    return dict(count_dict)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23037719097919762,315,8,323,0.23037719097919762,315,8,,,False,,,2.5266021178103983,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:55.709783+00:00,test,446,count_Occurrence,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Occurrence
+
+Problem:
+Write a python function to count the occurence of all elements of list in a tuple.
+
+Function stub:
+def count_Occurrence(tup, lst):
+    """"""Write a python function to count the occurence of all elements of list in a tuple.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+    
+    count_dict = defaultdict(int)
+    
+    for item in lst:
+        count_dict[item] = tup.count(item)
+    
+    return count_dict
+```","def count_Occurrence(tup, lst):
+    from collections import defaultdict
+    
+    count_dict = defaultdict(int)
+    
+    for item in lst:
+        count_dict[item] = tup.count(item)
+    
+    return count_dict",145,51,196,0.32871755911037326,,0,1,False,Completed with failing tests.,,0.06467749201692641,"Test #1: AssertionError |  | assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3","[{""index"": 0, ""test_case"": ""assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.965276837348938,1.0,0.9375,0.5192307692307693,0.85,0.07,0.06,0.02,0.145,0.9564949271312126,True,passed_threshold_call_las,gate_score=0.956495 >= threshold=0.145000,0.005301967030391097,55,0,55,0.0035305710043758154,0.005301967030391097,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+    
+    count_dict = defaultdict(int)
+    
+    for item in lst:
+        count_dict[item] = tup.count(item)
+    
+    return count_dict
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23184780916199088,315,8,323,0.23184780916199088,315,8,,,False,,,2.5266021178103983,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:56.391740+00:00,test,446,count_Occurrence,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Occurrence
+
+Problem:
+Write a python function to count the occurence of all elements of list in a tuple.
+
+Function stub:
+def count_Occurrence(tup, lst):
+    """"""Write a python function to count the occurence of all elements of list in a tuple.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+
+    counter = defaultdict(int)
+    for element in tup:
+        if element in lst:
+            counter[element] += 1
+
+    return {element: counter[element] for element in lst}
+```","def count_Occurrence(tup, lst):
+    from collections import defaultdict
+
+    counter = defaultdict(int)
+    for element in tup:
+        if element in lst:
+            counter[element] += 1
+
+    return {element: counter[element] for element in lst}",145,60,205,0.3846999639645219,,0,1,False,Completed with failing tests.,,0.05965801305137575,"Test #1: AssertionError |  | assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3","[{""index"": 0, ""test_case"": ""assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.98796147108078,1.0,0.7230263157894736,0.44144144144144143,0.85,0.07,0.06,0.02,0.145,0.959207921352755,True,passed_threshold_call_las,gate_score=0.959208 >= threshold=0.145000,0.0048643599729985,59,0,59,0.0032351219560950994,0.0048643599729985,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+
+    counter = defaultdict(int)
+    for element in tup:
+        if element in lst:
+            counter[element] += 1
+
+    return {element: counter[element] for element in lst}
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""test""
+}",test,,,0.24918898614123464,324,10,334,0.24918898614123464,324,10,,test,True,testing,debate_initial,2.5266021178103983,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:56.710089+00:00,test,446,count_Occurrence,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def count_Occurrence(tup, lst):
+    from collections import defaultdict
+
+    counter = defaultdict(int)
+    for element in tup:
+        if element in lst:
+            counter[element] += 1
+
+    return {element: counter[element] for element in lst}",0,0,0,0.06375735090114176,,0,1,False,Completed with failing tests.,,0.06375735090114176,"Test #1: AssertionError |  | assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3","[{""index"": 0, ""test_case"": ""assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,2.5266021178103983,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:57.197297+00:00,test,446,count_Occurrence,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: count_Occurrence
+
+Problem:
+Write a python function to count the occurence of all elements of list in a tuple.
+
+Function stub:
+def count_Occurrence(tup, lst):
+    """"""Write a python function to count the occurence of all elements of list in a tuple.""""""
+    pass
+
+
+Code to fix:
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+
+    counter = defaultdict(int)
+    for element in tup:
+        if element in lst:
+            counter[element] += 1
+
+    return {element: counter[element] for element in lst}
+
+Official test examples:
+1. assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def count_Occurrence(tup, lst):
+    from collections import defaultdict
+
+    counter = defaultdict(int)
+    for element in tup:
+        if element in lst:
+            counter[element] += 1
+
+    return {element: counter[element] for element in lst if element in counter}
+```","def count_Occurrence(tup, lst):
+    from collections import defaultdict
+
+    counter = defaultdict(int)
+    for element in tup:
+        if element in lst:
+            counter[element] += 1
+
+    return {element: counter[element] for element in lst if element in counter}",318,64,382,0.421879064058885,,0,1,False,Completed with failing tests.,,0.0650301449932158,"Test #1: AssertionError |  | assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3","[{""index"": 0, ""test_case"": ""assert count_Occurrence(('a', 'a', 'c', 'b', 'd'),['a', 'b'] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,2.5266021178103983,1,0,3,False

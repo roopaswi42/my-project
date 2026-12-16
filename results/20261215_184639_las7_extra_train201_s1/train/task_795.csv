@@ -1,0 +1,351 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:46.264673+00:00,train,795,cheap_items,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import heapq
+
+def cheap_items(items, n):
+    # Use heapq.nsmallest to find the n cheapest items based on their price
+    return heapq.nsmallest(n, items, key=lambda x: x['price'])
+```","import heapq
+
+def cheap_items(items, n):
+    # Use heapq.nsmallest to find the n cheapest items based on their price
+    return heapq.nsmallest(n, items, key=lambda x: x['price'])",143,51,194,0.3452953069936484,,3,3,True,All tests passed.,,0.04263363196514547,All tests passed.,[],,,0.524803876876831,1.0,1.0,0.5902777777777778,0.85,0.07,0.06,0.02,2.0,0.5878888509008618,False,below_threshold_skip_las,gate_score=0.587889 < threshold=2.000000,0.005607028026133776,60,0,60,0.0036471111234277487,0.005607028026133776,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:46.574335+00:00,train,795,cheap_items,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import heapq
+
+def cheap_items(items, n):
+    return [item for item in heapq.nsmallest(n, items, key=lambda x: x['price'])]
+```","import heapq
+
+def cheap_items(items, n):
+    return [item for item in heapq.nsmallest(n, items, key=lambda x: x['price'])]",143,39,182,0.25905879004858434,,3,3,True,All tests passed.,,0.04465148691087961,All tests passed.,[],,,0.5973489880561829,1.0,0.5217391304347826,0.5902777777777778,0.85,0.07,0.06,0.02,2.0,0.6160739345337457,False,below_threshold_skip_las,gate_score=0.616074 < threshold=2.000000,0.005552786169573665,46,0,46,0.0037929608952254057,0.005552786169573665,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:46.900587+00:00,train,795,cheap_items,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((price, item) for item, price in items))]
+```","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((price, item) for item, price in items))]",143,41,184,0.27142403181642294,,0,3,False,Completed with failing tests.,,0.048888118006289005,"Test #1: AssertionError |  | assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-1', 'price': 101.1}]
+Test #2: AssertionError |  | assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],2)==[{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}]
+Test #3: AssertionError |  | assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}, {'name': 'Item-3', 'price': 45.09},{'name': 'Item-4', 'price': 22.75}],1)==[{'name': 'Item-4', 'price': 22.75}]","[{""index"": 0, ""test_case"": ""assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-1', 'price': 101.1}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],2)==[{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}, {'name': 'Item-3', 'price': 45.09},{'name': 'Item-4', 'price': 22.75}],1)==[{'name': 'Item-4', 'price': 22.75}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5353207588195801,1.0,0.5489130434782609,0.5763888888888888,0.85,0.07,0.06,0.02,2.0,0.5649743358178991,False,below_threshold_skip_las,gate_score=0.564974 < threshold=2.000000,0.005468498915433884,48,0,48,0.0035485830157995224,0.005468498915433884,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:47.782397+00:00,train,795,cheap_items,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Your previous code:
+import heapq
+
+def cheap_items(items, n):
+    # Use heapq.nsmallest to find the n cheapest items based on their price
+    return heapq.nsmallest(n, items, key=lambda x: x['price'])
+
+Peer implementations:
+Agent B code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for item in heapq.nsmallest(n, items, key=lambda x: x['price'])]
+
+Agent C code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((price, item) for item, price in items))]
+
+Return only one Python code block.","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]",279,37,316,0.26410249806940556,,3,3,True,All tests passed.,,0.045687048928812146,All tests passed.,[],,,0.5442988276481628,1.0,0.8431372549019608,0.593103448275862,0.85,0.07,0.06,0.02,2.0,0.5935356803095929,False,below_threshold_skip_las,gate_score=0.593536 < threshold=2.000000,0.005493927979841828,51,0,51,0.0035712970420718193,0.005493927979841828,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:47.819428+00:00,train,795,cheap_items,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Your previous code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for item in heapq.nsmallest(n, items, key=lambda x: x['price'])]
+
+Peer implementations:
+Agent A code:
+import heapq
+
+def cheap_items(items, n):
+    # Use heapq.nsmallest to find the n cheapest items based on their price
+    return heapq.nsmallest(n, items, key=lambda x: x['price'])
+
+Agent C code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((price, item) for item, price in items))]
+
+Return only one Python code block.","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]",279,37,316,0.5232194850686938,,3,3,True,All tests passed.,,0.03678405820392072,All tests passed.,[],,,0.5442988276481628,1.0,0.8431372549019608,0.593103448275862,0.85,0.07,0.06,0.02,2.0,0.5935356803095929,False,below_threshold_skip_las,gate_score=0.593536 < threshold=2.000000,0.0030171917751431465,51,0,51,0.0016669649630784988,0.0030171917751431465,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:47.862012+00:00,train,795,cheap_items,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Your previous code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((price, item) for item, price in items))]
+
+Peer implementations:
+Agent A code:
+import heapq
+
+def cheap_items(items, n):
+    # Use heapq.nsmallest to find the n cheapest items based on their price
+    return heapq.nsmallest(n, items, key=lambda x: x['price'])
+
+Agent B code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for item in heapq.nsmallest(n, items, key=lambda x: x['price'])]
+
+Return only one Python code block.","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items), key=lambda x: x[0])]","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items), key=lambda x: x[0])]",279,45,324,0.8269561808556318,,3,3,True,All tests passed.,,0.04236471792683005,All tests passed.,[],,,0.5625550150871277,1.0,0.8431372549019608,0.5724137931034483,0.85,0.07,0.06,0.02,2.0,0.6086396465292648,False,below_threshold_skip_las,gate_score=0.608640 < threshold=2.000000,0.003063310869038105,61,0,61,0.0017191038932651281,0.003063310869038105,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:48.164401+00:00,train,795,cheap_items,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+
+Candidate B:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+
+Candidate C:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items), key=lambda x: x[0])]
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A and B are equivalent and correct. Candidate C is unnecessary as the key is the default for the first element of the tuple.""}","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]",267,40,307,0.29049700405448675,,3,3,True,All tests passed.,,0.045687048928812146,All tests passed.,[],A,Candidate A and B are equivalent and correct. Candidate C is unnecessary as the key is the default for the first element of the tuple.,0.5442988276481628,1.0,1.0,0.5833333333333334,0.85,0.07,0.06,0.02,2.0,0.6043206701676052,False,below_threshold_skip_las,gate_score=0.604321 < threshold=2.000000,0.0034883019980043173,51,0,51,0.002154089044779539,0.0034883019980043173,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:48.491274+00:00,train,795,cheap_items,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Selected code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+
+Return only one Python code block.","```python
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+```","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]",178,41,219,0.2760186530649662,,3,3,True,All tests passed.,,0.04721172899007797,All tests passed.,[],,,0.5442988276481628,1.0,1.0,0.5833333333333334,0.85,0.07,0.06,0.02,2.0,0.6043206701676052,False,below_threshold_skip_las,gate_score=0.604321 < threshold=2.000000,0.005965338088572025,51,0,51,0.003861796110868454,0.005965338088572025,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:48.809558+00:00,train,795,cheap_items,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Current code:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+
+Return only one Python code block.","```python
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+```","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]",186,41,227,0.2716098220553249,,3,3,True,All tests passed.,,0.040493455016985536,All tests passed.,[],,,0.5442988276481628,1.0,1.0,0.5694444444444444,0.85,0.07,0.06,0.02,2.0,0.6040428923898273,False,below_threshold_skip_las,gate_score=0.604043 < threshold=2.000000,0.005320216063410044,51,0,51,0.0034850069787353277,0.005320216063410044,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:48.856446+00:00,train,795,cheap_items,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 3, ""tests_total"": 3, ""failures"": []}","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]",0,0,0,0.04127396200783551,,3,3,True,All tests passed.,,0.04127396200783551,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,3.3365808960516006,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:49.212711+00:00,train,795,cheap_items,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: cheap_items
+
+Problem:
+Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.
+
+Function stub:
+def cheap_items(items,n):
+    """"""Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.""""""
+    pass
+
+
+Code to fix:
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+
+Official test examples:
+1. assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-1', 'price': 101.1}]
+2. assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],2)==[{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}]
+3. assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}, {'name': 'Item-3', 'price': 45.09},{'name': 'Item-4', 'price': 22.75}],1)==[{'name': 'Item-4', 'price': 22.75}]
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]
+```","import heapq
+
+def cheap_items(items, n):
+    return [item for _, item in heapq.nsmallest(n, ((item['price'], item) for item in items))]",486,41,527,0.3089295900426805,,3,3,True,All tests passed.,,0.04711851803585887,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,3.3365808960516006,3,3,3,True

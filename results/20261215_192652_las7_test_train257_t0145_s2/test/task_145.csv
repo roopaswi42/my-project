@@ -1,0 +1,602 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:29.144040+00:00,test,145,max_Abs_Diff,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+```","def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",144,73,217,0.4727256039623171,,1,1,True,All tests passed.,,0.059835410909727216,All tests passed.,[],,,0.006743718404322863,1.0,1.0,0.711340206185567,0.85,0.07,0.06,0.02,0.145,0.14995896476738577,True,passed_threshold_call_las,gate_score=0.149959 >= threshold=0.145000,0.005333051085472107,80,0,80,0.0035033728927373886,0.005333051085472107,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.19978861487470567,337,8,345,0.19978861487470567,337,8,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:30.139029+00:00,test,145,max_Abs_Diff,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_element = arr[0]
+    max_element = arr[0]
+    max_diff = 0
+    for num in arr:
+        if num < min_element:
+            min_element = num
+        if num > max_element:
+            max_element = num
+        current_diff = abs(max_element - min_element)
+        if current_diff > max_diff:
+            max_diff = current_diff
+    return max_diff
+```","def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_element = arr[0]
+    max_element = arr[0]
+    max_diff = 0
+    for num in arr:
+        if num < min_element:
+            min_element = num
+        if num > max_element:
+            max_element = num
+        current_diff = abs(max_element - min_element)
+        if current_diff > max_diff:
+            max_diff = current_diff
+    return max_diff",144,113,257,0.7166241379454732,,1,1,True,All tests passed.,,0.07285335985943675,All tests passed.,[],,,0.0058778016828000546,1.0,0.42857142857142855,0.6935483870967742,0.85,0.07,0.06,0.02,0.145,0.10886709917231553,False,below_threshold_skip_las,gate_score=0.108867 < threshold=0.145000,0.0057138861157000065,124,0,124,0.0038787778466939926,0.0057138861157000065,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:30.783859+00:00,test,145,max_Abs_Diff,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        raise ValueError(""Array must contain at least 2 elements"")
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val
+```","def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        raise ValueError(""Array must contain at least 2 elements"")
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val",144,91,235,0.5819051777943969,,1,1,True,All tests passed.,,0.05670975800603628,All tests passed.,[],,,0.007779931649565697,1.0,0.43666056166056166,0.6818181818181818,0.85,0.07,0.06,0.02,0.145,0.1108155448547338,False,below_threshold_skip_las,gate_score=0.110816 < threshold=0.145000,0.005589306820183992,99,0,99,0.0037940810434520245,0.005589306820183992,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:32.355439+00:00,test,145,max_Abs_Diff,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Your previous code:
+def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Peer implementations:
+Agent B code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_element = arr[0]
+    max_element = arr[0]
+    max_diff = 0
+    for num in arr:
+        if num < min_element:
+            min_element = num
+        if num > max_element:
+            max_element = num
+        current_diff = abs(max_element - min_element)
+        if current_diff > max_diff:
+            max_diff = current_diff
+    return max_diff
+
+Agent C code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        raise ValueError(""Array must contain at least 2 elements"")
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val
+
+Return only one Python code block.","def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val","def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",425,72,497,0.49168651388026774,,1,1,True,All tests passed.,,0.07168851397000253,All tests passed.,[],,,0.0072345854714512825,1.0,0.761029411764706,0.7142857142857143,0.85,0.07,0.06,0.02,0.145,0.1337071707599773,False,below_threshold_skip_las,gate_score=0.133707 < threshold=0.145000,0.005211276933550835,84,0,84,0.003559757024049759,0.005211276933550835,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:32.414251+00:00,test,145,max_Abs_Diff,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Your previous code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_element = arr[0]
+    max_element = arr[0]
+    max_diff = 0
+    for num in arr:
+        if num < min_element:
+            min_element = num
+        if num > max_element:
+            max_element = num
+        current_diff = abs(max_element - min_element)
+        if current_diff > max_diff:
+            max_diff = current_diff
+    return max_diff
+
+Peer implementations:
+Agent A code:
+def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Agent C code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        raise ValueError(""Array must contain at least 2 elements"")
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val
+
+Return only one Python code block.","def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val","def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",425,68,493,0.9549309629946947,,1,1,True,All tests passed.,,0.05852096015587449,All tests passed.,[],,,0.006743718404322863,1.0,0.761029411764706,0.6984126984126984,0.85,0.07,0.06,0.02,0.145,0.13297247343545782,False,below_threshold_skip_las,gate_score=0.132972 < threshold=0.145000,0.0026856600306928158,80,0,80,0.0015310680028051138,0.0026856600306928158,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:32.473531+00:00,test,145,max_Abs_Diff,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Your previous code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        raise ValueError(""Array must contain at least 2 elements"")
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val
+
+Peer implementations:
+Agent A code:
+def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Agent B code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_element = arr[0]
+    max_element = arr[0]
+    max_diff = 0
+    for num in arr:
+        if num < min_element:
+            min_element = num
+        if num > max_element:
+            max_element = num
+        current_diff = abs(max_element - min_element)
+        if current_diff > max_diff:
+            max_diff = current_diff
+    return max_diff
+
+Return only one Python code block.","def max_Abs_Diff(arr):
+    if not arr or len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val","def max_Abs_Diff(arr):
+    if not arr or len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val",425,81,506,1.4908027008641511,,1,1,True,All tests passed.,,0.05904904496856034,All tests passed.,[],,,0.006942371372133493,1.0,0.761029411764706,0.6888888888888889,0.85,0.07,0.06,0.02,0.145,0.13295085226762066,False,below_threshold_skip_las,gate_score=0.132951 < threshold=0.145000,0.002687110798433423,90,0,90,0.0015210530254989862,0.002687110798433423,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:32.665037+00:00,test,145,max_Abs_Diff,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Candidate B:
+def max_Abs_Diff(arr):
+    if not arr:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Candidate C:
+def max_Abs_Diff(arr):
+    if not arr or len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+    return max_val - min_val
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Slightly more concise without loss of functionality""}","def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",370,21,391,0.1805620149243623,,1,1,True,All tests passed.,,0.07168851397000253,All tests passed.,[],A,Slightly more concise without loss of functionality,0.0072345854714512825,1.0,1.0,0.25,0.85,0.07,0.06,0.02,0.145,0.1411493976507336,False,below_threshold_skip_las,gate_score=0.141149 < threshold=0.145000,0.0043916720896959305,84,0,84,0.002699621021747589,0.0043916720896959305,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:33.250254+00:00,test,145,max_Abs_Diff,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Selected code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Return only one Python code block.","```python
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+```","def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",214,77,291,0.5079126511700451,,1,1,True,All tests passed.,,0.07266630697995424,All tests passed.,[],,,0.0072345854714512825,1.0,1.0,0.0,0.85,0.07,0.06,0.02,0.145,0.13614939765073358,False,below_threshold_skip_las,gate_score=0.136149 < threshold=0.145000,0.005422144895419478,84,0,84,0.0035980050452053547,0.005422144895419478,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:33.957479+00:00,test,145,max_Abs_Diff,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Current code:
+def max_Abs_Diff(arr):
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Return only one Python code block.","```python
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+```","def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",222,97,319,0.6302290421444923,,1,1,True,All tests passed.,,0.07121520885266364,All tests passed.,[],,,0.014390537515282631,1.0,1.0,0.0,0.85,0.07,0.06,0.02,0.145,0.14223195688799023,False,below_threshold_skip_las,gate_score=0.142232 < threshold=0.145000,0.005320542026311159,108,0,108,0.003510112874209881,0.005320542026311159,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:34.020759+00:00,test,145,max_Abs_Diff,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",0,0,0,0.05755909904837608,,1,1,True,All tests passed.,,0.05755909904837608,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,6.116787738865241,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:30:34.727676+00:00,test,145,max_Abs_Diff,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: max_Abs_Diff
+
+Problem:
+Write a python function to find the maximum difference between any two elements in a given array.
+
+Function stub:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    pass
+
+
+Code to fix:
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+
+Official test examples:
+1. assert max_Abs_Diff((2,1,5,3)) == 4
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val
+```","def max_Abs_Diff(arr):
+    """"""Write a python function to find the maximum difference between any two elements in a given array.""""""
+    if len(arr) < 2:
+        return 0
+    min_val = arr[0]
+    max_val = arr[0]
+    for num in arr:
+        min_val = min(min_val, num)
+        max_val = max(max_val, num)
+    return max_val - min_val",315,97,412,0.6350900121033192,,1,1,True,All tests passed.,,0.07157887797802687,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,6.116787738865241,1,3,3,True

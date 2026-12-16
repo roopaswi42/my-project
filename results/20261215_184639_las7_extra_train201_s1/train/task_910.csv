@@ -1,0 +1,828 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:05.452700+00:00,train,910,check_date,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+```","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",128,146,274,0.9303549639880657,,2,3,False,Completed with failing tests.,,0.041121965972706676,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.4196515679359436,1.0,1.0,0.6258278145695364,0.85,0.07,0.06,0.02,2.0,0.49922038903694277,False,below_threshold_skip_las,gate_score=0.499220 < threshold=2.000000,0.005303130019456148,107,0,107,0.003604487981647253,0.005303130019456148,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:06.469802+00:00,train,910,check_date,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def check_date(m, d, y):
+    if y < 1:
+        return False
+    if m < 1 or m > 12:
+        return False
+    if d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True
+```","def check_date(m, d, y):
+    if y < 1:
+        return False
+    if m < 1 or m > 12:
+        return False
+    if d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True",128,152,280,0.9625517958775163,,2,3,False,Completed with failing tests.,,0.04890346503816545,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.4092356860637665,1.0,0.8888888888888888,0.609271523178808,0.85,0.07,0.06,0.02,2.0,0.4822579858399999,False,below_threshold_skip_las,gate_score=0.482258 < threshold=2.000000,0.004950528033077717,111,0,111,0.003221440128982067,0.004950528033077717,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:07.431769+00:00,train,910,check_date,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+```","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",128,146,274,0.9112452960107476,,2,3,False,Completed with failing tests.,,0.04526477586477995,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.4196515679359436,1.0,0.9259259259259259,0.6192052980132451,0.85,0.07,0.06,0.02,2.0,0.4939027535206318,False,below_threshold_skip_las,gate_score=0.493903 < threshold=2.000000,0.005268438020721078,107,0,107,0.0035272410605102777,0.005268438020721078,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:10.282889+00:00,train,910,check_date,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Your previous code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Peer implementations:
+Agent B code:
+def check_date(m, d, y):
+    if y < 1:
+        return False
+    if m < 1 or m > 12:
+        return False
+    if d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True
+
+Agent C code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Return only one Python code block.","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    
+    return True","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    
+    return True",576,140,716,0.9207940311171114,,2,3,False,Completed with failing tests.,,0.04911306081339717,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.42447569966316223,1.0,0.9249762583095916,0.6237623762376238,0.85,0.07,0.06,0.02,2.0,0.4980279303201118,False,below_threshold_skip_las,gate_score=0.498028 < threshold=2.000000,0.005465015070512891,106,0,106,0.0036045380402356386,0.005465015070512891,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:10.321141+00:00,train,910,check_date,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Your previous code:
+def check_date(m, d, y):
+    if y < 1:
+        return False
+    if m < 1 or m > 12:
+        return False
+    if d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True
+
+Peer implementations:
+Agent A code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Agent C code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Return only one Python code block.","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",576,141,717,1.8700640911702067,,2,3,False,Completed with failing tests.,,0.03797989618033171,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.4196515679359436,1.0,0.9249762583095916,0.6072607260726073,0.85,0.07,0.06,0.02,2.0,0.4935973853486756,False,below_threshold_skip_las,gate_score=0.493597 < threshold=2.000000,0.002891622018069029,107,0,107,0.0016695880331099033,0.002891622018069029,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:10.364982+00:00,train,910,check_date,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Your previous code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Peer implementations:
+Agent A code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Agent B code:
+def check_date(m, d, y):
+    if y < 1:
+        return False
+    if m < 1 or m > 12:
+        return False
+    if d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True
+
+Return only one Python code block.","def check_date(m, d, y):
+    if y < 1 or m < 1 or m > 12 or d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True","def check_date(m, d, y):
+    if y < 1 or m < 1 or m > 12 or d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True",576,135,711,2.7916375489439815,,2,3,False,Completed with failing tests.,,0.04363431688398123,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.4193609356880188,1.0,0.9249762583095916,0.6171617161716172,0.85,0.07,0.06,0.02,2.0,0.4935483677399197,False,below_threshold_skip_las,gate_score=0.493548 < threshold=2.000000,0.004116310039535165,105,0,105,0.0028876769356429577,0.004116310039535165,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:10.545726+00:00,train,910,check_date,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    
+    return True
+
+Candidate B:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Candidate C:
+def check_date(m, d, y):
+    if y < 1 or m < 1 or m > 12 or d < 1 or d > 31:
+        return False
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and (y % 4 != 0 or (y % 100 == 0 and y % 400 != 0)):
+            return False
+    return True
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""B"", ""reason"": ""Correct leap year condition""}","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",549,17,566,0.16795818996615708,,2,3,False,Completed with failing tests.,,0.03797989618033171,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",B,Correct leap year condition,0.4196515679359436,1.0,1.0,0.6158940397350994,0.85,0.07,0.06,0.02,2.0,0.49902171354025404,False,below_threshold_skip_las,gate_score=0.499022 < threshold=2.000000,0.0038741149473935366,107,0,107,0.0023647481575608253,0.0038741149473935366,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:11.539242+00:00,train,910,check_date,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Selected code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Return only one Python code block.","```python
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+```","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",267,146,413,0.945379480952397,,2,3,False,Completed with failing tests.,,0.04404446599073708,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.4196515679359436,1.0,1.0,0.609271523178808,0.85,0.07,0.06,0.02,2.0,0.49888926320912824,False,below_threshold_skip_las,gate_score=0.498889 < threshold=2.000000,0.0067367530427873135,107,0,107,0.004434690112248063,0.0067367530427873135,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:12.540810+00:00,train,910,check_date,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Current code:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Return only one Python code block.","```python
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+```","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",275,146,421,0.9506285809911788,,2,3,False,Completed with failing tests.,,0.04386131907813251,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,0.4196515679359436,1.0,1.0,0.5894039735099338,0.85,0.07,0.06,0.02,2.0,0.49849191221575073,False,below_threshold_skip_las,gate_score=0.498492 < threshold=2.000000,0.005109498044475913,107,0,107,0.0033882809802889824,0.005109498044475913,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:12.589508+00:00,train,910,check_date,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 2, ""tests_total"": 3, ""failures"": [{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]}","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",0,0,0,0.04319414193741977,,2,3,False,Completed with failing tests.,,0.04319414193741977,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,9.116643605055287,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:13.597153+00:00,train,910,check_date,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: check_date
+
+Problem:
+Write a function to validate a gregorian date.
+
+Function stub:
+def check_date(m, d, y):
+    """"""Write a function to validate a gregorian date.""""""
+    pass
+
+
+Code to fix:
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+
+Official test examples:
+1. assert check_date(11,11,2002)==True
+2. assert check_date(13,11,2002)==False
+3. assert check_date('11','11','2002')==True
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 2/3
+Failure summary (test code omitted):
+- Test #3: TypeError: '<' not supported between instances of 'str' and 'int'
+
+Return only one Python code block.","```python
+def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True
+```","def check_date(m, d, y):
+    import calendar
+    
+    if m < 1 or m > 12:
+        return False
+    
+    if d < 1 or d > 31:
+        return False
+    
+    if m in [4, 6, 9, 11] and d == 31:
+        return False
+    
+    if m == 2:
+        if d > 29:
+            return False
+        if d == 29 and not (y % 400 == 0 or (y % 4 == 0 and y % 100 != 0)):
+            return False
+    
+    return True",424,146,570,0.959288383834064,,2,3,False,Completed with failing tests.,,0.04809374385513365,"Test #3: TypeError | '<' not supported between instances of 'str' and 'int' | assert check_date('11','11','2002')==True","[{""index"": 2, ""test_case"": ""assert check_date('11','11','2002')==True"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'str' and 'int'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 4, in check_date\nTypeError: '<' not supported between instances of 'str' and 'int'\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,9.116643605055287,3,2,3,False

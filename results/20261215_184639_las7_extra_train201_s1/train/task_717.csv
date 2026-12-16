@@ -1,0 +1,461 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:22.112547+00:00,train,717,sd_calc,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5",120,78,198,0.5012247720733285,,3,3,True,All tests passed.,,0.04664193908683956,All tests passed.,[],,,0.42875009775161743,1.0,1.0,0.5769230769230769,0.85,0.07,0.06,0.02,2.0,0.5059760446273364,False,below_threshold_skip_las,gate_score=0.505976 < threshold=2.000000,0.006183468038216233,76,0,76,0.004037721082568169,0.006183468038216233,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:22.611765+00:00,train,717,sd_calc,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5",120,68,188,0.44458474102430046,,0,3,False,Completed with failing tests.,,0.048157143872231245,"Test #1: AssertionError |  | assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979
+Test #2: AssertionError |  | assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287
+Test #3: AssertionError |  | assert sd_calc([5,9,10,15,6,4])==4.070217029430577","[{""index"": 0, ""test_case"": ""assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sd_calc([5,9,10,15,6,4])==4.070217029430577"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4455013573169708,1.0,0.6153846153846154,0.5923076923076923,0.85,0.07,0.06,0.02,2.0,0.4935992306425021,False,below_threshold_skip_las,gate_score=0.493599 < threshold=2.000000,0.005250690039247274,61,0,61,0.0034144811797887087,0.005250690039247274,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:23.104199+00:00,train,717,sd_calc,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5",120,68,188,0.4373709389474243,,0,3,False,Completed with failing tests.,,0.049415203044191,"Test #1: AssertionError |  | assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979
+Test #2: AssertionError |  | assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287
+Test #3: AssertionError |  | assert sd_calc([5,9,10,15,6,4])==4.070217029430577","[{""index"": 0, ""test_case"": ""assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sd_calc([5,9,10,15,6,4])==4.070217029430577"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4455013573169708,1.0,0.7435897435897436,0.5769230769230769,0.85,0.07,0.06,0.02,2.0,0.5022658973091688,False,below_threshold_skip_las,gate_score=0.502266 < threshold=2.000000,0.005292342975735664,61,0,61,0.003439798951148987,0.005292342975735664,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:24.633185+00:00,train,717,sd_calc,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Your previous code:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+
+Peer implementations:
+Agent B code:
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Agent C code:
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5",338,78,416,0.5210749360267073,,3,3,True,All tests passed.,,0.044549311976879835,All tests passed.,[],,,0.42875009775161743,1.0,0.9743589743589745,0.5801526717557252,0.85,0.07,0.06,0.02,2.0,0.5042457647291175,False,below_threshold_skip_las,gate_score=0.504246 < threshold=2.000000,0.005644485121592879,76,0,76,0.003777557983994484,0.005644485121592879,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:24.676044+00:00,train,717,sd_calc,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Your previous code:
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Peer implementations:
+Agent A code:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+
+Agent C code:
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Return only one Python code block.","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5",338,69,407,0.981800134992227,,0,3,False,Completed with failing tests.,,0.04255286999978125,"Test #1: AssertionError |  | assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979
+Test #2: AssertionError |  | assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287
+Test #3: AssertionError |  | assert sd_calc([5,9,10,15,6,4])==4.070217029430577","[{""index"": 0, ""test_case"": ""assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sd_calc([5,9,10,15,6,4])==4.070217029430577"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4319918751716614,1.0,0.9743589743589745,0.5877862595419847,0.85,0.07,0.06,0.02,2.0,0.5071539472918801,False,below_threshold_skip_las,gate_score=0.507154 < threshold=2.000000,0.0031463769264519215,72,0,72,0.0018045417964458466,0.0031463769264519215,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:24.719598+00:00,train,717,sd_calc,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Your previous code:
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Peer implementations:
+Agent A code:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+
+Agent B code:
+def sd_calc(data):
+    n = len(data)
+    if n == 0:
+        return 0.0
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5",338,74,412,1.4749947041273117,,0,3,False,Completed with failing tests.,,0.04321632091887295,"Test #1: AssertionError |  | assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979
+Test #2: AssertionError |  | assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287
+Test #3: AssertionError |  | assert sd_calc([5,9,10,15,6,4])==4.070217029430577","[{""index"": 0, ""test_case"": ""assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sd_calc([5,9,10,15,6,4])==4.070217029430577"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4319918751716614,1.0,0.9743589743589745,0.5725190839694656,0.85,0.07,0.06,0.02,2.0,0.5068486037804297,False,below_threshold_skip_las,gate_score=0.506849 < threshold=2.000000,0.002733713947236538,72,0,72,0.001557348994538188,0.002733713947236538,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:25.043428+00:00,train,717,sd_calc,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+
+Candidate B:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Candidate C:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / n
+    return variance ** 0.5
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Both candidates A and B are identical, and candidate C is redundant. Candidate A is selected as the best implementation due to its correctness and simplicity.""}","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5",336,42,378,0.3119229730218649,,3,3,True,All tests passed.,,0.044549311976879835,All tests passed.,[],A,"Both candidates A and B are identical, and candidate C is redundant. Candidate A is selected as the best implementation due to its correctness and simplicity.",0.42875009775161743,1.0,1.0,0.5692307692307692,0.85,0.07,0.06,0.02,2.0,0.5058221984734902,False,below_threshold_skip_las,gate_score=0.505822 < threshold=2.000000,0.003892571898177266,76,0,76,0.0023862088564783335,0.003892571898177266,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:25.621177+00:00,train,717,sd_calc,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Selected code:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5",191,78,269,0.5281159181613475,,3,3,True,All tests passed.,,0.04551577987149358,All tests passed.,[],,,0.42875009775161743,1.0,1.0,0.5692307692307692,0.85,0.07,0.06,0.02,2.0,0.5058221984734902,False,below_threshold_skip_las,gate_score=0.505822 < threshold=2.000000,0.005112653132528067,76,0,76,0.00343481102026999,0.005112653132528067,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:26.182128+00:00,train,717,sd_calc,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Current code:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5",199,78,277,0.5128226678352803,,3,3,True,All tests passed.,,0.0426616040058434,All tests passed.,[],,,0.42875009775161743,1.0,1.0,0.5538461538461539,0.85,0.07,0.06,0.02,2.0,0.5055145061657979,False,below_threshold_skip_las,gate_score=0.505515 < threshold=2.000000,0.0050361070316284895,76,0,76,0.003354861168190837,0.0050361070316284895,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.225787346018478,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:26.227125+00:00,train,717,sd_calc,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 3, ""tests_total"": 3, ""failures"": []}","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5",0,0,0,0.039571912959218025,,3,3,True,All tests passed.,,0.039571912959218025,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,5.225787346018478,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:26.789703+00:00,train,717,sd_calc,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: sd_calc
+
+Problem:
+Write a function to calculate the standard deviation.
+
+Function stub:
+def sd_calc(data):
+    """"""Write a function to calculate the standard deviation.""""""
+    pass
+
+
+Code to fix:
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+
+Official test examples:
+1. assert sd_calc([4, 2, 5, 8, 6])== 2.23606797749979
+2. assert sd_calc([1,2,3,4,5,6,7])==2.160246899469287
+3. assert sd_calc([5,9,10,15,6,4])==4.070217029430577
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5
+```","def sd_calc(data):
+    n = len(data)
+    if n < 2:
+        raise ValueError(""Standard deviation requires at least two data points"")
+    mean = sum(data) / n
+    variance = sum((x - mean) ** 2 for x in data) / (n - 1)
+    return variance ** 0.5",365,78,443,0.5155564520973712,,3,3,True,All tests passed.,,0.0467889909632504,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,5.225787346018478,3,3,3,True

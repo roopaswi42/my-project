@@ -1,0 +1,329 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:16.007007+00:00,train,715,str_to_tuple,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+```","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",133,45,178,0.3057717219926417,,0,3,False,Completed with failing tests.,,0.0444140478502959,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6798806190490723,1.0,1.0,0.5793650793650794,0.85,0.07,0.06,0.02,2.0,0.719485827779013,False,below_threshold_skip_las,gate_score=0.719486 < threshold=2.000000,0.0054407580755651,66,0,66,0.0036755939945578575,0.0054407580755651,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:16.207669+00:00,train,715,str_to_tuple,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def str_to_tuple(test_str):
+    return tuple(map(int, test_str.split()))
+```","def str_to_tuple(test_str):
+    return tuple(map(int, test_str.split()))",133,22,155,0.14974748203530908,,0,3,False,Completed with failing tests.,,0.04507870995439589,"Test #1: ValueError | invalid literal for int() with base 10: '1,' | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: ValueError | invalid literal for int() with base 10: '1,' | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: ValueError | invalid literal for int() with base 10: '4,' | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""ValueError"", ""error_message"": ""invalid literal for int() with base 10: '1,'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in str_to_tuple\nValueError: invalid literal for int() with base 10: '1,'\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""ValueError"", ""error_message"": ""invalid literal for int() with base 10: '1,'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in str_to_tuple\nValueError: invalid literal for int() with base 10: '1,'\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""ValueError"", ""error_message"": ""invalid literal for int() with base 10: '4,'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in str_to_tuple\nValueError: invalid literal for int() with base 10: '4,'\n""}]",,,0.6658545732498169,1.0,0.2916666666666667,0.5952380952380952,0.85,0.07,0.06,0.02,2.0,0.6582978158337729,False,below_threshold_skip_las,gate_score=0.658298 < threshold=2.000000,0.004815763793885708,35,0,35,0.0031630718149244785,0.004815763793885708,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:16.505276+00:00,train,715,str_to_tuple,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(map(int, test_str.split()))
+```","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(map(int, test_str.split()))",133,38,171,0.24840130982920527,,0,3,False,Completed with failing tests.,,0.04392374795861542,"Test #1: ValueError | invalid literal for int() with base 10: '1,' | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: ValueError | invalid literal for int() with base 10: '1,' | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: ValueError | invalid literal for int() with base 10: '4,' | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""ValueError"", ""error_message"": ""invalid literal for int() with base 10: '1,'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 3, in str_to_tuple\nValueError: invalid literal for int() with base 10: '1,'\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""ValueError"", ""error_message"": ""invalid literal for int() with base 10: '1,'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 3, in str_to_tuple\nValueError: invalid literal for int() with base 10: '1,'\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""ValueError"", ""error_message"": ""invalid literal for int() with base 10: '4,'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 3, in str_to_tuple\nValueError: invalid literal for int() with base 10: '4,'\n""}]",,,0.6786834597587585,1.0,0.4875730994152047,0.5793650793650794,0.85,0.07,0.06,0.02,2.0,0.6825983593413107,False,below_threshold_skip_las,gate_score=0.682598 < threshold=2.000000,0.004792017862200737,56,0,56,0.0031286890152841806,0.004792017862200737,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:17.392547+00:00,train,715,str_to_tuple,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Your previous code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Peer implementations:
+Agent B code:
+def str_to_tuple(test_str):
+    return tuple(map(int, test_str.split()))
+
+Agent C code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(map(int, test_str.split()))
+
+Return only one Python code block.","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",242,41,283,0.27812925400212407,,0,3,False,Completed with failing tests.,,0.04726947587914765,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6798806190490723,1.0,1.0,0.5748031496062992,0.85,0.07,0.06,0.02,2.0,0.7193945891838375,False,below_threshold_skip_las,gate_score=0.719395 < threshold=2.000000,0.005271781934425235,66,0,66,0.0034636249765753746,0.005271781934425235,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:17.429301+00:00,train,715,str_to_tuple,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Your previous code:
+def str_to_tuple(test_str):
+    return tuple(map(int, test_str.split()))
+
+Peer implementations:
+Agent A code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Agent C code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(map(int, test_str.split()))
+
+Return only one Python code block.","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",242,41,283,0.5501138891559094,,0,3,False,Completed with failing tests.,,0.0364850671030581,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6798806190490723,1.0,1.0,0.5905511811023622,0.85,0.07,0.06,0.02,2.0,0.7197095498137587,False,below_threshold_skip_las,gate_score=0.719710 < threshold=2.000000,0.003043911885470152,66,0,66,0.0017172000370919704,0.003043911885470152,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:17.473968+00:00,train,715,str_to_tuple,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Your previous code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(map(int, test_str.split()))
+
+Peer implementations:
+Agent A code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Agent B code:
+def str_to_tuple(test_str):
+    return tuple(map(int, test_str.split()))
+
+Return only one Python code block.","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",242,41,283,0.8301827099639922,,0,3,False,Completed with failing tests.,,0.04443880612961948,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6798806190490723,1.0,1.0,0.5748031496062992,0.85,0.07,0.06,0.02,2.0,0.7193945891838375,False,below_threshold_skip_las,gate_score=0.719395 < threshold=2.000000,0.002952293958514929,66,0,66,0.0016607961151748896,0.002952293958514929,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:17.722051+00:00,train,715,str_to_tuple,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Candidate B:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Candidate C:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""All candidates are identical and correct, but A is selected as it is the first correct implementation.""}","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",258,32,290,0.23650959110818803,,0,3,False,Completed with failing tests.,,0.04726947587914765,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"All candidates are identical and correct, but A is selected as it is the first correct implementation.",0.6798806190490723,1.0,1.0,0.5714285714285714,0.85,0.07,0.06,0.02,2.0,0.7193270976202829,False,below_threshold_skip_las,gate_score=0.719327 < threshold=2.000000,0.0038500369992107153,66,0,66,0.002384406980127096,0.0038500369992107153,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:18.082925+00:00,train,715,str_to_tuple,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Selected code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Return only one Python code block.","```python
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+```","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",171,45,216,0.30626366497017443,,0,3,False,Completed with failing tests.,,0.050516793970018625,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6798806190490723,1.0,1.0,0.5714285714285714,0.85,0.07,0.06,0.02,2.0,0.7193270976202829,False,below_threshold_skip_las,gate_score=0.719327 < threshold=2.000000,0.0056951509322971106,66,0,66,0.003802706953138113,0.0056951509322971106,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:18.445002+00:00,train,715,str_to_tuple,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Current code:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Return only one Python code block.","```python
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+```","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",179,45,224,0.30841560079716146,,0,3,False,Completed with failing tests.,,0.04768181801773608,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6798806190490723,1.0,1.0,0.5555555555555556,0.85,0.07,0.06,0.02,2.0,0.7190096373028225,False,below_threshold_skip_las,gate_score=0.719010 < threshold=2.000000,0.006259402027353644,66,0,66,0.004123510094359517,0.006259402027353644,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:18.496070+00:00,train,715,str_to_tuple,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())",0,0,0,0.04449267592281103,,0,3,False,Completed with failing tests.,,0.04449267592281103,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+Test #2: AssertionError |  | assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+Test #3: AssertionError |  | assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert str_to_tuple(\""1, 2, 3, 4, 5\"") == (1, 2, 3, 4, 5)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert str_to_tuple(\""4, 6, 9, 11, 13, 14\"") == (4, 6, 9, 11, 13, 14)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,3.2399120060727,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:18.895897+00:00,train,715,str_to_tuple,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: str_to_tuple
+
+Problem:
+Write a function to convert the given string of integers into a tuple.
+
+Function stub:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    pass
+
+
+Code to fix:
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.split() if s.isdigit())
+
+Official test examples:
+1. assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)
+2. assert str_to_tuple(""1, 2, 3, 4, 5"") == (1, 2, 3, 4, 5)
+3. assert str_to_tuple(""4, 6, 9, 11, 13, 14"") == (4, 6, 9, 11, 13, 14)
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.replace(',', ' ').split() if s.isdigit())
+```","def str_to_tuple(test_str):
+    """"""Write a function to convert the given string of integers into a tuple.""""""
+    return tuple(int(s) for s in test_str.replace(',', ' ').split() if s.isdigit())",397,49,446,0.3514249799773097,,2,3,False,Completed with failing tests.,,0.04816682916134596,"Test #1: AssertionError |  | assert str_to_tuple(""1, -5, 4, 6, 7"") == (1, -5, 4, 6, 7)","[{""index"": 0, ""test_case"": ""assert str_to_tuple(\""1, -5, 4, 6, 7\"") == (1, -5, 4, 6, 7)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,3.2399120060727,3,2,3,False

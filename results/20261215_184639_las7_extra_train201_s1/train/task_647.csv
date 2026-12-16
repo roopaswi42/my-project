@@ -1,0 +1,377 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:31.001815+00:00,train,647,split_upperstring,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key]",126,41,167,0.2778036640956998,,0,3,False,Completed with failing tests.,,0.04305415297858417,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6295024156570435,1.0,1.0,0.3333333333333333,0.85,0.07,0.06,0.02,2.0,0.6717437199751536,False,below_threshold_skip_las,gate_score=0.671744 < threshold=2.000000,0.004932058975100517,49,0,49,0.0032994968350976706,0.004932058975100517,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:31.482190+00:00,train,647,split_upperstring,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if not key][1:] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if not key][1:] + [''.join(group) for key, group in groupby(text, str.isupper) if key]",126,66,192,0.4329349820036441,,0,3,False,Completed with failing tests.,,0.042172061977908015,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5211916565895081,1.0,0.7894736842105263,0.3333333333333333,0.85,0.07,0.06,0.02,2.0,0.5649427326624854,False,below_threshold_skip_las,gate_score=0.564943 < threshold=2.000000,0.004856195067986846,83,0,83,0.00316460314206779,0.004856195067986846,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:31.804319+00:00,train,647,split_upperstring,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]",126,41,167,0.276589612942189,,0,3,False,Completed with failing tests.,,0.04037882713600993,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6301281452178955,1.0,0.7287663603453077,0.4444444444444444,0.85,0.07,0.06,0.02,2.0,0.6555114575482716,False,below_threshold_skip_las,gate_score=0.655511 < threshold=2.000000,0.004978899843990803,49,0,49,0.00322725810110569,0.004978899843990803,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:32.849101+00:00,train,647,split_upperstring,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Your previous code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key]
+
+Peer implementations:
+Agent B code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if not key][1:] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Agent C code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]",278,63,341,0.42451582197099924,,0,3,False,Completed with failing tests.,,0.04742590710520744,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5490724444389343,1.0,0.7874097007223941,0.3157894736842105,0.85,0.07,0.06,0.02,2.0,0.5881460462973459,False,below_threshold_skip_las,gate_score=0.588146 < threshold=2.000000,0.005088465986773372,78,0,78,0.003415522165596485,0.005088465986773372,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:32.885618+00:00,train,647,split_upperstring,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Your previous code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if not key][1:] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Peer implementations:
+Agent A code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key]
+
+Agent C code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if key]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if key]",278,41,319,0.708783979061991,,0,3,False,Completed with failing tests.,,0.03620683401823044,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6284108757972717,1.0,0.7874097007223941,0.3157894736842105,0.85,0.07,0.06,0.02,2.0,0.6555837129519327,False,below_threshold_skip_las,gate_score=0.655584 < threshold=2.000000,0.0029961089603602886,49,0,49,0.0016227278392761946,0.0029961089603602886,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:32.924494+00:00,train,647,split_upperstring,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Your previous code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]
+
+Peer implementations:
+Agent A code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key]
+
+Agent B code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if not key][1:] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]",278,41,319,0.9893058829475194,,0,3,False,Completed with failing tests.,,0.038649678928777575,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6301281452178955,1.0,0.7874097007223941,0.42105263157894735,0.85,0.07,0.06,0.02,2.0,0.6591486551173577,False,below_threshold_skip_las,gate_score=0.659149 < threshold=2.000000,0.0028560280334204435,49,0,49,0.0015809249598532915,0.0028560280334204435,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:33.118195+00:00,train,647,split_upperstring,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Candidate B:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Candidate C:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(g) for k, g in groupby(text, str.islower) if k]
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Correctly handles splitting at uppercase letters and includes both cases""}","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]",261,24,285,0.1823957331944257,,0,3,False,Completed with failing tests.,,0.04742590710520744,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,Correctly handles splitting at uppercase letters and includes both cases,0.5490724444389343,1.0,1.0,0.3333333333333333,0.85,0.07,0.06,0.02,2.0,0.603378244439761,False,below_threshold_skip_las,gate_score=0.603378 < threshold=2.000000,0.0035652280785143375,78,0,78,0.002224045107141137,0.0035652280785143375,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:33.582712+00:00,train,647,split_upperstring,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Selected code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]",182,63,245,0.4145340658724308,,0,3,False,Completed with failing tests.,,0.04619771405123174,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5490724444389343,1.0,1.0,0.3333333333333333,0.85,0.07,0.06,0.02,2.0,0.603378244439761,False,below_threshold_skip_las,gate_score=0.603378 < threshold=2.000000,0.005319863790646195,78,0,78,0.003494611941277981,0.005319863790646195,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:34.043349+00:00,train,647,split_upperstring,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Current code:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]",190,63,253,0.40749106416478753,,0,3,False,Completed with failing tests.,,0.04747610189951956,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5490724444389343,1.0,1.0,0.3333333333333333,0.85,0.07,0.06,0.02,2.0,0.603378244439761,False,below_threshold_skip_las,gate_score=0.603378 < threshold=2.000000,0.0052719819359481335,78,0,78,0.0034886219073086977,0.0052719819359481335,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:34.085930+00:00,train,647,split_upperstring,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]",0,0,0,0.036979107884690166,,0,3,False,Completed with failing tests.,,0.036979107884690166,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,3.8683703588321805,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:34.548588+00:00,train,647,split_upperstring,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: split_upperstring
+
+Problem:
+Write a function to split a string at uppercase letters.
+
+Function stub:
+def split_upperstring(text):
+    """"""Write a function to split a string at uppercase letters.""""""
+    pass
+
+
+Code to fix:
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+
+Official test examples:
+1. assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+2. assert split_upperstring(""PythonProgram"")==['Python','Program']
+3. assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]
+```","def split_upperstring(text):
+    from itertools import groupby
+
+    return [''.join(group) for key, group in groupby(text, str.islower) if key] + [''.join(group) for key, group in groupby(text, str.isupper) if key]",333,63,396,0.4238653921056539,,0,3,False,Completed with failing tests.,,0.03859521611593664,"Test #1: AssertionError |  | assert split_upperstring(""PythonProgramLanguage"")==['Python','Program','Language']
+Test #2: AssertionError |  | assert split_upperstring(""PythonProgram"")==['Python','Program']
+Test #3: AssertionError |  | assert split_upperstring(""ProgrammingLanguage"")==['Programming','Language']","[{""index"": 0, ""test_case"": ""assert split_upperstring(\""PythonProgramLanguage\"")==['Python','Program','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert split_upperstring(\""PythonProgram\"")==['Python','Program']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert split_upperstring(\""ProgrammingLanguage\"")==['Programming','Language']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,3.8683703588321805,3,0,3,False

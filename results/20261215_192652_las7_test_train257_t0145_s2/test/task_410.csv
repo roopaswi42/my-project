@@ -1,0 +1,488 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:25.462540+00:00,test,410,min_val,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+```","def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))",131,49,180,0.32119706622324884,,0,1,False,Completed with failing tests.,,0.06072824797593057,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9919641017913818,1.0,1.0,0.6406926406926406,0.85,0.07,0.06,0.02,0.145,0.9859833393365274,True,passed_threshold_call_las,gate_score=0.985983 >= threshold=0.145000,0.0053981400560587645,62,0,62,0.0036371350288391113,0.0053981400560587645,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22508885408751667,313,8,321,0.22508885408751667,313,8,,,False,,,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:26.127623+00:00,test,410,min_val,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def min_val(listval):
+    if not listval:
+        return None
+    min_val = listval[0]
+    for val in listval:
+        if val < min_val:
+            min_val = val
+    return min_val
+```","def min_val(listval):
+    if not listval:
+        return None
+    min_val = listval[0]
+    for val in listval:
+        if val < min_val:
+            min_val = val
+    return min_val",131,55,186,0.36031619692221284,,0,1,False,Completed with failing tests.,,0.07390456786379218,"Test #1: TypeError | '<' not supported between instances of 'int' and 'str' | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""TypeError"", ""error_message"": ""'<' not supported between instances of 'int' and 'str'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 6, in min_val\nTypeError: '<' not supported between instances of 'int' and 'str'\n""}]",,,0.42894187569618225,1.0,0.1724137931034483,0.5555555555555556,0.85,0.07,0.06,0.02,0.145,0.44778067097010743,True,passed_threshold_call_las,gate_score=0.447781 >= threshold=0.145000,0.00530976802110672,49,0,49,0.0035266580525785685,0.00530976802110672,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def min_val(listval):
+    if not listval:
+        return None
+    min_val = listval[0]
+    for val in listval:
+        if val < min_val:
+            min_val = val
+    return min_val
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23219598201103508,319,8,327,0.23219598201103508,319,8,,,False,,,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:26.641330+00:00,test,410,min_val,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def min_val(listval):
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+```","def min_val(listval):
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))",131,33,164,0.21677335491403937,,0,1,False,Completed with failing tests.,,0.05899649718776345,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9800755977630615,1.0,0.29096562829696265,0.5056179775280899,0.85,0.07,0.06,0.02,0.145,0.9235442116299514,True,passed_threshold_call_las,gate_score=0.923544 >= threshold=0.145000,0.005044277058914304,39,0,39,0.003262400161474943,0.005044277058914304,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def min_val(listval):
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23178775585256517,297,8,305,0.23178775585256517,297,8,,,False,,,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:27.999829+00:00,test,410,min_val,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Your previous code:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Peer implementations:
+Agent B code:
+def min_val(listval):
+    if not listval:
+        return None
+    min_val = listval[0]
+    for val in listval:
+        if val < min_val:
+            min_val = val
+    return min_val
+
+Agent C code:
+def min_val(listval):
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Return only one Python code block.","def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))","def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))",272,52,324,0.3557152100838721,,0,1,False,Completed with failing tests.,,0.07417998393066227,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9723982214927673,1.0,0.5924908424908425,0.6379310344827587,0.85,0.07,0.06,0.02,0.145,0.9407714679328664,True,passed_threshold_call_las,gate_score=0.940771 >= threshold=0.145000,0.005366212921217084,67,0,67,0.003392266109585762,0.005366212921217084,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","```json
+{""action"": ""refinement""}
+```",refinement,,,0.2780967301223427,324,12,336,0.2780967301223427,324,12,,,False,,,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:28.060159+00:00,test,410,min_val,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Your previous code:
+def min_val(listval):
+    if not listval:
+        return None
+    min_val = listval[0]
+    for val in listval:
+        if val < min_val:
+            min_val = val
+    return min_val
+
+Peer implementations:
+Agent A code:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Agent C code:
+def min_val(listval):
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Return only one Python code block.","def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))","def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))",272,45,317,0.6631113940384239,,0,1,False,Completed with failing tests.,,0.05997492279857397,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9919641017913818,1.0,0.5924908424908425,0.5511811023622047,0.85,0.07,0.06,0.02,0.145,0.9556674675442777,True,passed_threshold_call_las,gate_score=0.955667 >= threshold=0.145000,0.004023236921057105,62,0,62,0.002710858127102256,0.004023236921057105,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23052874812856317,316,8,324,0.23052874812856317,316,8,,,False,,,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:28.120320+00:00,test,410,min_val,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Your previous code:
+def min_val(listval):
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Peer implementations:
+Agent A code:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Agent B code:
+def min_val(listval):
+    if not listval:
+        return None
+    min_val = listval[0]
+    for val in listval:
+        if val < min_val:
+            min_val = val
+    return min_val
+
+Return only one Python code block.","def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x, x))","def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x, x))",272,57,329,1.0429731761105359,,0,1,False,Completed with failing tests.,,0.05983063392341137,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9872904419898987,1.0,0.5924908424908425,0.5,0.85,0.07,0.06,0.02,0.145,0.9506712346657729,True,passed_threshold_call_las,gate_score=0.950671 >= threshold=0.145000,0.0035119461826980114,71,0,71,0.002220007823780179,0.0035119461826980114,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 6
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x, x))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23419629805721343,328,8,336,0.23419629805721343,328,8,,,False,,,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:29.057312+00:00,test,410,min_val,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))
+
+Candidate B:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x))
+
+Candidate C:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x, x))
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Correct handling of non-numeric types and empty list""}","def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))",288,23,311,0.18071210384368896,,0,1,False,Completed with failing tests.,,0.07417998393066227,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,Correct handling of non-numeric types and empty list,0.9723982214927673,1.0,1.0,0.18181818181818182,0.85,0.07,0.06,0.02,0.145,0.960174851905216,True,passed_threshold_call_las,gate_score=0.960175 >= threshold=0.145000,0.004411863163113594,67,0,67,0.002723457058891654,0.004411863163113594,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""consensus_agent""
+agent_role: ""Select the strongest candidate implementation.""
+step_id: 7
+stage_name: ""consensus""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.2252125609666109,320,7,327,0.2252125609666109,320,7,,test,True,testing,consensus,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:29.360606+00:00,test,410,min_val,8,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from consensus.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))",0,0,0,0.07341992808505893,,0,1,False,Completed with failing tests.,,0.07341992808505893,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,consensus,4.718214699067175,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:29.798148+00:00,test,410,min_val,9,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: min_val
+
+Problem:
+Write a function to find the minimum value in a given heterogeneous list.
+
+Function stub:
+def min_val(listval):
+    """"""Write a function to find the minimum value in a given heterogeneous list.""""""
+    pass
+
+
+Code to fix:
+def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))
+
+Official test examples:
+1. assert min_val(['Python', 3, 2, 4, 5, 'version'])==2
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))
+```","def min_val(listval):
+    if not listval:
+        return None
+    return min(listval, key=lambda x: (isinstance(x, (int, float)), x if isinstance(x, (int, float)) else float('inf')))",294,56,350,0.37397022917866707,,0,1,False,Completed with failing tests.,,0.06334470398724079,"Test #1: AssertionError |  | assert min_val(['Python', 3, 2, 4, 5, 'version'])==2","[{""index"": 0, ""test_case"": ""assert min_val(['Python', 3, 2, 4, 5, 'version'])==2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,consensus,4.718214699067175,1,0,3,False

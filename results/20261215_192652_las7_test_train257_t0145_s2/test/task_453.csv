@@ -1,0 +1,504 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:44:05.367672+00:00,test,453,sumofFactors,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sumofFactors
+
+Problem:
+Write a python function to find the sum of even factors of a number.
+
+Function stub:
+def sumofFactors(n):
+    """"""Write a python function to find the sum of even factors of a number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sumofFactors(n):
+    def is_perfect_square(x):
+        s = int(x ** 0.5)
+        return s * s == x
+    
+    def count_factors(x):
+        count = 0
+        for i in range(1, int(x ** 0.5) + 1):
+            if x % i == 0:
+                if i * i == x:
+                    count += 1
+                else:
+                    count += 2
+        return count
+    
+    if n < 2:
+        return 0
+    
+    sum_factors = 1 if 2 in [2, *range(2, n + 1, 2)] else 0
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0 and is_perfect_square(n // i):
+            sum_factors += i * (i if i * i == n else 2 * (n // i))
+    
+    return sum_factors
+```","def sumofFactors(n):
+    def is_perfect_square(x):
+        s = int(x ** 0.5)
+        return s * s == x
+    
+    def count_factors(x):
+        count = 0
+        for i in range(1, int(x ** 0.5) + 1):
+            if x % i == 0:
+                if i * i == x:
+                    count += 1
+                else:
+                    count += 2
+        return count
+    
+    if n < 2:
+        return 0
+    
+    sum_factors = 1 if 2 in [2, *range(2, n + 1, 2)] else 0
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0 and is_perfect_square(n // i):
+            sum_factors += i * (i if i * i == n else 2 * (n // i))
+    
+    return sum_factors",134,214,348,1.322758283931762,,0,1,False,Completed with failing tests.,,0.05966228200122714,Test #1: AssertionError |  | assert sumofFactors(18) == 26,"[{""index"": 0, ""test_case"": ""assert sumofFactors(18) == 26"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.12289164960384369,1.0,1.0,0.6063829787234043,0.85,0.07,0.06,0.02,0.145,0.24658556173773521,True,passed_threshold_call_las,gate_score=0.246586 >= threshold=0.145000,0.00631343200802803,199,0,199,0.004420699086040258,0.00631343200802803,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def sumofFactors(n):
+    def is_perfect_square(x):
+        s = int(x ** 0.5)
+        return s * s == x
+    
+    def count_factors(x):
+        count = 0
+        for i in range(1, int(x ** 0.5) + 1):
+            if x % i == 0:
+                if i * i == x:
+                    count += 1
+                else:
+                    count += 2
+        return count
+    
+    if n < 2:
+        return 0
+    
+    sum_factors = 1 if 2 in [2, *range(2, n + 1, 2)] else 0
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0 and is_perfect_square(n // i):
+            sum_factors += i * (i if i * i == n else 2 * (n // i))
+    
+    return sum_factors
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""refinement""
+}",refinement,,,0.32890258193947375,478,11,489,0.32890258193947375,478,11,,,False,,,6.5926479490008205,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:44:07.086967+00:00,test,453,sumofFactors,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sumofFactors
+
+Problem:
+Write a python function to find the sum of even factors of a number.
+
+Function stub:
+def sumofFactors(n):
+    """"""Write a python function to find the sum of even factors of a number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove all the 2s that divide n
+    while n % 2 == 0:
+        n //= 2
+        result += 2
+    
+    # n must be odd at this point, therefore we can skip one element (Note i = i + 2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = i
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result
+```","def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove all the 2s that divide n
+    while n % 2 == 0:
+        n //= 2
+        result += 2
+    
+    # n must be odd at this point, therefore we can skip one element (Note i = i + 2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = i
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result",134,214,348,1.321187746943906,,0,1,False,Completed with failing tests.,,0.0625041329767555,Test #1: AssertionError |  | assert sumofFactors(18) == 26,"[{""index"": 0, ""test_case"": ""assert sumofFactors(18) == 26"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9052958488464355,1.0,0.2857142857142857,0.5157232704402516,0.85,0.07,0.06,0.02,0.145,0.8598159369282752,True,passed_threshold_call_las,gate_score=0.859816 >= threshold=0.145000,0.006769204046577215,178,0,178,0.004502242896705866,0.006769204046577215,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove all the 2s that divide n
+    while n % 2 == 0:
+        n //= 2
+        result += 2
+    
+    # n must be odd at this point, therefore we can skip one element (Note i = i + 2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = i
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""refinement""
+}",refinement,,,0.3339715749025345,478,11,489,0.3339715749025345,478,11,,,False,,,6.5926479490008205,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:44:08.790300+00:00,test,453,sumofFactors,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sumofFactors
+
+Problem:
+Write a python function to find the sum of even factors of a number.
+
+Function stub:
+def sumofFactors(n):
+    """"""Write a python function to find the sum of even factors of a number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove the factor 2 if n is even
+    while n % 2 == 0:
+        n //= 2
+    
+    # n must be odd at this point, so we can skip one element (Note i = i +2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = 1
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result
+```","def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove the factor 2 if n is even
+    while n % 2 == 0:
+        n //= 2
+    
+    # n must be odd at this point, so we can skip one element (Note i = i +2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = 1
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result",134,208,342,1.303226611111313,,0,1,False,Completed with failing tests.,,0.058838519966229796,Test #1: AssertionError |  | assert sumofFactors(18) == 26,"[{""index"": 0, ""test_case"": ""assert sumofFactors(18) == 26"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.8401738405227661,1.0,0.46916605407171447,0.4375,0.85,0.07,0.06,0.02,0.145,0.8157393882293711,True,passed_threshold_call_las,gate_score=0.815739 >= threshold=0.145000,0.005642232950776815,174,0,174,0.003923934884369373,0.005642232950776815,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove the factor 2 if n is even
+    while n % 2 == 0:
+        n //= 2
+    
+    # n must be odd at this point, so we can skip one element (Note i = i +2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = 1
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.278963872930035,472,7,479,0.278963872930035,472,7,,test,True,testing,debate_initial,6.5926479490008205,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:44:09.142179+00:00,test,453,sumofFactors,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert sumofFactors(18) == 26"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove the factor 2 if n is even
+    while n % 2 == 0:
+        n //= 2
+    
+    # n must be odd at this point, so we can skip one element (Note i = i +2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = 1
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result",0,0,0,0.06650759698823094,,0,1,False,Completed with failing tests.,,0.06650759698823094,Test #1: AssertionError |  | assert sumofFactors(18) == 26,"[{""index"": 0, ""test_case"": ""assert sumofFactors(18) == 26"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,6.5926479490008205,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:44:10.577221+00:00,test,453,sumofFactors,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: sumofFactors
+
+Problem:
+Write a python function to find the sum of even factors of a number.
+
+Function stub:
+def sumofFactors(n):
+    """"""Write a python function to find the sum of even factors of a number.""""""
+    pass
+
+
+Code to fix:
+def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove the factor 2 if n is even
+    while n % 2 == 0:
+        n //= 2
+    
+    # n must be odd at this point, so we can skip one element (Note i = i +2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = 1
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result
+
+Official test examples:
+1. assert sumofFactors(18) == 26
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove the factor 2 if n is even
+    while n % 2 == 0:
+        result += 2
+        n //= 2
+    
+    # n must be odd at this point, so we can skip one element (Note i = i +2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = 1
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result
+```","def sumofFactors(n):
+    if n % 2 != 0:
+        return 0
+    
+    result = 1
+    # Remove the factor 2 if n is even
+    while n % 2 == 0:
+        result += 2
+        n //= 2
+    
+    # n must be odd at this point, so we can skip one element (Note i = i +2)
+    for i in range(3, int(n**0.5) + 1, 2):
+        count = 0
+        current_sum = 1
+        current_term = 1
+        while n % i == 0:
+            count += 1
+            n //= i
+            current_term *= i
+            current_sum += current_term
+        result *= current_sum
+    
+    # This condition is to handle the case when n is a prime number
+    # greater than 2
+    if n >= 2:
+        result *= (1 + n)
+    
+    return result",437,214,651,1.3721875930204988,,0,1,False,Completed with failing tests.,,0.06258894898928702,Test #1: AssertionError |  | assert sumofFactors(18) == 26,"[{""index"": 0, ""test_case"": ""assert sumofFactors(18) == 26"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,6.5926479490008205,1,0,3,False

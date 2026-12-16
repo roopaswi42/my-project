@@ -1,0 +1,462 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:10:16.646125+00:00,test,63,max_difference,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_difference
+
+Problem:
+Write a function to find the maximum difference between available pairs in the given tuple list.
+
+Function stub:
+def max_difference(test_list):
+    """"""Write a function to find the maximum difference between available pairs in the given tuple list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i] - test_list[j])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+```","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i] - test_list[j])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff",137,72,209,0.46099589788354933,,0,1,False,Completed with failing tests.,,0.05868637701496482,"Test #1: TypeError | unsupported operand type(s) for -: 'tuple' and 'tuple' | assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7","[{""index"": 0, ""test_case"": ""assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7"", ""error_type"": ""TypeError"", ""error_message"": ""unsupported operand type(s) for -: 'tuple' and 'tuple'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in max_difference\nTypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'\n""}]",,,0.004801394883543253,1.0,1.0,0.8,0.85,0.07,0.06,0.02,0.145,0.15008118565101175,True,passed_threshold_call_las,gate_score=0.150081 >= threshold=0.145000,0.005215740064159036,88,0,88,0.0035009291023015976,0.005215740064159036,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i] - test_list[j])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22847005212679505,336,8,344,0.22847005212679505,336,8,,,False,,,6.072073895018548,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:10:17.433862+00:00,test,63,max_difference,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_difference
+
+Problem:
+Write a function to find the maximum difference between available pairs in the given tuple list.
+
+Function stub:
+def max_difference(test_list):
+    """"""Write a function to find the maximum difference between available pairs in the given tuple list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+```","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff",137,76,213,0.4893294230569154,,0,1,False,Completed with failing tests.,,0.06441025203093886,"Test #1: AssertionError |  | assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7","[{""index"": 0, ""test_case"": ""assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.005008899141103029,1.0,1.0,0.7142857142857143,0.85,0.07,0.06,0.02,0.145,0.14854327855565186,True,passed_threshold_call_las,gate_score=0.148543 >= threshold=0.145000,0.00488381995819509,94,0,94,0.003250221023336053,0.00488381995819509,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23320568003691733,340,8,348,0.23320568003691733,340,8,,,False,,,6.072073895018548,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:10:18.202648+00:00,test,63,max_difference,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_difference
+
+Problem:
+Write a function to find the maximum difference between available pairs in the given tuple list.
+
+Function stub:
+def max_difference(test_list):
+    """"""Write a function to find the maximum difference between available pairs in the given tuple list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            max_diff = max(max_diff, diff)
+    return max_diff
+```","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            max_diff = max(max_diff, diff)
+    return max_diff",137,73,210,0.4686080380342901,,0,1,False,Completed with failing tests.,,0.061783137964084744,"Test #1: AssertionError |  | assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7","[{""index"": 0, ""test_case"": ""assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.006162239704281092,1.0,0.9215686274509803,1.0,0.85,0.07,0.06,0.02,0.145,0.14974770767020754,True,passed_threshold_call_las,gate_score=0.149748 >= threshold=0.145000,0.0052521550096571445,93,0,93,0.003471525153145194,0.0052521550096571445,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            max_diff = max(max_diff, diff)
+    return max_diff
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ",refinement,refinement,,,0.17064927890896797,337,3,340,0.17064927890896797,337,3,,,False,,,6.072073895018548,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:10:19.935018+00:00,test,63,max_difference,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_difference
+
+Problem:
+Write a function to find the maximum difference between available pairs in the given tuple list.
+
+Function stub:
+def max_difference(test_list):
+    """"""Write a function to find the maximum difference between available pairs in the given tuple list.""""""
+    pass
+
+
+Your previous code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i] - test_list[j])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Peer implementations:
+Agent B code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Agent C code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            max_diff = max(max_diff, diff)
+    return max_diff
+
+Return only one Python code block.","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff",362,71,433,0.4863728869240731,,0,1,False,Completed with failing tests.,,0.06651757401414216,"Test #1: AssertionError |  | assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7","[{""index"": 0, ""test_case"": ""assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.005017934832721949,1.0,1.0,0.75,0.85,0.07,0.06,0.02,0.145,0.14926524460781365,True,passed_threshold_call_las,gate_score=0.149265 >= threshold=0.145000,0.0048990328796207905,94,0,94,0.0032662649173289537,0.0048990328796207905,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23265368305146694,343,8,351,0.23265368305146694,343,8,,,False,,,6.072073895018548,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:10:19.992153+00:00,test,63,max_difference,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_difference
+
+Problem:
+Write a function to find the maximum difference between available pairs in the given tuple list.
+
+Function stub:
+def max_difference(test_list):
+    """"""Write a function to find the maximum difference between available pairs in the given tuple list.""""""
+    pass
+
+
+Your previous code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Peer implementations:
+Agent A code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i] - test_list[j])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Agent C code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            max_diff = max(max_diff, diff)
+    return max_diff
+
+Return only one Python code block.","```python
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+```","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff",362,76,438,0.9863731171935797,,0,1,False,Completed with failing tests.,,0.05676557682454586,"Test #1: AssertionError |  | assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7","[{""index"": 0, ""test_case"": ""assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.005008899141103029,1.0,1.0,0.625,0.85,0.07,0.06,0.02,0.145,0.14675756426993758,True,passed_threshold_call_las,gate_score=0.146758 >= threshold=0.145000,0.003672607010230422,94,0,94,0.0023033570032566786,0.003672607010230422,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","The current code snippet has a few issues that need to be addressed before considering it complete:
+
+1. The function name `max_difference` is not fully defined. It seems to be cut off.
+2. There is a variable `max_diff` initialized but not used properly.
+3. The loop variables `i` and `j` are not correctly referenced.
+4. The function returns `early_exit`, which is not defined.
+5. The logic for calculating the maximum difference is not clear and seems to be incomplete.
+
+Given these issues, it's best to send this back for further refinement rather than testing or exiting early. Therefore, the action should be:
+
+{""action"": ""refine""}",early_exit,,,1.9027790538966656,343,140,483,1.9027790538966656,343,140,,early_exit,True,final_output_unit,debate_final,6.072073895018548,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:10:20.053686+00:00,test,63,max_difference,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_difference
+
+Problem:
+Write a function to find the maximum difference between available pairs in the given tuple list.
+
+Function stub:
+def max_difference(test_list):
+    """"""Write a function to find the maximum difference between available pairs in the given tuple list.""""""
+    pass
+
+
+Your previous code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            max_diff = max(max_diff, diff)
+    return max_diff
+
+Peer implementations:
+Agent A code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i] - test_list[j])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Agent B code:
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+Return only one Python code block.","```python
+def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+```","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][1] - test_list[j][1])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff",362,76,438,1.486643163021654,,0,1,False,Completed with failing tests.,,0.06111558503471315,"Test #1: AssertionError |  | assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7","[{""index"": 0, ""test_case"": ""assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.072073895018548,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:10:22.198157+00:00,test,63,max_difference,7,final_output_unit,las_router,router_local_control,,Apply LAS early-exit decision.,"{""action"": ""early_exit"", ""source_stage"": ""debate_final"", ""source_agent"": ""debate_agent_B"", ""reason"": ""gate_score=0.146758 >= threshold=0.145000""}","def max_difference(test_list):
+    max_diff = 0
+    for i in range(len(test_list)):
+        for j in range(i + 1, len(test_list)):
+            diff = abs(test_list[i][0] - test_list[j][0])
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff",0,0,0,0.0,,0,1,False,Completed with failing tests.,,0.05676557682454586,"Test #1: AssertionError |  | assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7","[{""index"": 0, ""test_case"": ""assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,early_exit,True,final_output_unit,debate_final,6.072073895018548,1,0,3,False

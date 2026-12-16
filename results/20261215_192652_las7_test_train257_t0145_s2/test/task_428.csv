@@ -1,0 +1,746 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:02.328378+00:00,test,428,shell_sort,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: shell_sort
+
+Problem:
+Write a function to sort the given array by using shell sort.
+
+Function stub:
+def shell_sort(my_list):
+    """"""Write a function to sort the given array by using shell sort.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+```","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",129,101,230,0.6364204878918827,,0,1,False,Completed with failing tests.,,0.0730150870513171,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.036451201885938644,1.0,1.0,0.632,0.85,0.07,0.06,0.02,0.145,0.17362352160304786,True,passed_threshold_call_las,gate_score=0.173624 >= threshold=0.145000,0.005705383839085698,104,0,104,0.0038703959435224533,0.005705383839085698,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""refinement""
+}",refinement,,,0.22100132214836776,365,11,376,0.22100132214836776,365,11,,,False,,,6.123822312103584,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:03.262288+00:00,test,428,shell_sort,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: shell_sort
+
+Problem:
+Write a function to sort the given array by using shell sort.
+
+Function stub:
+def shell_sort(my_list):
+    """"""Write a function to sort the given array by using shell sort.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+```","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",129,101,230,0.6419020248576999,,0,1,False,Completed with failing tests.,,0.06496510794386268,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.036451201885938644,1.0,1.0,0.5467625899280576,0.85,0.07,0.06,0.02,0.145,0.171918773401609,True,passed_threshold_call_las,gate_score=0.171919 >= threshold=0.145000,0.0052148750983178616,104,0,104,0.003404004033654928,0.0052148750983178616,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ",test_send,refinement,,Unable to parse action from LAS output; defaulted to refinement.,0.16547265416011214,365,3,368,0.16547265416011214,365,3,,,False,,,6.123822312103584,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:04.145094+00:00,test,428,shell_sort,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: shell_sort
+
+Problem:
+Write a function to sort the given array by using shell sort.
+
+Function stub:
+def shell_sort(my_list):
+    """"""Write a function to sort the given array by using shell sort.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+```","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",129,101,230,0.6441984169650823,,0,1,False,Completed with failing tests.,,0.06752052088268101,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.036451201885938644,1.0,1.0,0.4742268041237113,0.85,0.07,0.06,0.02,0.145,0.1704680576855221,True,passed_threshold_call_las,gate_score=0.170468 >= threshold=0.145000,0.005237899022176862,104,0,104,0.0034275189973413944,0.005237899022176862,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""refinement""
+}",refinement,,,0.2778415170032531,365,11,376,0.2778415170032531,365,11,,,False,,,6.123822312103584,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:06.486400+00:00,test,428,shell_sort,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: shell_sort
+
+Problem:
+Write a function to sort the given array by using shell sort.
+
+Function stub:
+def shell_sort(my_list):
+    """"""Write a function to sort the given array by using shell sort.""""""
+    pass
+
+
+Your previous code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Peer implementations:
+Agent B code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Agent C code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Return only one Python code block.","```python
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+```","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",436,101,537,0.6689141588285565,,0,1,False,Completed with failing tests.,,0.07188906008377671,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.036451201885938644,1.0,1.0,0.6294820717131474,0.85,0.07,0.06,0.02,0.145,0.1735731630373108,True,passed_threshold_call_las,gate_score=0.173573 >= threshold=0.145000,0.005381835857406259,104,0,104,0.003689895151183009,0.005381835857406259,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2410683229099959,368,8,376,0.2410683229099959,368,8,,,False,,,6.123822312103584,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:06.548626+00:00,test,428,shell_sort,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: shell_sort
+
+Problem:
+Write a function to sort the given array by using shell sort.
+
+Function stub:
+def shell_sort(my_list):
+    """"""Write a function to sort the given array by using shell sort.""""""
+    pass
+
+
+Your previous code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Peer implementations:
+Agent A code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Agent C code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Return only one Python code block.","```python
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+```","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",436,101,537,1.3216485190205276,,0,1,False,Completed with failing tests.,,0.061869359109550714,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.036451201885938644,1.0,1.0,0.5428571428571428,0.85,0.07,0.06,0.02,0.145,0.1718406644601907,True,passed_threshold_call_las,gate_score=0.171841 >= threshold=0.145000,0.0032957391813397408,104,0,104,0.0019898510072380304,0.0032957391813397408,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.24411284504458308,368,8,376,0.24411284504458308,368,8,,,False,,,6.123822312103584,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:06.610326+00:00,test,428,shell_sort,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: shell_sort
+
+Problem:
+Write a function to sort the given array by using shell sort.
+
+Function stub:
+def shell_sort(my_list):
+    """"""Write a function to sort the given array by using shell sort.""""""
+    pass
+
+
+Your previous code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Peer implementations:
+Agent A code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Agent B code:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Return only one Python code block.","```python
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+```","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",436,101,537,1.98302246700041,,0,1,False,Completed with failing tests.,,0.06136027188040316,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.036451201885938644,1.0,1.0,0.46938775510204084,0.85,0.07,0.06,0.02,0.145,0.17037127670508867,True,passed_threshold_call_las,gate_score=0.170371 >= threshold=0.145000,0.004034493817016482,104,0,104,0.0024397398810833693,0.004034493817016482,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 6
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23707450088113546,368,8,376,0.23707450088113546,368,8,,,False,,,6.123822312103584,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:07.559865+00:00,test,428,shell_sort,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: shell_sort
+
+Problem:
+Write a function to sort the given array by using shell sort.
+
+Function stub:
+def shell_sort(my_list):
+    """"""Write a function to sort the given array by using shell sort.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Candidate B:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Candidate C:
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Both A and B are identical, and C is redundant.""}","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",422,25,447,0.21399997384287417,,0,1,False,Completed with failing tests.,,0.07188906008377671,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Both A and B are identical, and C is redundant.",0.036451201885938644,1.0,1.0,0.15384615384615385,0.85,0.07,0.06,0.02,0.145,0.16406044467997094,True,passed_threshold_call_las,gate_score=0.164060 >= threshold=0.145000,0.0044946379493921995,104,0,104,0.0027860510163009167,0.0044946379493921995,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""consensus_agent""
+agent_role: ""Select the strongest candidate implementation.""
+step_id: 7
+stage_name: ""consensus""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ",early_exit,early_exit,,,0.17785218288190663,364,3,367,0.17785218288190663,364,3,,early_exit,True,final_output_unit,consensus,6.123822312103584,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:07.742359+00:00,test,428,shell_sort,8,final_output_unit,las_router,router_local_control,,Apply LAS early-exit decision.,"{""action"": ""early_exit"", ""source_stage"": ""consensus"", ""source_agent"": ""consensus_agent"", ""reason"": ""gate_score=0.164060 >= threshold=0.145000""}","def shell_sort(my_list):
+    n = len(my_list)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > temp:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = temp
+        gap //= 2",0,0,0,0.0,,0,1,False,Completed with failing tests.,,0.07188906008377671,"Test #1: AssertionError |  | assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]","[{""index"": 0, ""test_case"": ""assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,early_exit,True,final_output_unit,consensus,6.123822312103584,1,0,3,False

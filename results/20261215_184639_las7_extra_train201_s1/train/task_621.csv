@@ -1,0 +1,899 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:02.294583+00:00,train,621,increment_numerics,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        if elem.isdigit():
+            num = int(elem)
+            incremented_num = str(num + K)
+            result.append(incremented_num)
+        else:
+            result.append(elem)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        if elem.isdigit():
+            num = int(elem)
+            incremented_num = str(num + K)
+            result.append(incremented_num)
+        else:
+            result.append(elem)
+    return result",137,65,202,0.4305467519443482,,3,3,True,All tests passed.,,0.04607639997266233,All tests passed.,[],,,0.5753187537193298,1.0,1.0,0.0,0.85,0.07,0.06,0.02,2.0,0.6190209406614304,False,below_threshold_skip_las,gate_score=0.619021 < threshold=2.000000,0.006182325072586536,87,0,87,0.0038021858781576157,0.006182325072586536,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:03.160712+00:00,train,621,increment_numerics,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result",137,130,267,0.8128660200163722,,0,3,False,Completed with failing tests.,,0.0468059410341084,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3751080334186554,1.0,0.5555555555555556,0.0,0.85,0.07,0.06,0.02,2.0,0.417730717294746,False,below_threshold_skip_las,gate_score=0.417731 < threshold=2.000000,0.005343470023944974,147,0,147,0.0034906649962067604,0.005343470023944974,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:04.015639+00:00,train,621,increment_numerics,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    num += K
+                    temp += str(num)
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            num += K
+            temp += str(num)
+        result.append(temp)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    num += K
+                    temp += str(num)
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            num += K
+            temp += str(num)
+        result.append(temp)
+    return result",137,130,267,0.803204326890409,,3,3,True,All tests passed.,,0.04598907893523574,All tests passed.,[],,,0.4307890832424164,1.0,0.5679808841099163,0.0,0.85,0.07,0.06,0.02,2.0,0.46592938264374806,False,below_threshold_skip_las,gate_score=0.465929 < threshold=2.000000,0.0053922031074762344,148,0,148,0.0035377659369260073,0.0053922031074762344,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:06.782256+00:00,train,621,increment_numerics,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Your previous code:
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        if elem.isdigit():
+            num = int(elem)
+            incremented_num = str(num + K)
+            result.append(incremented_num)
+        else:
+            result.append(elem)
+    return result
+
+Peer implementations:
+Agent B code:
+def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result
+
+Agent C code:
+def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    num += K
+                    temp += str(num)
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            num += K
+            temp += str(num)
+        result.append(temp)
+    return result
+
+Return only one Python code block.","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((int(num) + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((int(num) + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((int(num) + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((int(num) + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result",466,150,616,0.9668035351205617,,0,3,False,Completed with failing tests.,,0.04207109892740846,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.38784828782081604,1.0,0.6608333333333333,0.14285714285714285,0.85,0.07,0.06,0.02,2.0,0.4387865208381698,False,below_threshold_skip_las,gate_score=0.438787 < threshold=2.000000,0.005316419061273336,181,0,181,0.0035995591897517443,0.005316419061273336,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:06.820724+00:00,train,621,increment_numerics,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Your previous code:
+def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result
+
+Peer implementations:
+Agent A code:
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        if elem.isdigit():
+            num = int(elem)
+            incremented_num = str(num + K)
+            result.append(incremented_num)
+        else:
+            result.append(elem)
+    return result
+
+Agent C code:
+def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    num += K
+                    temp += str(num)
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            num += K
+            temp += str(num)
+        result.append(temp)
+    return result
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result",466,130,596,2.716435194015503,,0,3,False,Completed with failing tests.,,0.03821786702610552,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3751080334186554,1.0,0.6608333333333333,0.0,0.85,0.07,0.06,0.02,2.0,0.4251001617391904,False,below_threshold_skip_las,gate_score=0.425100 < threshold=2.000000,0.0028078448958694935,147,0,147,0.0015770690515637398,0.0028078448958694935,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:06.862096+00:00,train,621,increment_numerics,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Your previous code:
+def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    num += K
+                    temp += str(num)
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            num += K
+            temp += str(num)
+        result.append(temp)
+    return result
+
+Peer implementations:
+Agent A code:
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        if elem.isdigit():
+            num = int(elem)
+            incremented_num = str(num + K)
+            result.append(incremented_num)
+        else:
+            result.append(elem)
+    return result
+
+Agent B code:
+def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str(num + K)
+                    temp += incremented_num
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            incremented_num = str(num + K)
+            temp += incremented_num
+        result.append(temp)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str(num + K)
+                    temp += incremented_num
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            incremented_num = str(num + K)
+            temp += incremented_num
+        result.append(temp)
+    return result",466,138,604,1.8626321339979768,,3,3,True,All tests passed.,,0.0410299280192703,All tests passed.,[],,,0.39750805497169495,1.0,0.6608333333333333,0.14285714285714285,0.85,0.07,0.06,0.02,2.0,0.44699732291641686,False,below_threshold_skip_las,gate_score=0.446997 < threshold=2.000000,0.002926172921434045,168,0,168,0.001717309933155775,0.002926172921434045,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:07.142761+00:00,train,621,increment_numerics,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((int(num) + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((int(num) + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result
+
+Candidate B:
+def increment_numerics(test_list, K):
+    result = []
+    for item in test_list:
+        new_item = ''
+        i = 0
+        while i < len(item):
+            if item[i].isdigit():
+                num = int(item[i])
+                new_num = (num + K) % 10
+                new_item += str(new_num)
+                i += 1
+                while i < len(item) and item[i].isdigit():
+                    i += 1
+            else:
+                new_item += item[i]
+                i += 1
+        result.append(new_item)
+    return result
+
+Candidate C:
+def increment_numerics(test_list, K):
+    result = []
+    for ele in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in ele:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str(num + K)
+                    temp += incremented_num
+                    num, num_flag = 0, False
+                temp += char
+        if num_flag:
+            incremented_num = str(num + K)
+            temp += incremented_num
+        result.append(temp)
+    return result
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A correctly handles the numeric incrementation and non-numeric characters, and uses more appropriate variable names.""}","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((int(num) + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((int(num) + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result",550,34,584,0.26918961806222796,,0,3,False,Completed with failing tests.,,0.04207109892740846,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Candidate A correctly handles the numeric incrementation and non-numeric characters, and uses more appropriate variable names.",0.38784828782081604,1.0,1.0,0.0,0.85,0.07,0.06,0.02,2.0,0.45967104464769365,False,below_threshold_skip_las,gate_score=0.459671 < threshold=2.000000,0.0044139481615275145,181,0,181,0.002794083906337619,0.0044139481615275145,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:08.154450+00:00,train,621,increment_numerics,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Selected code:
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((int(num) + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((int(num) + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result",285,151,436,0.9601879680994898,,0,3,False,Completed with failing tests.,,0.0468519099522382,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.38779670000076294,1.0,1.0,0.0,0.85,0.07,0.06,0.02,2.0,0.45962719500064847,False,below_threshold_skip_las,gate_score=0.459627 < threshold=2.000000,0.005998147185891867,175,0,175,0.003923769108951092,0.005998147185891867,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:09.181264+00:00,train,621,increment_numerics,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Current code:
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result",289,151,440,0.9733469279017299,,0,3,False,Completed with failing tests.,,0.04711504699662328,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.38779670000076294,1.0,1.0,0.0,0.85,0.07,0.06,0.02,2.0,0.45962719500064847,False,below_threshold_skip_las,gate_score=0.459627 < threshold=2.000000,0.005826268112286925,175,0,175,0.003911930834874511,0.005826268112286925,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.442410216201097,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:09.225303+00:00,train,621,increment_numerics,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result",0,0,0,0.03777619102038443,,0,3,False,Completed with failing tests.,,0.03777619102038443,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,8.442410216201097,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:10.259630+00:00,train,621,increment_numerics,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: increment_numerics
+
+Problem:
+Write a function to increment the numeric values in the given strings by k.
+
+Function stub:
+def increment_numerics(test_list, K):
+    """"""Write a function to increment the numeric values in the given strings by k.""""""
+    pass
+
+
+Code to fix:
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result
+
+Official test examples:
+1. assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+2. assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+3. assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result
+```","def increment_numerics(test_list, K):
+    result = []
+    for elem in test_list:
+        temp = ''
+        num = 0
+        num_flag = False
+        for char in elem:
+            if char.isdigit():
+                num = num * 10 + int(char)
+                num_flag = True
+            else:
+                if num_flag:
+                    incremented_num = str((num + K) % 10)
+                    temp += incremented_num
+                    num = 0
+                    num_flag = False
+                temp += char
+        if num_flag:
+            incremented_num = str((num + K) % 10)
+            temp += incremented_num
+        result.append(temp)
+    return result",586,151,737,0.9875983039382845,,0,3,False,Completed with failing tests.,,0.04649162711575627,"Test #1: AssertionError |  | assert increment_numerics([""MSM"", ""234"", ""is"", ""98"", ""123"", ""best"", ""4""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']
+Test #2: AssertionError |  | assert increment_numerics([""Dart"", ""356"", ""is"", ""88"", ""169"", ""Super"", ""6""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']
+Test #3: AssertionError |  | assert increment_numerics([""Flutter"", ""451"", ""is"", ""44"", ""96"", ""Magnificent"", ""12""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']","[{""index"": 0, ""test_case"": ""assert increment_numerics([\""MSM\"", \""234\"", \""is\"", \""98\"", \""123\"", \""best\"", \""4\""] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert increment_numerics([\""Dart\"", \""356\"", \""is\"", \""88\"", \""169\"", \""Super\"", \""6\""] , 12) == ['Dart', '368', 'is', '100', '181', 'Super', '18']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert increment_numerics([\""Flutter\"", \""451\"", \""is\"", \""44\"", \""96\"", \""Magnificent\"", \""12\""] , 33) == ['Flutter', '484', 'is', '77', '129', 'Magnificent', '45']"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,8.442410216201097,3,0,3,False

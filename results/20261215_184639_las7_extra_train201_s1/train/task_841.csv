@@ -1,0 +1,974 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:45.555127+00:00,train,841,get_inv_count,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+```","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",136,201,337,1.2690864698961377,,0,3,False,Completed with failing tests.,,0.04564315406605601,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3194589912891388,1.0,1.0,0.6275510204081632,0.85,0.07,0.06,0.02,2.0,0.41409116300393123,False,below_threshold_skip_las,gate_score=0.414091 < threshold=2.000000,0.006326653994619846,243,0,243,0.0042722749058157206,0.006326653994619846,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:45.994478+00:00,train,841,get_inv_count,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def get_inv_count(arr, n):
+    inv_count = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if arr[i] > arr[j]:
+                inv_count += 1
+    return inv_count
+```","def get_inv_count(arr, n):
+    inv_count = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if arr[i] > arr[j]:
+                inv_count += 1
+    return inv_count",136,60,196,0.3863444740418345,,3,3,True,All tests passed.,,0.04631619993597269,All tests passed.,[],,,0.48194265365600586,1.0,0.39285714285714285,0.6173469387755102,0.85,0.07,0.06,0.02,2.0,0.5094981943831152,False,below_threshold_skip_las,gate_score=0.509498 < threshold=2.000000,0.004762415075674653,67,0,67,0.0030780539382249117,0.004762415075674653,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:47.272572+00:00,train,841,get_inv_count,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def merge(left, right, count):
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            count[0] += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged
+
+def merge_sort(arr, n, count):
+    if n <= 1:
+        return arr
+    mid = n // 2
+    left = merge_sort(arr[:mid], mid, count)
+    right = merge_sort(arr[mid:], n - mid, count)
+    return merge(left, right, count)
+
+def get_inv_count(arr, n):
+    count = [0]
+    merge_sort(arr, n, count)
+    return count[0]
+```","def merge(left, right, count):
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            count[0] += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged
+
+def merge_sort(arr, n, count):
+    if n <= 1:
+        return arr
+    mid = n // 2
+    left = merge_sort(arr[:mid], mid, count)
+    right = merge_sort(arr[mid:], n - mid, count)
+    return merge(left, right, count)
+
+def get_inv_count(arr, n):
+    count = [0]
+    merge_sort(arr, n, count)
+    return count[0]",136,195,331,1.218849095981568,,3,3,True,All tests passed.,,0.05412032199092209,All tests passed.,[],,,0.30083030462265015,1.0,0.4925044091710758,0.6020408163265306,0.85,0.07,0.06,0.02,2.0,0.3622218838977585,False,below_threshold_skip_las,gate_score=0.362222 < threshold=2.000000,0.006267945980653167,216,0,216,0.004035797901451588,0.006267945980653167,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:51.222387+00:00,train,841,get_inv_count,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Your previous code:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Peer implementations:
+Agent B code:
+def get_inv_count(arr, n):
+    inv_count = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if arr[i] > arr[j]:
+                inv_count += 1
+    return inv_count
+
+Agent C code:
+def merge(left, right, count):
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            count[0] += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged
+
+def merge_sort(arr, n, count):
+    if n <= 1:
+        return arr
+    mid = n // 2
+    left = merge_sort(arr[:mid], mid, count)
+    right = merge_sort(arr[mid:], n - mid, count)
+    return merge(left, right, count)
+
+def get_inv_count(arr, n):
+    count = [0]
+    merge_sort(arr, n, count)
+    return count[0]
+
+Return only one Python code block.","```python
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+```","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",596,201,797,1.3050600090064108,,0,3,False,Completed with failing tests.,,0.04881188506260514,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3194589912891388,1.0,1.0,0.6243654822335025,0.85,0.07,0.06,0.02,2.0,0.414027452240438,False,below_threshold_skip_las,gate_score=0.414027 < threshold=2.000000,0.005614350084215403,243,0,243,0.003655725158751011,0.005614350084215403,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:51.262302+00:00,train,841,get_inv_count,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Your previous code:
+def get_inv_count(arr, n):
+    inv_count = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if arr[i] > arr[j]:
+                inv_count += 1
+    return inv_count
+
+Peer implementations:
+Agent A code:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Agent C code:
+def merge(left, right, count):
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            count[0] += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged
+
+def merge_sort(arr, n, count):
+    if n <= 1:
+        return arr
+    mid = n // 2
+    left = merge_sort(arr[:mid], mid, count)
+    right = merge_sort(arr[mid:], n - mid, count)
+    return merge(left, right, count)
+
+def get_inv_count(arr, n):
+    count = [0]
+    merge_sort(arr, n, count)
+    return count[0]
+
+Return only one Python code block.","def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count","def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count",596,196,792,2.6018251348286867,,0,3,False,Completed with failing tests.,,0.03959191497415304,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.31109049916267395,1.0,1.0,0.6192893401015228,0.85,0.07,0.06,0.02,2.0,0.4068127110903033,False,below_threshold_skip_las,gate_score=0.406813 < threshold=2.000000,0.0034469300881028175,243,0,243,0.002069010864943266,0.0034469300881028175,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:51.307632+00:00,train,841,get_inv_count,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Your previous code:
+def merge(left, right, count):
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            count[0] += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged
+
+def merge_sort(arr, n, count):
+    if n <= 1:
+        return arr
+    mid = n // 2
+    left = merge_sort(arr[:mid], mid, count)
+    right = merge_sort(arr[mid:], n - mid, count)
+    return merge(left, right, count)
+
+def get_inv_count(arr, n):
+    count = [0]
+    merge_sort(arr, n, count)
+    return count[0]
+
+Peer implementations:
+Agent A code:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Agent B code:
+def get_inv_count(arr, n):
+    inv_count = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if arr[i] > arr[j]:
+                inv_count += 1
+    return inv_count
+
+Return only one Python code block.","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",596,196,792,3.8910808130167425,,0,3,False,Completed with failing tests.,,0.045038982992991805,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3194589912891388,1.0,1.0,0.6040609137055838,0.85,0.07,0.06,0.02,2.0,0.41362136086987966,False,below_threshold_skip_las,gate_score=0.413621 < threshold=2.000000,0.0034368440974503756,243,0,243,0.0020414101891219616,0.0034368440974503756,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:51.599148+00:00,train,841,get_inv_count,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Candidate B:
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+Candidate C:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A, B, and C are identical. Candidate A is chosen as the representative.""}","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",729,31,760,0.27873642393387854,,0,3,False,Completed with failing tests.,,0.04881188506260514,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Candidate A, B, and C are identical. Candidate A is chosen as the representative.",0.3194589912891388,1.0,1.0,0.6224489795918368,0.85,0.07,0.06,0.02,2.0,0.4139891221876047,False,below_threshold_skip_las,gate_score=0.413989 < threshold=2.000000,0.006483029806986451,243,0,243,0.0025742428842931986,0.006483029806986451,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:52.948284+00:00,train,841,get_inv_count,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Selected code:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Return only one Python code block.","```python
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+```","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",330,201,531,1.297474015969783,,0,3,False,Completed with failing tests.,,0.04501277394592762,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3194589912891388,1.0,1.0,0.6224489795918368,0.85,0.07,0.06,0.02,2.0,0.4139891221876047,False,below_threshold_skip_las,gate_score=0.413989 < threshold=2.000000,0.006075365003198385,243,0,243,0.004012181889265776,0.006075365003198385,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:54.301068+00:00,train,841,get_inv_count,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Current code:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Return only one Python code block.","```python
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+```","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",338,201,539,1.2968058791011572,,0,3,False,Completed with failing tests.,,0.049653234193101525,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3194589912891388,1.0,1.0,0.6020408163265306,0.85,0.07,0.06,0.02,2.0,0.41358095892229857,False,below_threshold_skip_las,gate_score=0.413581 < threshold=2.000000,0.00611404306255281,243,0,243,0.00402465183287859,0.00611404306255281,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:54.352255+00:00,train,841,get_inv_count,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",0,0,0,0.044813833897933364,,0,3,False,Completed with failing tests.,,0.044813833897933364,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,11.493106469977647,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:53:55.732882+00:00,train,841,get_inv_count,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: get_inv_count
+
+Problem:
+Write a function to count the number of inversions in the given array.
+
+Function stub:
+def get_inv_count(arr, n):
+    """"""Write a function to count the number of inversions in the given array.""""""
+    pass
+
+
+Code to fix:
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+
+Official test examples:
+1. assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+2. assert get_inv_count([8, 4, 2, 1], 4) == 6
+3. assert get_inv_count([3, 1, 2], 3) == 2
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv
+```","def merge_count_split_inv(left, right):
+    i, j, inv_count = 0, 0, 0
+    merged = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            inv_count += len(left) - i
+    merged += left[i:]
+    merged += right[j:]
+    return merged, inv_count
+
+def get_inv_count(arr, n):
+    if n <= 1:
+        return arr, 0
+    mid = n // 2
+    left, left_inv = get_inv_count(arr[:mid], mid)
+    right, right_inv = get_inv_count(arr[mid:], n - mid)
+    merged, split_inv = merge_count_split_inv(left, right)
+    return merged, left_inv + right_inv + split_inv",509,201,710,1.3308364660479128,,0,3,False,Completed with failing tests.,,0.04960884619504213,"Test #1: AssertionError |  | assert get_inv_count([1, 20, 6, 4, 5], 5) == 5
+Test #2: AssertionError |  | assert get_inv_count([8, 4, 2, 1], 4) == 6
+Test #3: AssertionError |  | assert get_inv_count([3, 1, 2], 3) == 2","[{""index"": 0, ""test_case"": ""assert get_inv_count([1, 20, 6, 4, 5], 5) == 5"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert get_inv_count([8, 4, 2, 1], 4) == 6"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert get_inv_count([3, 1, 2], 3) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,11.493106469977647,3,0,3,False

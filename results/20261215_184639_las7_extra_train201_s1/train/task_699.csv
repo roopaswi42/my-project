@@ -1,0 +1,703 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:16.851457+00:00,train,699,min_Swaps,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    diff_01 = sum(str1[i] != str2[i] and str1[i] == '0' for i in range(len1))
+    diff_10 = sum(str1[i] != str2[i] and str1[i] == '1' for i in range(len1))
+    return min(diff_01, diff_10)
+```","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    diff_01 = sum(str1[i] != str2[i] and str1[i] == '0' for i in range(len1))
+    diff_10 = sum(str1[i] != str2[i] and str1[i] == '1' for i in range(len1))
+    return min(diff_01, diff_10)",149,121,270,0.7698830810841173,,2,3,False,Completed with failing tests.,,0.047732263104990125,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.35471048951148987,1.0,1.0,0.57,0.85,0.07,0.06,0.02,2.0,0.4429039160847664,False,below_threshold_skip_las,gate_score=0.442904 < threshold=2.000000,0.005651185056194663,144,0,144,0.003740512067452073,0.005651185056194663,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:17.573301+00:00,train,699,min_Swaps,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    return ones_to_swap
+```","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    return ones_to_swap",149,105,254,0.6680536849889904,,0,3,False,Completed with failing tests.,,0.047780634835362434,"Test #1: AssertionError |  | assert min_Swaps(""1101"",""1110"") == 1
+Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""
+Test #3: AssertionError |  | assert min_Swaps(""1110000"",""0001101"") == 3","[{""index"": 0, ""test_case"": ""assert min_Swaps(\""1101\"",\""1110\"") == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert min_Swaps(\""1110000\"",\""0001101\"") == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.39410534501075745,1.0,0.4,0.58,0.85,0.07,0.06,0.02,2.0,0.43458954325914384,False,below_threshold_skip_las,gate_score=0.434590 < threshold=2.000000,0.005448629148304462,116,0,116,0.003646970959380269,0.005448629148304462,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:18.698536+00:00,train,699,min_Swaps,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+```","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",149,171,320,1.071285055950284,,2,3,False,Completed with failing tests.,,0.04804706713184714,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.316140741109848,1.0,0.3866160417655434,0.57,0.85,0.07,0.06,0.02,2.0,0.36718275286695884,False,below_threshold_skip_las,gate_score=0.367183 < threshold=2.000000,0.005499536171555519,189,0,189,0.0036330600269138813,0.005499536171555519,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:21.875332+00:00,train,699,min_Swaps,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Your previous code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    diff_01 = sum(str1[i] != str2[i] and str1[i] == '0' for i in range(len1))
+    diff_10 = sum(str1[i] != str2[i] and str1[i] == '1' for i in range(len1))
+    return min(diff_01, diff_10)
+
+Peer implementations:
+Agent B code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    return ones_to_swap
+
+Agent C code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Return only one Python code block.","```python
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+```","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",550,170,720,1.130584326107055,,2,3,False,Completed with failing tests.,,0.04933217586949468,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.31113335490226746,1.0,0.764695621838479,0.5643564356435643,0.85,0.07,0.06,0.02,2.0,0.38927917390849215,False,below_threshold_skip_las,gate_score=0.389279 < threshold=2.000000,0.005679005989804864,189,0,189,0.003946532960981131,0.005679005989804864,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:21.913426+00:00,train,699,min_Swaps,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Your previous code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    return ones_to_swap
+
+Peer implementations:
+Agent A code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    diff_01 = sum(str1[i] != str2[i] and str1[i] == '0' for i in range(len1))
+    diff_10 = sum(str1[i] != str2[i] and str1[i] == '1' for i in range(len1))
+    return min(diff_01, diff_10)
+
+Agent C code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Return only one Python code block.","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",550,165,715,3.1193436211906374,,2,3,False,Completed with failing tests.,,0.03785546403378248,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.316140741109848,1.0,0.764695621838479,0.5742574257425742,0.85,0.07,0.06,0.02,2.0,0.39373347198691583,False,below_threshold_skip_las,gate_score=0.393733 < threshold=2.000000,0.0030259951017796993,189,0,189,0.001830320805311203,0.0030259951017796993,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:21.960087+00:00,train,699,min_Swaps,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Your previous code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Peer implementations:
+Agent A code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    diff_01 = sum(str1[i] != str2[i] and str1[i] == '0' for i in range(len1))
+    diff_10 = sum(str1[i] != str2[i] and str1[i] == '1' for i in range(len1))
+    return min(diff_01, diff_10)
+
+Agent B code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    return ones_to_swap
+
+Return only one Python code block.","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return ones_to_swap // 2","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return ones_to_swap // 2",550,130,680,2.0138153301086277,,2,3,False,Completed with failing tests.,,0.046347564086318016,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.34646639227867126,1.0,0.764695621838479,0.5643564356435643,0.85,0.07,0.06,0.02,2.0,0.4193122556784354,False,below_threshold_skip_las,gate_score=0.419312 < threshold=2.000000,0.0028640301898121834,146,0,146,0.001599011942744255,0.0028640301898121834,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:22.258056+00:00,train,699,min_Swaps,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Candidate B:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Calculate the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Candidate C:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1's in str1 and str2 that need to be swapped
+    ones_to_swap = sum(a != b for a, b in zip(str1, str2) if a == '1' or b == '1')
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return ones_to_swap // 2
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A and B are essentially the same, while Candidate C incorrectly calculates the number of swaps needed.""}","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",614,33,647,0.2858938709832728,,2,3,False,Completed with failing tests.,,0.04933217586949468,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Candidate A and B are essentially the same, while Candidate C incorrectly calculates the number of swaps needed.",0.31113335490226746,1.0,1.0,0.56,0.85,0.07,0.06,0.02,2.0,0.4056633516669273,False,below_threshold_skip_las,gate_score=0.405663 < threshold=2.000000,0.005002326099202037,189,0,189,0.0027787310536950827,0.005002326099202037,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:23.417837+00:00,train,699,min_Swaps,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Selected code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Return only one Python code block.","```python
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+```","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",312,170,482,1.110823028953746,,2,3,False,Completed with failing tests.,,0.04372209287248552,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.31113335490226746,1.0,1.0,0.56,0.85,0.07,0.06,0.02,2.0,0.4056633516669273,False,below_threshold_skip_las,gate_score=0.405663 < threshold=2.000000,0.005050268955528736,189,0,189,0.0033732978627085686,0.005050268955528736,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:24.565765+00:00,train,699,min_Swaps,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Current code:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Return only one Python code block.","```python
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+```","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",320,170,490,1.0961373469326645,,2,3,False,Completed with failing tests.,,0.04640567093156278,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.31113335490226746,1.0,1.0,0.54,0.85,0.07,0.06,0.02,2.0,0.4052633516669273,False,below_threshold_skip_las,gate_score=0.405263 < threshold=2.000000,0.005523651838302612,189,0,189,0.00381066813133657,0.005523651838302612,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:24.612913+00:00,train,699,min_Swaps,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 2, ""tests_total"": 3, ""failures"": [{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",0,0,0,0.04127154708839953,,2,3,False,Completed with failing tests.,,0.04127154708839953,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,9.743607945973054,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:50:25.776613+00:00,train,699,min_Swaps,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: min_Swaps
+
+Problem:
+Write a python function to find the minimum number of swaps required to convert one binary string to another.
+
+Function stub:
+def min_Swaps(str1,str2):
+    """"""Write a python function to find the minimum number of swaps required to convert one binary string to another.""""""
+    pass
+
+
+Code to fix:
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+
+Official test examples:
+1. assert min_Swaps(""1101"",""1110"") == 1
+2. assert min_Swaps(""1111"",""0100"") == ""Not Possible""
+3. assert min_Swaps(""1110000"",""0001101"") == 3
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 2/3
+Failure summary (test code omitted):
+- Test #2: AssertionError: 
+
+Return only one Python code block.","```python
+def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2
+```","def min_Swaps(str1, str2):
+    len1, len2 = len(str1), len(str2)
+    if len1 != len2:
+        return -1
+    
+    # Count the number of 1s in str1 and str2
+    ones_str1, ones_str2 = str1.count('1'), str2.count('1')
+    
+    if ones_str1 != ones_str2:
+        return -1
+    
+    # Count the number of mismatches between the two strings
+    mismatches = sum(1 for i in range(len1) if str1[i] != str2[i])
+    
+    # The minimum number of swaps required is half the number of mismatches
+    # because each swap can fix two mismatches.
+    return mismatches // 2",472,170,642,1.1202551079913974,,2,3,False,Completed with failing tests.,,0.043230722891166806,"Test #2: AssertionError |  | assert min_Swaps(""1111"",""0100"") == ""Not Possible""","[{""index"": 1, ""test_case"": ""assert min_Swaps(\""1111\"",\""0100\"") == \""Not Possible\"""", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,9.743607945973054,3,2,3,False

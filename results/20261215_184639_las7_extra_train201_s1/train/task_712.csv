@@ -1,0 +1,542 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:00.166432+00:00,train,712,remove_duplicate,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+```","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",127,77,204,0.49165998003445566,,1,3,False,Completed with failing tests.,,0.044191661989316344,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 6, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.47641292214393616,1.0,1.0,0.6083333333333333,0.85,0.07,0.06,0.02,2.0,0.5471176504890124,False,below_threshold_skip_las,gate_score=0.547118 < threshold=2.000000,0.005018709925934672,84,0,84,0.003298616036772728,0.005018709925934672,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:00.565066+00:00,train,712,remove_duplicate,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        if tuple(sublist) not in seen:
+            seen.add(tuple(sublist))
+            result.append(sublist)
+    return result
+```","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        if tuple(sublist) not in seen:
+            seen.add(tuple(sublist))
+            result.append(sublist)
+    return result",127,54,181,0.35026545892469585,,1,3,False,Completed with failing tests.,,0.042974796844646335,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.5694291591644287,1.0,0.625,0.6083333333333333,0.85,0.07,0.06,0.02,2.0,0.5999314519564309,False,below_threshold_skip_las,gate_score=0.599931 < threshold=2.000000,0.004599778912961483,59,0,59,0.0029793840367347,0.004599778912961483,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:01.123445+00:00,train,712,remove_duplicate,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list
+```","def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list",127,80,207,0.5067982161417603,,1,3,False,Completed with failing tests.,,0.046518993098288774,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 6, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.45341384410858154,1.0,0.7016666666666667,0.6083333333333333,0.85,0.07,0.06,0.02,2.0,0.5066851008256277,False,below_threshold_skip_las,gate_score=0.506685 < threshold=2.000000,0.005157150095328689,90,0,90,0.003441161010414362,0.005157150095328689,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:02.460796+00:00,train,712,remove_duplicate,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Your previous code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Peer implementations:
+Agent B code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        if tuple(sublist) not in seen:
+            seen.add(tuple(sublist))
+            result.append(sublist)
+    return result
+
+Agent C code:
+def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list
+
+Return only one Python code block.","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",342,57,399,0.3880111570470035,,1,3,False,Completed with failing tests.,,0.04776140698231757,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.5082547664642334,1.0,0.7333333333333334,0.6033057851239669,0.85,0.07,0.06,0.02,2.0,0.555416000530411,False,below_threshold_skip_las,gate_score=0.555416 < threshold=2.000000,0.006068794056773186,69,0,69,0.0038006340619176626,0.006068794056773186,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:02.497406+00:00,train,712,remove_duplicate,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Your previous code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        if tuple(sublist) not in seen:
+            seen.add(tuple(sublist))
+            result.append(sublist)
+    return result
+
+Peer implementations:
+Agent A code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Agent C code:
+def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list
+
+Return only one Python code block.","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",342,57,399,0.7818784289993346,,1,3,False,Completed with failing tests.,,0.036339817801490426,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.5082547664642334,1.0,0.7333333333333334,0.6033057851239669,0.85,0.07,0.06,0.02,2.0,0.555416000530411,False,below_threshold_skip_las,gate_score=0.555416 < threshold=2.000000,0.003452578093856573,69,0,69,0.001935951178893447,0.003452578093856573,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:02.538736+00:00,train,712,remove_duplicate,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Your previous code:
+def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list
+
+Peer implementations:
+Agent A code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Agent B code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        if tuple(sublist) not in seen:
+            seen.add(tuple(sublist))
+            result.append(sublist)
+    return result
+
+Return only one Python code block.","def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list","def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list",342,75,417,1.279742798069492,,1,3,False,Completed with failing tests.,,0.04111673403531313,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 6, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.45341384410858154,1.0,0.7333333333333334,0.6033057851239669,0.85,0.07,0.06,0.02,2.0,0.508801216528107,False,below_threshold_skip_las,gate_score=0.508801 < threshold=2.000000,0.0033164031337946653,90,0,90,0.0021122258622199297,0.0033164031337946653,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:02.698066+00:00,train,712,remove_duplicate,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Candidate B:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Candidate C:
+def remove_duplicate(list1):
+    seen = set()
+    unique_list = []
+    for sublist in list1:
+        # Convert sublist to tuple so it can be added to a set
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            unique_list.append(sublist)
+            seen.add(tuple_sublist)
+    return unique_list
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""consistent variable names""}","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",321,16,337,0.14612966403365135,,1,3,False,Completed with failing tests.,,0.04776140698231757,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",A,consistent variable names,0.5082547664642334,1.0,1.0,0.6,0.85,0.07,0.06,0.02,2.0,0.5740165514945985,False,below_threshold_skip_las,gate_score=0.574017 < threshold=2.000000,0.003247688990086317,69,0,69,0.0019341979641467333,0.003247688990086317,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:03.164086+00:00,train,712,remove_duplicate,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Selected code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Return only one Python code block.","```python
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+```","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",182,62,244,0.4173662990797311,,1,3,False,Completed with failing tests.,,0.04519210197031498,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.5082547664642334,1.0,1.0,0.6,0.85,0.07,0.06,0.02,2.0,0.5740165514945985,False,below_threshold_skip_las,gate_score=0.574017 < threshold=2.000000,0.005638235015794635,69,0,69,0.00364108313806355,0.005638235015794635,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:03.625439+00:00,train,712,remove_duplicate,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Current code:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Return only one Python code block.","```python
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+```","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",190,62,252,0.4105015438981354,,1,3,False,Completed with failing tests.,,0.04479551315307617,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,0.5082547664642334,1.0,1.0,0.5833333333333334,0.85,0.07,0.06,0.02,2.0,0.5736832181612652,False,below_threshold_skip_las,gate_score=0.573683 < threshold=2.000000,0.004981794860213995,69,0,69,0.0033082410227507353,0.004981794860213995,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:03.669576+00:00,train,712,remove_duplicate,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 1, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]}","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",0,0,0,0.03882574802264571,,1,3,False,Completed with failing tests.,,0.03882574802264571,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,4.507744009140879,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:04.137604+00:00,train,712,remove_duplicate,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: remove_duplicate
+
+Problem:
+Write a function to remove duplicates from a list of lists.
+
+Function stub:
+def remove_duplicate(list1):
+    """"""Write a function to remove duplicates from a list of lists.""""""
+    pass
+
+
+Code to fix:
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+
+Official test examples:
+1. assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+2. assert remove_duplicate([""a"", ""b"", ""a"", ""c"", ""c""] )==[""a"", ""b"", ""c""]
+3. assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 1/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #3: TypeError: 'int' object is not iterable
+
+Return only one Python code block.","```python
+def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result
+```","def remove_duplicate(list1):
+    seen = set()
+    result = []
+    for sublist in list1:
+        tuple_sublist = tuple(sublist)
+        if tuple_sublist not in seen:
+            seen.add(tuple_sublist)
+            result.append(sublist)
+    return result",433,62,495,0.4216847640927881,,1,3,False,Completed with failing tests.,,0.046135454904288054,"Test #1: AssertionError |  | assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] 
+Test #3: TypeError | 'int' object is not iterable | assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]","[{""index"": 0, ""test_case"": ""assert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] "", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1] )==[1, 3, 5, 6]"", ""error_type"": ""TypeError"", ""error_message"": ""'int' object is not iterable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in remove_duplicate\nTypeError: 'int' object is not iterable\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,4.507744009140879,3,1,3,False

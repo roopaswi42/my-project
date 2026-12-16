@@ -1,0 +1,566 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:52.876642+00:00,train,888,substract_elements,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    # Check if both tuples have the same structure
+    if isinstance(test_tup1, tuple) and isinstance(test_tup2, tuple):
+        result = ()
+        for t1, t2 in zip(test_tup1, test_tup2):
+            if isinstance(t1, tuple) and isinstance(t2, tuple):
+                result += (substract_elements(t1, t2),)
+            else:
+                result += (t1 - t2,)
+        return result
+    else:
+        return test_tup1 - test_tup2
+```","def substract_elements(test_tup1, test_tup2):
+    # Check if both tuples have the same structure
+    if isinstance(test_tup1, tuple) and isinstance(test_tup2, tuple):
+        result = ()
+        for t1, t2 in zip(test_tup1, test_tup2):
+            if isinstance(t1, tuple) and isinstance(t2, tuple):
+                result += (substract_elements(t1, t2),)
+            else:
+                result += (t1 - t2,)
+        return result
+    else:
+        return test_tup1 - test_tup2",140,133,273,0.8453718989621848,,3,3,True,All tests passed.,,0.048026652075350285,All tests passed.,[],,,0.3650010824203491,1.0,1.0,0.6259259259259259,0.85,0.07,0.06,0.02,2.0,0.4527694385758153,False,below_threshold_skip_las,gate_score=0.452769 < threshold=2.000000,0.006154283881187439,157,0,157,0.004171282984316349,0.006154283881187439,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:53.245876+00:00,train,888,substract_elements,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    result = tuple(a - b for a, b in zip(test_tup1, test_tup2))
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    result = tuple(a - b for a, b in zip(test_tup1, test_tup2))
+    return result",140,46,186,0.31297732098028064,,0,3,False,Completed with failing tests.,,0.04976842901669443,"Test #1: TypeError | unsupported operand type(s) for -: 'tuple' and 'tuple' | assert substract_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((-5, -4), (1, -4), (1, 8), (-6, 7))
+Test #2: TypeError | unsupported operand type(s) for -: 'tuple' and 'tuple' | assert substract_elements(((13, 4), (14, 6), (13, 10), (12, 11)), ((19, 8), (14, 10), (12, 2), (18, 4))) == ((-6, -4), (0, -4), (1, 8), (-6, 7))
+Test #3: TypeError | unsupported operand type(s) for -: 'tuple' and 'tuple' | assert substract_elements(((19, 5), (18, 7), (19, 11), (17, 12)), ((12, 9), (17, 11), (13, 3), (19, 5))) == ((7, -4), (1, -4), (6, 8), (-2, 7))","[{""index"": 0, ""test_case"": ""assert substract_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((-5, -4), (1, -4), (1, 8), (-6, 7))"", ""error_type"": ""TypeError"", ""error_message"": ""unsupported operand type(s) for -: 'tuple' and 'tuple'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in substract_elements\n  File \""<string>\"", line 2, in <genexpr>\nTypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'\n""}, {""index"": 1, ""test_case"": ""assert substract_elements(((13, 4), (14, 6), (13, 10), (12, 11)), ((19, 8), (14, 10), (12, 2), (18, 4))) == ((-6, -4), (0, -4), (1, 8), (-6, 7))"", ""error_type"": ""TypeError"", ""error_message"": ""unsupported operand type(s) for -: 'tuple' and 'tuple'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in substract_elements\n  File \""<string>\"", line 2, in <genexpr>\nTypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'\n""}, {""index"": 2, ""test_case"": ""assert substract_elements(((19, 5), (18, 7), (19, 11), (17, 12)), ((12, 9), (17, 11), (13, 3), (19, 5))) == ((7, -4), (1, -4), (6, 8), (-2, 7))"", ""error_type"": ""TypeError"", ""error_message"": ""unsupported operand type(s) for -: 'tuple' and 'tuple'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in substract_elements\n  File \""<string>\"", line 2, in <genexpr>\nTypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'\n""}]",,,0.5598528385162354,1.0,0.4,0.6074074074074074,0.85,0.07,0.06,0.02,2.0,0.5760230608869482,False,below_threshold_skip_las,gate_score=0.576023 < threshold=2.000000,0.0053643430583179,52,0,52,0.0034788779448717833,0.0053643430583179,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:54.261475+00:00,train,888,substract_elements,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = ()
+        for elem1, elem2 in zip(sub_tup1, sub_tup2):
+            sub_result += (elem1 - elem2,)
+        result += (sub_result,)
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = ()
+        for elem1, elem2 in zip(sub_tup1, sub_tup2):
+            sub_result += (elem1 - elem2,)
+        result += (sub_result,)
+    return result",140,149,289,0.9626000269781798,,3,3,True,All tests passed.,,0.047246064990758896,All tests passed.,[],,,0.3121964931488037,1.0,0.35715197956577266,0.6148148148148148,0.85,0.07,0.06,0.02,2.0,0.36266395404238355,False,below_threshold_skip_las,gate_score=0.362664 < threshold=2.000000,0.006239744136109948,184,0,184,0.004261597990989685,0.006239744136109948,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:56.798439+00:00,train,888,substract_elements,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Your previous code:
+def substract_elements(test_tup1, test_tup2):
+    # Check if both tuples have the same structure
+    if isinstance(test_tup1, tuple) and isinstance(test_tup2, tuple):
+        result = ()
+        for t1, t2 in zip(test_tup1, test_tup2):
+            if isinstance(t1, tuple) and isinstance(t2, tuple):
+                result += (substract_elements(t1, t2),)
+            else:
+                result += (t1 - t2,)
+        return result
+    else:
+        return test_tup1 - test_tup2
+
+Peer implementations:
+Agent B code:
+def substract_elements(test_tup1, test_tup2):
+    result = tuple(a - b for a, b in zip(test_tup1, test_tup2))
+    return result
+
+Agent C code:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = ()
+        for elem1, elem2 in zip(sub_tup1, sub_tup2):
+            sub_result += (elem1 - elem2,)
+        result += (sub_result,)
+    return result
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result",472,138,610,0.9222997210454196,,3,3,True,All tests passed.,,0.044417847879230976,All tests passed.,[],,,0.3206250071525574,1.0,0.5833333333333334,0.6273062730627307,0.85,0.07,0.06,0.02,2.0,0.3859107148742617,False,below_threshold_skip_las,gate_score=0.385911 < threshold=2.000000,0.0055906339548528194,169,0,169,0.003786151995882392,0.0055906339548528194,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:56.842434+00:00,train,888,substract_elements,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Your previous code:
+def substract_elements(test_tup1, test_tup2):
+    result = tuple(a - b for a, b in zip(test_tup1, test_tup2))
+    return result
+
+Peer implementations:
+Agent A code:
+def substract_elements(test_tup1, test_tup2):
+    # Check if both tuples have the same structure
+    if isinstance(test_tup1, tuple) and isinstance(test_tup2, tuple):
+        result = ()
+        for t1, t2 in zip(test_tup1, test_tup2):
+            if isinstance(t1, tuple) and isinstance(t2, tuple):
+                result += (substract_elements(t1, t2),)
+            else:
+                result += (t1 - t2,)
+        return result
+    else:
+        return test_tup1 - test_tup2
+
+Agent C code:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = ()
+        for elem1, elem2 in zip(sub_tup1, sub_tup2):
+            sub_result += (elem1 - elem2,)
+        result += (sub_result,)
+    return result
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result",472,138,610,1.8370587560348213,,3,3,True,All tests passed.,,0.04372589406557381,All tests passed.,[],,,0.3206250071525574,1.0,0.5833333333333334,0.6051660516605166,0.85,0.07,0.06,0.02,2.0,0.3854679104462174,False,below_threshold_skip_las,gate_score=0.385468 < threshold=2.000000,0.003020096104592085,169,0,169,0.0017639610450714827,0.003020096104592085,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:56.883122+00:00,train,888,substract_elements,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Your previous code:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = ()
+        for elem1, elem2 in zip(sub_tup1, sub_tup2):
+            sub_result += (elem1 - elem2,)
+        result += (sub_result,)
+    return result
+
+Peer implementations:
+Agent A code:
+def substract_elements(test_tup1, test_tup2):
+    # Check if both tuples have the same structure
+    if isinstance(test_tup1, tuple) and isinstance(test_tup2, tuple):
+        result = ()
+        for t1, t2 in zip(test_tup1, test_tup2):
+            if isinstance(t1, tuple) and isinstance(t2, tuple):
+                result += (substract_elements(t1, t2),)
+            else:
+                result += (t1 - t2,)
+        return result
+    else:
+        return test_tup1 - test_tup2
+
+Agent B code:
+def substract_elements(test_tup1, test_tup2):
+    result = tuple(a - b for a, b in zip(test_tup1, test_tup2))
+    return result
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    result = ()
+    for t1, t2 in zip(test_tup1, test_tup2):
+        if isinstance(t1, tuple) and isinstance(t2, tuple):
+            sub_result = substract_elements(t1, t2)
+        else:
+            sub_result = t1 - t2
+        result += (sub_result,)
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    result = ()
+    for t1, t2 in zip(test_tup1, test_tup2):
+        if isinstance(t1, tuple) and isinstance(t2, tuple):
+            sub_result = substract_elements(t1, t2)
+        else:
+            sub_result = t1 - t2
+        result += (sub_result,)
+    return result",472,94,566,2.4816664771642536,,3,3,True,All tests passed.,,0.0404620801564306,All tests passed.,[],,,0.45175495743751526,1.0,0.5833333333333334,0.6162361623616236,0.85,0.07,0.06,0.02,2.0,0.4971497704024538,False,below_threshold_skip_las,gate_score=0.497150 < threshold=2.000000,0.0028395140543580055,109,0,109,0.0016191031318157911,0.0028395140543580055,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:57.192505+00:00,train,888,substract_elements,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+
+Candidate B:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+
+Candidate C:
+def substract_elements(test_tup1, test_tup2):
+    result = ()
+    for t1, t2 in zip(test_tup1, test_tup2):
+        if isinstance(t1, tuple) and isinstance(t2, tuple):
+            sub_result = substract_elements(t1, t2)
+        else:
+            sub_result = t1 - t2
+        result += (sub_result,)
+    return result
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A and B are identical and correct, but A is chosen for being the exact match to the provided implementation.""}","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result",500,36,536,0.2974252791609615,,3,3,True,All tests passed.,,0.044417847879230976,All tests passed.,[],A,"Candidate A and B are identical and correct, but A is chosen for being the exact match to the provided implementation.",0.3206250071525574,1.0,1.0,0.6148148148148148,0.85,0.07,0.06,0.02,2.0,0.4148275523759701,False,below_threshold_skip_las,gate_score=0.414828 < threshold=2.000000,0.003567080944776535,169,0,169,0.0022018118761479855,0.003567080944776535,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:58.141710+00:00,train,888,substract_elements,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Selected code:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result",271,138,409,0.902527904137969,,3,3,True,All tests passed.,,0.04291385901160538,All tests passed.,[],,,0.3206250071525574,1.0,1.0,0.6074074074074074,0.85,0.07,0.06,0.02,2.0,0.4146794042278219,False,below_threshold_skip_las,gate_score=0.414679 < threshold=2.000000,0.0069636760745197535,169,0,169,0.003717659041285515,0.0069636760745197535,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:59.087779+00:00,train,888,substract_elements,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Current code:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result",279,138,417,0.8933192619588226,,3,3,True,All tests passed.,,0.045461713103577495,All tests passed.,[],,,0.3206250071525574,1.0,1.0,0.5925925925925926,0.85,0.07,0.06,0.02,2.0,0.4143831079315256,False,below_threshold_skip_las,gate_score=0.414383 < threshold=2.000000,0.0057907861191779375,169,0,169,0.004042529035359621,0.0057907861191779375,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:59.130049+00:00,train,888,substract_elements,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 3, ""tests_total"": 3, ""failures"": []}","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result",0,0,0,0.03613025485537946,,3,3,True,All tests passed.,,0.03613025485537946,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,8.12226005201228,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:00.104647+00:00,train,888,substract_elements,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: substract_elements
+
+Problem:
+Write a function to substract the elements of the given nested tuples.
+
+Function stub:
+def substract_elements(test_tup1, test_tup2):
+    """"""Write a function to substract the elements of the given nested tuples.""""""
+    pass
+
+
+Code to fix:
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+
+Official test examples:
+1. assert substract_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((-5, -4), (1, -4), (1, 8), (-6, 7))
+2. assert substract_elements(((13, 4), (14, 6), (13, 10), (12, 11)), ((19, 8), (14, 10), (12, 2), (18, 4))) == ((-6, -4), (0, -4), (1, 8), (-6, 7))
+3. assert substract_elements(((19, 5), (18, 7), (19, 11), (17, 12)), ((12, 9), (17, 11), (13, 3), (19, 5))) == ((7, -4), (1, -4), (6, 8), (-2, 7))
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result
+```","def substract_elements(test_tup1, test_tup2):
+    if len(test_tup1) != len(test_tup2):
+        raise ValueError(""Tuples must be of the same length"")
+    
+    result = ()
+    for sub_tup1, sub_tup2 in zip(test_tup1, test_tup2):
+        if len(sub_tup1) != len(sub_tup2):
+            raise ValueError(""Nested tuples must be of the same length"")
+        sub_result = tuple(a - b for a, b in zip(sub_tup1, sub_tup2))
+        result += (sub_result,)
+    return result",593,138,731,0.9306918107904494,,3,3,True,All tests passed.,,0.04363737115636468,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,8.12226005201228,3,3,3,True

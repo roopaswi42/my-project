@@ -1,0 +1,307 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:34.744777+00:00,test,235,even_bit_set_number,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: even_bit_set_number
+
+Problem:
+Write a python function to set all even bits of a given number.
+
+Function stub:
+def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA
+```","def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA",134,45,179,0.2966632558964193,,0,1,False,Completed with failing tests.,,0.07117933803237975,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9076459407806396,1.0,1.0,0.7563025210084033,0.85,0.07,0.06,0.02,0.145,0.9166251000837118,True,passed_threshold_call_las,gate_score=0.916625 >= threshold=0.145000,0.005382847040891647,44,0,44,0.0035839879419654608,0.005382847040891647,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2368892750237137,309,8,317,0.2368892750237137,309,8,,,False,,,3.3690039180219173,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:35.383727+00:00,test,235,even_bit_set_number,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: even_bit_set_number
+
+Problem:
+Write a python function to set all even bits of a given number.
+
+Function stub:
+def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ... bits)
+    return n | 0x55555555
+```","def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ... bits)
+    return n | 0x55555555",134,49,183,0.3235116018913686,,0,1,False,Completed with failing tests.,,0.0727873311843723,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.8281524777412415,1.0,0.6842105263157895,0.65,0.85,0.07,0.06,0.02,0.145,0.8248243429221606,True,passed_threshold_call_las,gate_score=0.824824 >= threshold=0.145000,0.0052532709669321775,41,0,41,0.003521603997796774,0.0052532709669321775,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ... bits)
+    return n | 0x55555555
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2330519058741629,313,8,321,0.2330519058741629,313,8,,,False,,,3.3690039180219173,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:35.980622+00:00,test,235,even_bit_set_number,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: even_bit_set_number
+
+Problem:
+Write a python function to set all even bits of a given number.
+
+Function stub:
+def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def even_bit_set_number(n):
+    # Set all even bits by creating a mask and using bitwise OR
+    return n | 0x55555555
+```","def even_bit_set_number(n):
+    # Set all even bits by creating a mask and using bitwise OR
+    return n | 0x55555555",134,43,177,0.287566727027297,,0,1,False,Completed with failing tests.,,0.07061338680796325,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.04504137858748436,1.0,0.49069643806485913,0.38095238095238093,0.85,0.07,0.06,0.02,0.145,0.14025297008294946,False,below_threshold_skip_las,gate_score=0.140253 < threshold=0.145000,0.0057445920538157225,37,0,37,0.0037394019309431314,0.0057445920538157225,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3690039180219173,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:36.937886+00:00,test,235,even_bit_set_number,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: even_bit_set_number
+
+Problem:
+Write a python function to set all even bits of a given number.
+
+Function stub:
+def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    pass
+
+
+Your previous code:
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA
+
+Peer implementations:
+Agent B code:
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ... bits)
+    return n | 0x55555555
+
+Agent C code:
+def even_bit_set_number(n):
+    # Set all even bits by creating a mask and using bitwise OR
+    return n | 0x55555555
+
+Return only one Python code block.","```python
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0x55555555
+```","def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0x55555555",275,52,327,0.35678284196183085,,0,1,False,Completed with failing tests.,,0.06210364098660648,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.8493112921714783,1.0,0.6533180778032036,0.75,0.85,0.07,0.06,0.02,0.145,0.8426468637919807,True,passed_threshold_call_las,gate_score=0.842647 >= threshold=0.145000,0.005138448905199766,44,0,44,0.0034705870784819126,0.005138448905199766,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0x55555555
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21814640914089978,319,7,326,0.21814640914089978,319,7,,test,True,testing,debate_final,3.3690039180219173,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:36.994394+00:00,test,235,even_bit_set_number,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: even_bit_set_number
+
+Problem:
+Write a python function to set all even bits of a given number.
+
+Function stub:
+def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    pass
+
+
+Your previous code:
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ... bits)
+    return n | 0x55555555
+
+Peer implementations:
+Agent A code:
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA
+
+Agent C code:
+def even_bit_set_number(n):
+    # Set all even bits by creating a mask and using bitwise OR
+    return n | 0x55555555
+
+Return only one Python code block.","def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    return n | 0xAAAAAAAA","def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    return n | 0xAAAAAAAA",275,32,307,0.5785841038450599,,0,1,False,Completed with failing tests.,,0.056262264028191566,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3690039180219173,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:37.056372+00:00,test,235,even_bit_set_number,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: even_bit_set_number
+
+Problem:
+Write a python function to set all even bits of a given number.
+
+Function stub:
+def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    pass
+
+
+Your previous code:
+def even_bit_set_number(n):
+    # Set all even bits by creating a mask and using bitwise OR
+    return n | 0x55555555
+
+Peer implementations:
+Agent A code:
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA
+
+Agent B code:
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ... bits)
+    return n | 0x55555555
+
+Return only one Python code block.","```python
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA
+```","def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA",275,45,320,0.8855237988755107,,0,1,False,Completed with failing tests.,,0.06168712396174669,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.3690039180219173,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:37.355806+00:00,test,235,even_bit_set_number,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0x55555555",0,0,0,0.07574956282041967,,0,1,False,Completed with failing tests.,,0.07574956282041967,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,3.3690039180219173,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:37.745201+00:00,test,235,even_bit_set_number,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: even_bit_set_number
+
+Problem:
+Write a python function to set all even bits of a given number.
+
+Function stub:
+def even_bit_set_number(n):
+    """"""Write a python function to set all even bits of a given number.""""""
+    pass
+
+
+Code to fix:
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0x55555555
+
+Official test examples:
+1. assert even_bit_set_number(10) == 10
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA
+```","def even_bit_set_number(n):
+    # Set all even bits (0th, 2nd, 4th, ...) of the given number
+    return n | 0xAAAAAAAA",282,45,327,0.31642662500962615,,0,1,False,Completed with failing tests.,,0.07273665489628911,Test #1: AssertionError |  | assert even_bit_set_number(10) == 10,"[{""index"": 0, ""test_case"": ""assert even_bit_set_number(10) == 10"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,3.3690039180219173,1,0,3,False

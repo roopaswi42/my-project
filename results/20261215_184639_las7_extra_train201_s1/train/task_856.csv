@@ -1,0 +1,654 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:07.936697+00:00,train,856,find_Min_Swaps,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps",139,124,263,0.7872074560727924,,0,3,False,Completed with failing tests.,,0.04416651790961623,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33200064301490784,1.0,1.0,0.6306306306306306,0.85,0.07,0.06,0.02,2.0,0.4248131591752842,False,below_threshold_skip_las,gate_score=0.424813 < threshold=2.000000,0.005333295790478587,127,0,127,0.0035914669279009104,0.005333295790478587,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:08.669163+00:00,train,856,find_Min_Swaps,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+            if i == n:
+                break
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+            if i == n:
+                break
+    return swaps",139,106,245,0.6824112650938332,,0,3,False,Completed with failing tests.,,0.04434568784199655,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.376946359872818,1.0,0.5833333333333334,0.6126126126126126,0.85,0.07,0.06,0.02,2.0,0.43348999147748085,False,below_threshold_skip_las,gate_score=0.433490 < threshold=2.000000,0.005299044074490666,99,0,99,0.003613922046497464,0.005299044074490666,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:09.335807+00:00,train,856,find_Min_Swaps,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+    return swaps",139,97,236,0.6197322411462665,,0,3,False,Completed with failing tests.,,0.04114046203903854,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.394496887922287,1.0,0.7121578099838969,0.6126126126126126,0.85,0.07,0.06,0.02,2.0,0.457425653685069,False,below_threshold_skip_las,gate_score=0.457426 < threshold=2.000000,0.0053022189531475306,92,0,92,0.0034678319934755564,0.0053022189531475306,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:11.830627+00:00,train,856,find_Min_Swaps,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Your previous code:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+
+Peer implementations:
+Agent B code:
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+            if i == n:
+                break
+    return swaps
+
+Agent C code:
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+    return swaps
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps",470,124,594,0.8450510459952056,,0,3,False,Completed with failing tests.,,0.0443599889986217,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3306353986263275,1.0,0.9031746031746032,0.6278026905829597,0.85,0.07,0.06,0.02,2.0,0.4168183648662598,False,below_threshold_skip_las,gate_score=0.416818 < threshold=2.000000,0.006510982057079673,126,0,126,0.004521030932664871,0.006510982057079673,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:11.871396+00:00,train,856,find_Min_Swaps,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Your previous code:
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+            if i == n:
+                break
+    return swaps
+
+Peer implementations:
+Agent A code:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+
+Agent C code:
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+    return swaps
+
+Return only one Python code block.","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+                continue
+            swaps += 1
+        while i < len(ones_positions) and index < ones_positions[i]:
+            i += 1
+    return swaps","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+                continue
+            swaps += 1
+        while i < len(ones_positions) and index < ones_positions[i]:
+            i += 1
+    return swaps",470,115,585,1.6143555550370365,,1,3,False,Completed with failing tests.,,0.040440555894747376,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33364138007164,1.0,0.9031746031746032,0.6098654708520179,0.85,0.07,0.06,0.02,2.0,0.41901470470015656,False,below_threshold_skip_las,gate_score=0.419015 < threshold=2.000000,0.003400229848921299,120,0,120,0.0019704620353877544,0.003400229848921299,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:11.911289+00:00,train,856,find_Min_Swaps,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Your previous code:
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+    return swaps
+
+Peer implementations:
+Agent A code:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+
+Agent B code:
+def find_Min_Swaps(arr, n):
+    ones = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for j in range(n):
+        if arr[j] == 0:
+            swaps += 1
+            i += 1
+            while i < n and arr[i] == 1:
+                i += 1
+            if i == n:
+                break
+    return swaps
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps",470,124,594,2.4409042899496853,,0,3,False,Completed with failing tests.,,0.039533818839117885,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33200064301490784,1.0,0.9031746031746032,0.6098654708520179,0.85,0.07,0.06,0.02,2.0,0.4176200782019342,False,below_threshold_skip_las,gate_score=0.417620 < threshold=2.000000,0.0032371829729527235,127,0,127,0.0018601859919726849,0.0032371829729527235,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:12.105903+00:00,train,856,find_Min_Swaps,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+
+Candidate B:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+                continue
+            swaps += 1
+        while i < len(ones_positions) and index < ones_positions[i]:
+            i += 1
+    return swaps
+
+Candidate C:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i, value in enumerate(arr) if value == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Most direct and concise implementation""}","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps",497,18,515,0.180924816057086,,0,3,False,Completed with failing tests.,,0.0443599889986217,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,Most direct and concise implementation,0.3306353986263275,1.0,1.0,0.6216216216216216,0.85,0.07,0.06,0.02,2.0,0.4234725212648108,False,below_threshold_skip_las,gate_score=0.423473 < threshold=2.000000,0.003898531198501587,126,0,126,0.0025002509355545044,0.003898531198501587,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:12.821215+00:00,train,856,find_Min_Swaps,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Selected code:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                i += 1
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps",256,102,358,0.667380701052025,,0,3,False,Completed with failing tests.,,0.04378814692609012,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.35284242033958435,1.0,1.0,0.6126126126126126,0.85,0.07,0.06,0.02,2.0,0.4421683095408989,False,below_threshold_skip_las,gate_score=0.442168 < threshold=2.000000,0.0050933039747178555,103,0,103,0.00339223793707788,0.0050933039747178555,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:13.533548+00:00,train,856,find_Min_Swaps,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Current code:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            continue
+        if i < len(ones_positions) and index < ones_positions[i]:
+            swaps += ones_positions[i] - index
+            i += 1
+    return swaps
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 1:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                swaps += ones_positions[i] - index
+                i += 1
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 1:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                swaps += ones_positions[i] - index
+                i += 1
+    return swaps",242,99,341,0.6573166989255697,,0,3,False,Completed with failing tests.,,0.049617911921814084,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.35262271761894226,1.0,1.0,0.5945945945945946,0.85,0.07,0.06,0.02,2.0,0.4416212018679928,False,below_threshold_skip_las,gate_score=0.441621 < threshold=2.000000,0.005397111875936389,102,0,102,0.003553641028702259,0.005397111875936389,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:13.577494+00:00,train,856,find_Min_Swaps,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 1:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                swaps += ones_positions[i] - index
+                i += 1
+    return swaps",0,0,0,0.03819415811449289,,0,3,False,Completed with failing tests.,,0.03819415811449289,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #2: AssertionError |  | assert find_Min_Swaps([0,1,0],3) == 1
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_Min_Swaps([0,1,0],3) == 1"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,7.167740567121655,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:55:14.272348+00:00,train,856,find_Min_Swaps,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: find_Min_Swaps
+
+Problem:
+Write a python function to find minimum adjacent swaps required to sort binary array.
+
+Function stub:
+def find_Min_Swaps(arr,n):
+    """"""Write a python function to find minimum adjacent swaps required to sort binary array.""""""
+    pass
+
+
+Code to fix:
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 1:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                swaps += ones_positions[i] - index
+                i += 1
+    return swaps
+
+Official test examples:
+1. assert find_Min_Swaps([1,0,1,0],4) == 3
+2. assert find_Min_Swaps([0,1,0],3) == 1
+3. assert find_Min_Swaps([0,0,1,1,0],5) == 2
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                swaps += ones_positions[i] - index
+                i += 1
+    return swaps
+```","def find_Min_Swaps(arr, n):
+    ones_positions = [i for i in range(n) if arr[i] == 1]
+    swaps = 0
+    i = 0
+    for index in range(n):
+        if arr[index] == 0:
+            if i < len(ones_positions) and index < ones_positions[i]:
+                swaps += ones_positions[i] - index
+                i += 1
+    return swaps",403,99,502,0.6467206650413573,,1,3,False,Completed with failing tests.,,0.04786402499303222,"Test #1: AssertionError |  | assert find_Min_Swaps([1,0,1,0],4) == 3
+Test #3: AssertionError |  | assert find_Min_Swaps([0,0,1,1,0],5) == 2","[{""index"": 0, ""test_case"": ""assert find_Min_Swaps([1,0,1,0],4) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_Min_Swaps([0,0,1,1,0],5) == 2"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,7.167740567121655,3,1,3,False

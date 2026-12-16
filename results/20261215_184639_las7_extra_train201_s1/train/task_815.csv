@@ -1,0 +1,695 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:55.450481+00:00,train,815,sort_by_dnf,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+```","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr",168,119,287,0.7561550308018923,,3,3,True,All tests passed.,,0.047897573094815016,All tests passed.,[],,,0.46761566400527954,1.0,1.0,0.6066666666666667,0.85,0.07,0.06,0.02,2.0,0.539606647737821,False,below_threshold_skip_las,gate_score=0.539607 < threshold=2.000000,0.005655441898852587,124,0,124,0.0037201319355517626,0.005655441898852587,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:56.202952+00:00,train,815,sort_by_dnf,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Return only one Python code block.","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1",168,110,278,0.7012527401093394,,0,3,False,Completed with failing tests.,,0.04523231298662722,"Test #1: AssertionError |  | assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+Test #2: AssertionError |  | assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+Test #3: AssertionError |  | assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]","[{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4741501808166504,1.0,0.9285714285714286,0.6066666666666667,0.85,0.07,0.06,0.02,2.0,0.5401609870274862,False,below_threshold_skip_las,gate_score=0.540161 < threshold=2.000000,0.005611885106191039,121,0,121,0.0038968680892139673,0.005611885106191039,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:56.962234+00:00,train,815,sort_by_dnf,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Return only one Python code block.","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1",168,110,278,0.7057434138841927,,0,3,False,Completed with failing tests.,,0.04745270311832428,"Test #1: AssertionError |  | assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+Test #2: AssertionError |  | assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+Test #3: AssertionError |  | assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]","[{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4741501808166504,1.0,0.9523809523809524,0.5866666666666667,0.85,0.07,0.06,0.02,2.0,0.5414276536941529,False,below_threshold_skip_las,gate_score=0.541428 < threshold=2.000000,0.005270630121231079,121,0,121,0.0035803199280053377,0.005270630121231079,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:59.327296+00:00,train,815,sort_by_dnf,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Your previous code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+Peer implementations:
+Agent B code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Agent C code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Return only one Python code block.","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr",521,114,635,0.7835665009915829,,3,3,True,All tests passed.,,0.045396471163257957,All tests passed.,[],,,0.46761566400527954,1.0,0.9523809523809524,0.609271523178808,0.85,0.07,0.06,0.02,2.0,0.5363254115347303,False,below_threshold_skip_las,gate_score=0.536325 < threshold=2.000000,0.005273804999887943,124,0,124,0.0035785979125648737,0.005273804999887943,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:59.369654+00:00,train,815,sort_by_dnf,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Your previous code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Peer implementations:
+Agent A code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+Agent C code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Return only one Python code block.","```python
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+```","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1",521,115,636,1.556963412091136,,0,3,False,Completed with failing tests.,,0.04204032802954316,"Test #1: AssertionError |  | assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+Test #2: AssertionError |  | assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+Test #3: AssertionError |  | assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]","[{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4741501808166504,1.0,0.9523809523809524,0.6026490066225165,0.85,0.07,0.06,0.02,2.0,0.5417473004932699,False,below_threshold_skip_las,gate_score=0.541747 < threshold=2.000000,0.0027728129643946886,121,0,121,0.0015577301383018494,0.0027728129643946886,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:59.412982+00:00,train,815,sort_by_dnf,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Your previous code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Peer implementations:
+Agent A code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+Agent B code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Return only one Python code block.","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1",521,110,631,2.3095312619116157,,0,3,False,Completed with failing tests.,,0.043000987032428384,"Test #1: AssertionError |  | assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+Test #2: AssertionError |  | assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+Test #3: AssertionError |  | assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]","[{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4741501808166504,1.0,0.9523809523809524,0.5827814569536424,0.85,0.07,0.06,0.02,2.0,0.5413499494998923,False,below_threshold_skip_las,gate_score=0.541350 < threshold=2.000000,0.0027564680203795433,121,0,121,0.0015409740153700113,0.0027564680203795433,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:59.668941+00:00,train,815,sort_by_dnf,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+Candidate B:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Candidate C:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A includes the return statement, while Candidates B and C do not.""}","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr",507,28,535,0.24475718708708882,,3,3,True,All tests passed.,,0.045396471163257957,All tests passed.,[],A,"Candidate A includes the return statement, while Candidates B and C do not.",0.46761566400527954,1.0,1.0,0.6,0.85,0.07,0.06,0.02,2.0,0.5394733144044876,False,below_threshold_skip_las,gate_score=0.539473 < threshold=2.000000,0.003734022844582796,124,0,124,0.0023303551133722067,0.003734022844582796,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:00.486015+00:00,train,815,sort_by_dnf,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Selected code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+Return only one Python code block.","```python
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+```","def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr",280,119,399,0.7659002621658146,,3,3,True,All tests passed.,,0.04723729798570275,All tests passed.,[],,,0.46761566400527954,1.0,1.0,0.6,0.85,0.07,0.06,0.02,2.0,0.5394733144044876,False,below_threshold_skip_las,gate_score=0.539473 < threshold=2.000000,0.00556260091252625,124,0,124,0.00369393196888268,0.00556260091252625,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:01.324389+00:00,train,815,sort_by_dnf,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Current code:
+def sort_by_dnf(arr, n):
+    low, mid, high = 0, 0, n - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+Return only one Python code block.","```python
+def sort_by_dnf(arr):
+    low, mid, high = 0, 0, len(arr) - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+```","def sort_by_dnf(arr):
+    low, mid, high = 0, 0, len(arr) - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr",288,119,407,0.783454183023423,,0,3,False,Completed with failing tests.,,0.049034227849915624,"Test #1: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+Test #2: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+Test #3: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]","[{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}]",,,0.4597832262516022,1.0,1.0,0.5866666666666667,0.85,0.07,0.06,0.02,2.0,0.5325490756471952,False,below_threshold_skip_las,gate_score=0.532549 < threshold=2.000000,0.0054951191414147615,126,0,126,0.0036074919626116753,0.0054951191414147615,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.593832989921793,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:01.368183+00:00,train,815,sort_by_dnf,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}]}","def sort_by_dnf(arr):
+    low, mid, high = 0, 0, len(arr) - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr",0,0,0,0.037948796059936285,,0,3,False,Completed with failing tests.,,0.037948796059936285,"Test #1: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+Test #2: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+Test #3: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]","[{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,7.593832989921793,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:02.239462+00:00,train,815,sort_by_dnf,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: sort_by_dnf
+
+Problem:
+Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+
+Function stub:
+def sort_by_dnf(arr, n):
+    """"""Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.""""""
+    pass
+
+
+Code to fix:
+def sort_by_dnf(arr):
+    low, mid, high = 0, 0, len(arr) - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+Official test examples:
+1. assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+2. assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+3. assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: TypeError: sort_by_dnf() takes 1 positional argument but 2 were given
+- Test #2: TypeError: sort_by_dnf() takes 1 positional argument but 2 were given
+- Test #3: TypeError: sort_by_dnf() takes 1 positional argument but 2 were given
+
+Return only one Python code block.","```python
+def sort_by_dnf(arr):
+    low, mid, high = 0, 0, len(arr) - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+```","def sort_by_dnf(arr):
+    low, mid, high = 0, 0, len(arr) - 1
+    
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr",611,119,730,0.822369395988062,,0,3,False,Completed with failing tests.,,0.04869665903970599,"Test #1: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]
+Test #2: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]
+Test #3: TypeError | sort_by_dnf() takes 1 positional argument but 2 were given | assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]","[{""index"": 0, ""test_case"": ""assert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 1, ""test_case"": ""assert sort_by_dnf([1,0,0,1,2,1,2,2,1,0], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}, {""index"": 2, ""test_case"": ""assert sort_by_dnf([2,2,1,0,0,0,1,1,2,1], 10) == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]"", ""error_type"": ""TypeError"", ""error_message"": ""sort_by_dnf() takes 1 positional argument but 2 were given"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nTypeError: sort_by_dnf() takes 1 positional argument but 2 were given\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,7.593832989921793,3,0,3,False

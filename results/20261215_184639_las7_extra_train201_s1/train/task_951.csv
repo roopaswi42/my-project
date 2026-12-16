@@ -1,0 +1,448 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:02.087937+00:00,train,951,max_similar_indices,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for idx, (tup1, tup2) in enumerate(zip(test_list1, test_list2)):
+        for i in range(min(len(tup1), len(tup2))):
+            if tup1[i] == tup2[i]:
+                max_val = max(max_val, tup1[i])
+    return max_val
+```","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for idx, (tup1, tup2) in enumerate(zip(test_list1, test_list2)):
+        for i in range(min(len(tup1), len(tup2))):
+            if tup1[i] == tup2[i]:
+                max_val = max(max_val, tup1[i])
+    return max_val",144,92,236,0.5813747008796781,,0,3,False,Completed with failing tests.,,0.048941113986074924,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4481402337551117,1.0,1.0,0.6010928961748634,0.85,0.07,0.06,0.02,2.0,0.5229410566153422,False,below_threshold_skip_las,gate_score=0.522941 < threshold=2.000000,0.005949815968051553,118,0,118,0.004074197029694915,0.005949815968051553,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:02.611589+00:00,train,951,max_similar_indices,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+```","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",144,74,218,0.47132971487008035,,0,3,False,Completed with failing tests.,,0.04595627007074654,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4310782849788666,1.0,0.6363636363636364,0.587431693989071,0.85,0.07,0.06,0.02,2.0,0.48271063065727254,False,below_threshold_skip_las,gate_score=0.482711 < threshold=2.000000,0.005141867091879249,94,0,94,0.0034386569168418646,0.005141867091879249,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:03.136093+00:00,train,951,max_similar_indices,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar
+```","def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar",144,73,217,0.46889818692579865,,0,3,False,Completed with failing tests.,,0.050084629096090794,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4582417607307434,1.0,0.6750841750841751,0.5956284153005464,0.85,0.07,0.06,0.02,2.0,0.5086739571830351,False,below_threshold_skip_las,gate_score=0.508674 < threshold=2.000000,0.005413006991147995,85,0,85,0.003582634963095188,0.005413006991147995,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:04.619309+00:00,train,951,max_similar_indices,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Your previous code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for idx, (tup1, tup2) in enumerate(zip(test_list1, test_list2)):
+        for i in range(min(len(tup1), len(tup2))):
+            if tup1[i] == tup2[i]:
+                max_val = max(max_val, tup1[i])
+    return max_val
+
+Peer implementations:
+Agent B code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Agent C code:
+def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar
+
+Return only one Python code block.","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",387,69,456,0.4688117259647697,,0,3,False,Completed with failing tests.,,0.048493276815861464,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4310782849788666,1.0,0.8148148148148149,0.5994550408719346,0.85,0.07,0.06,0.02,2.0,0.4954426800865123,False,below_threshold_skip_las,gate_score=0.495443 < threshold=2.000000,0.005015385802835226,94,0,94,0.0033630330581218004,0.005015385802835226,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:04.662905+00:00,train,951,max_similar_indices,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Your previous code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Peer implementations:
+Agent A code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for idx, (tup1, tup2) in enumerate(zip(test_list1, test_list2)):
+        for i in range(min(len(tup1), len(tup2))):
+            if tup1[i] == tup2[i]:
+                max_val = max(max_val, tup1[i])
+    return max_val
+
+Agent C code:
+def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar
+
+Return only one Python code block.","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",387,69,456,0.9279027779120952,,0,3,False,Completed with failing tests.,,0.043351389933377504,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4310782849788666,1.0,0.8148148148148149,0.5858310626702997,0.85,0.07,0.06,0.02,2.0,0.4951702005224796,False,below_threshold_skip_las,gate_score=0.495170 < threshold=2.000000,0.002750830026343465,94,0,94,0.001566282007843256,0.002750830026343465,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:04.706724+00:00,train,951,max_similar_indices,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Your previous code:
+def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar
+
+Peer implementations:
+Agent A code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for idx, (tup1, tup2) in enumerate(zip(test_list1, test_list2)):
+        for i in range(min(len(tup1), len(tup2))):
+            if tup1[i] == tup2[i]:
+                max_val = max(max_val, tup1[i])
+    return max_val
+
+Agent B code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Return only one Python code block.","```python
+def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar
+```","def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar",387,73,460,1.425468462985009,,0,3,False,Completed with failing tests.,,0.04346296889707446,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4582417607307434,1.0,0.8148148148148149,0.5940054495912807,0.85,0.07,0.06,0.02,2.0,0.5184226426499945,False,below_threshold_skip_las,gate_score=0.518423 < threshold=2.000000,0.0027103889733552933,85,0,85,0.0015354861970990896,0.0027103889733552933,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:04.880815+00:00,train,951,max_similar_indices,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Candidate B:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Candidate C:
+def max_similar_indices(test_list1, test_list2):
+    max_similar = -1
+    for i in range(min(len(test_list1), len(test_list2))):
+        if test_list1[i] == test_list2[i]:
+            max_similar = max(max_similar, i)
+    return max_similar
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""consistent variable naming and direct comparison""}","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",355,19,374,0.1633188349660486,,0,3,False,Completed with failing tests.,,0.048493276815861464,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,consistent variable naming and direct comparison,0.4310782849788666,1.0,1.0,0.5901639344262295,0.85,0.07,0.06,0.02,2.0,0.5082198209205612,False,below_threshold_skip_las,gate_score=0.508220 < threshold=2.000000,0.004847353091463447,94,0,94,0.0026994820218533278,0.004847353091463447,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:05.419867+00:00,train,951,max_similar_indices,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Selected code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Return only one Python code block.","```python
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+```","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",211,74,285,0.48844477511011064,,0,3,False,Completed with failing tests.,,0.045548895839601755,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4310782849788666,1.0,1.0,0.5846994535519126,0.85,0.07,0.06,0.02,2.0,0.5081105313030748,False,below_threshold_skip_las,gate_score=0.508111 < threshold=2.000000,0.0054354299791157246,94,0,94,0.003764149034395814,0.0054354299791157246,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:05.965264+00:00,train,951,max_similar_indices,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Current code:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Return only one Python code block.","```python
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+```","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",219,74,293,0.4946629961486906,,0,3,False,Completed with failing tests.,,0.04493104410357773,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4310782849788666,1.0,1.0,0.5737704918032787,0.85,0.07,0.06,0.02,2.0,0.5078919520681021,False,below_threshold_skip_las,gate_score=0.507892 < threshold=2.000000,0.0060048489831388,94,0,94,0.004264664137735963,0.0060048489831388,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:06.016968+00:00,train,951,max_similar_indices,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",0,0,0,0.04529240890406072,,0,3,False,Completed with failing tests.,,0.04529240890406072,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,5.12155893095769,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:01:06.578526+00:00,train,951,max_similar_indices,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: max_similar_indices
+
+Problem:
+Write a function to find the maximum of similar indices in two lists of tuples.
+
+Function stub:
+def max_similar_indices(test_list1, test_list2):
+    """"""Write a function to find the maximum of similar indices in two lists of tuples.""""""
+    pass
+
+
+Code to fix:
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+
+Official test examples:
+1. assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+2. assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+3. assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val
+```","def max_similar_indices(test_list1, test_list2):
+    max_val = -1
+    for index in range(min(len(test_list1), len(test_list2))):
+        if test_list1[index] == test_list2[index]:
+            max_val = max(max_val, test_list1[index][0])
+    return max_val",516,74,590,0.5144378489349037,,0,3,False,Completed with failing tests.,,0.046842367155477405,"Test #1: AssertionError |  | assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]
+Test #2: AssertionError |  | assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]
+Test #3: AssertionError |  | assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]","[{""index"": 0, ""test_case"": ""assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert max_similar_indices([(3, 5), (7, 8), (6, 2)],[(6, 5), (9, 11), (9, 15)]) == [(6, 5), (9, 11), (9, 15)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert max_similar_indices([(4, 6), (8, 9), (7, 3)],[(7, 6), (10, 12), (10, 16)]) == [(7, 6), (10, 12), (10, 16)]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,5.12155893095769,3,0,3,False

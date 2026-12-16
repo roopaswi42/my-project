@@ -1,0 +1,455 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:10.453293+00:00,test,388,highest_Power_of_2,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: highest_Power_of_2
+
+Problem:
+Write a python function to find the highest power of 2 that is less than or equal to n.
+
+Function stub:
+def highest_Power_of_2(n):
+    """"""Write a python function to find the highest power of 2 that is less than or equal to n.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def highest_Power_of_2(n):
+    i = 0
+    while 1 << i <= n:
+        result = i
+        i += 1
+    return result
+```","def highest_Power_of_2(n):
+    i = 0
+    while 1 << i <= n:
+        result = i
+        i += 1
+    return result",152,44,196,0.29004624602384865,,0,1,False,Completed with failing tests.,,0.06524026510305703,Test #1: AssertionError |  | assert highest_Power_of_2(10) == 8,"[{""index"": 0, ""test_case"": ""assert highest_Power_of_2(10) == 8"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9651808738708496,1.0,1.0,0.6923076923076923,0.85,0.07,0.06,0.02,0.145,0.964249896636376,True,passed_threshold_call_las,gate_score=0.964250 >= threshold=0.145000,0.005106248194351792,35,0,35,0.0034173920284956694,0.005106248194351792,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def highest_Power_of_2(n):
+    i = 0
+    while 1 << i <= n:
+        result = i
+        i += 1
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2267963900230825,308,8,316,0.2267963900230825,308,8,,,False,,,4.031514804111794,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:11.067339+00:00,test,388,highest_Power_of_2,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: highest_Power_of_2
+
+Problem:
+Write a python function to find the highest power of 2 that is less than or equal to n.
+
+Function stub:
+def highest_Power_of_2(n):
+    """"""Write a python function to find the highest power of 2 that is less than or equal to n.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def highest_Power_of_2(n):
+    i = 0
+    while 2 ** i <= n:
+        result = 2 ** i
+        i += 1
+    return result
+```","def highest_Power_of_2(n):
+    i = 0
+    while 2 ** i <= n:
+        result = 2 ** i
+        i += 1
+    return result",152,47,199,0.31059488095343113,,1,1,True,All tests passed.,,0.07116864202544093,All tests passed.,[],,,0.9831078052520752,1.0,0.9,0.5510204081632653,0.85,0.07,0.06,0.02,0.145,0.9696620426275292,True,passed_threshold_call_las,gate_score=0.969662 >= threshold=0.145000,0.005545258987694979,38,0,38,0.0036993969697505236,0.005545258987694979,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def highest_Power_of_2(n):
+    i = 0
+    while 2 ** i <= n:
+        result = 2 ** i
+        i += 1
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2322129849344492,311,8,319,0.2322129849344492,311,8,,,False,,,4.031514804111794,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:11.689670+00:00,test,388,highest_Power_of_2,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: highest_Power_of_2
+
+Problem:
+Write a python function to find the highest power of 2 that is less than or equal to n.
+
+Function stub:
+def highest_Power_of_2(n):
+    """"""Write a python function to find the highest power of 2 that is less than or equal to n.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))
+```","def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))",152,47,199,0.3105230319779366,,1,1,True,All tests passed.,,0.07361497008241713,All tests passed.,[],,,0.8146249651908875,1.0,0.7454545454545455,0.26666666666666666,0.85,0.07,0.06,0.02,0.145,0.8099463719274059,True,passed_threshold_call_las,gate_score=0.809946 >= threshold=0.145000,0.005829086992889643,43,0,43,0.003984024981036782,0.005829086992889643,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23544099112041295,311,8,319,0.23544099112041295,311,8,,,False,,,4.031514804111794,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:12.873355+00:00,test,388,highest_Power_of_2,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: highest_Power_of_2
+
+Problem:
+Write a python function to find the highest power of 2 that is less than or equal to n.
+
+Function stub:
+def highest_Power_of_2(n):
+    """"""Write a python function to find the highest power of 2 that is less than or equal to n.""""""
+    pass
+
+
+Your previous code:
+def highest_Power_of_2(n):
+    i = 0
+    while 1 << i <= n:
+        result = i
+        i += 1
+    return result
+
+Peer implementations:
+Agent B code:
+def highest_Power_of_2(n):
+    i = 0
+    while 2 ** i <= n:
+        result = 2 ** i
+        i += 1
+    return result
+
+Agent C code:
+def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))
+
+Return only one Python code block.","def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))","def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))",294,43,337,0.2968581540044397,,1,1,True,All tests passed.,,0.059462316101416945,All tests passed.,[],,,0.8146249651908875,1.0,1.0,0.6887755102040817,0.85,0.07,0.06,0.02,0.145,0.836206730616336,True,passed_threshold_call_las,gate_score=0.836207 >= threshold=0.145000,0.005237966077402234,43,0,43,0.003575369017198682,0.005237966077402234,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23176891705952585,314,8,322,0.23176891705952585,314,8,,,False,,,4.031514804111794,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:12.939033+00:00,test,388,highest_Power_of_2,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: highest_Power_of_2
+
+Problem:
+Write a python function to find the highest power of 2 that is less than or equal to n.
+
+Function stub:
+def highest_Power_of_2(n):
+    """"""Write a python function to find the highest power of 2 that is less than or equal to n.""""""
+    pass
+
+
+Your previous code:
+def highest_Power_of_2(n):
+    i = 0
+    while 2 ** i <= n:
+        result = 2 ** i
+        i += 1
+    return result
+
+Peer implementations:
+Agent A code:
+def highest_Power_of_2(n):
+    i = 0
+    while 1 << i <= n:
+        result = i
+        i += 1
+    return result
+
+Agent C code:
+def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))
+
+Return only one Python code block.","def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))","def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))",294,43,337,0.5907146739773452,,1,1,True,All tests passed.,,0.06536664604209363,All tests passed.,[],,,0.8146249651908875,1.0,1.0,0.5555555555555556,0.85,0.07,0.06,0.02,0.145,0.8335423315233654,True,passed_threshold_call_las,gate_score=0.833542 >= threshold=0.145000,0.0036430920008569956,43,0,43,0.002318084007129073,0.0036430920008569956,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23404229409061372,314,8,322,0.23404229409061372,314,8,,,False,,,4.031514804111794,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:12.994667+00:00,test,388,highest_Power_of_2,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: highest_Power_of_2
+
+Problem:
+Write a python function to find the highest power of 2 that is less than or equal to n.
+
+Function stub:
+def highest_Power_of_2(n):
+    """"""Write a python function to find the highest power of 2 that is less than or equal to n.""""""
+    pass
+
+
+Your previous code:
+def highest_Power_of_2(n):
+    power = 0
+    while (1 << power) <= n:
+        power += 1
+    return (1 << (power - 1))
+
+Peer implementations:
+Agent A code:
+def highest_Power_of_2(n):
+    i = 0
+    while 1 << i <= n:
+        result = i
+        i += 1
+    return result
+
+Agent B code:
+def highest_Power_of_2(n):
+    i = 0
+    while 2 ** i <= n:
+        result = 2 ** i
+        i += 1
+    return result
+
+Return only one Python code block.","def highest_Power_of_2(n):
+    power = 0
+    while 1 << power <= n:
+        power += 1
+    return 1 << (power - 1)","def highest_Power_of_2(n):
+    power = 0
+    while 1 << power <= n:
+        power += 1
+    return 1 << (power - 1)",294,42,336,0.8796358639374375,,1,1,True,All tests passed.,,0.05530149396508932,All tests passed.,[],,,0.7061949372291565,1.0,1.0,0.2826086956521739,0.85,0.07,0.06,0.02,0.145,0.7359178705578266,True,passed_threshold_call_las,gate_score=0.735918 >= threshold=0.145000,0.00374495517462492,39,0,39,0.0024393778294324875,0.00374495517462492,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 6
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def highest_Power_of_2(n):
+    power = 0
+    while 1 << power <= n:
+        power += 1
+    return 1 << (power - 1)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21326846885494888,313,7,320,0.21326846885494888,313,7,,test,True,testing,debate_final,4.031514804111794,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:13.745275+00:00,test,388,highest_Power_of_2,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def highest_Power_of_2(n):
+    power = 0
+    while 1 << power <= n:
+        power += 1
+    return 1 << (power - 1)",0,0,0,0.05830957810394466,,1,1,True,All tests passed.,,0.05830957810394466,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,4.031514804111794,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:14.128830+00:00,test,388,highest_Power_of_2,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: highest_Power_of_2
+
+Problem:
+Write a python function to find the highest power of 2 that is less than or equal to n.
+
+Function stub:
+def highest_Power_of_2(n):
+    """"""Write a python function to find the highest power of 2 that is less than or equal to n.""""""
+    pass
+
+
+Code to fix:
+def highest_Power_of_2(n):
+    power = 0
+    while 1 << power <= n:
+        power += 1
+    return 1 << (power - 1)
+
+Official test examples:
+1. assert highest_Power_of_2(10) == 8
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def highest_Power_of_2(n):
+    power = 0
+    while 1 << power <= n:
+        power += 1
+    return 1 << (power - 1)
+```","def highest_Power_of_2(n):
+    power = 0
+    while 1 << power <= n:
+        power += 1
+    return 1 << (power - 1)",268,46,314,0.3234170211944729,,1,1,True,All tests passed.,,0.059882679022848606,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,4.031514804111794,1,3,3,True

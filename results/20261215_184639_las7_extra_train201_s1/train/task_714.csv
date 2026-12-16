@@ -1,0 +1,690 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:10.107432+00:00,train,714,count_Fac,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    count = 0
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            count += 1
+            while n % i == 0:
+                n //= i
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+```","def count_Fac(n):
+    if n <= 1:
+        return 0
+    count = 0
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            count += 1
+            while n % i == 0:
+                n //= i
+        i += 1
+    if n > 1:
+        count += 1
+    return count",140,95,235,0.6150649860501289,,2,3,False,Completed with failing tests.,,0.04769966402091086,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.42069771885871887,1.0,1.0,0.5887096774193549,0.85,0.07,0.06,0.02,2.0,0.4993672545782981,False,below_threshold_skip_las,gate_score=0.499367 < threshold=2.000000,0.005244451109319925,73,0,73,0.003334730165079236,0.005244451109319925,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:10.811430+00:00,train,714,count_Fac,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+from math import sqrt
+
+def count_Fac(n):
+    count = 0
+    i = 2
+    while i <= int(sqrt(n)) + 1:
+        exp = 0
+        while n % i == 0:
+            exp += 1
+            n //= i
+        if exp > 0:
+            count += 1
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+```","from math import sqrt
+
+def count_Fac(n):
+    count = 0
+    i = 2
+    while i <= int(sqrt(n)) + 1:
+        exp = 0
+        while n % i == 0:
+            exp += 1
+            n //= i
+        if exp > 0:
+            count += 1
+        i += 1
+    if n > 1:
+        count += 1
+    return count",140,102,242,0.6546325529925525,,2,3,False,Completed with failing tests.,,0.043833963107317686,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.46530359983444214,1.0,0.6470588235294118,0.6048387096774194,0.85,0.07,0.06,0.02,2.0,0.512898951699883,False,below_threshold_skip_las,gate_score=0.512899 < threshold=2.000000,0.004929085960611701,84,0,84,0.0032214701641350985,0.004929085960611701,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:11.407525+00:00,train,714,count_Fac,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+```","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",140,85,225,0.5424011738505214,,2,3,False,Completed with failing tests.,,0.048325058072805405,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47631269693374634,1.0,0.5966386554621849,0.5887096774193549,0.85,0.07,0.06,0.02,2.0,0.5184046918244243,False,below_threshold_skip_las,gate_score=0.518405 < threshold=2.000000,0.005135497078299522,74,0,74,0.003299917094409466,0.005135497078299522,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:13.136756+00:00,train,714,count_Fac,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Your previous code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    count = 0
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            count += 1
+            while n % i == 0:
+                n //= i
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+
+Peer implementations:
+Agent B code:
+from math import sqrt
+
+def count_Fac(n):
+    count = 0
+    i = 2
+    while i <= int(sqrt(n)) + 1:
+        exp = 0
+        while n % i == 0:
+            exp += 1
+            n //= i
+        if exp > 0:
+            count += 1
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+
+Agent C code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Return only one Python code block.","```python
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+```","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",426,85,511,0.5664056348614395,,2,3,False,Completed with failing tests.,,0.04089206596836448,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47631269693374634,1.0,1.0,0.584,0.85,0.07,0.06,0.02,2.0,0.5465457923936844,False,below_threshold_skip_las,gate_score=0.546546 < threshold=2.000000,0.005419926019385457,74,0,74,0.003691708901897073,0.005419926019385457,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:13.172586+00:00,train,714,count_Fac,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Your previous code:
+from math import sqrt
+
+def count_Fac(n):
+    count = 0
+    i = 2
+    while i <= int(sqrt(n)) + 1:
+        exp = 0
+        while n % i == 0:
+            exp += 1
+            n //= i
+        if exp > 0:
+            count += 1
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+
+Peer implementations:
+Agent A code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    count = 0
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            count += 1
+            while n % i == 0:
+                n //= i
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+
+Agent C code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Return only one Python code block.","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",426,81,507,1.1280101269949228,,2,3,False,Completed with failing tests.,,0.03558844490908086,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47631269693374634,1.0,1.0,0.6,0.85,0.07,0.06,0.02,2.0,0.5468657923936844,False,below_threshold_skip_las,gate_score=0.546866 < threshold=2.000000,0.002709688153117895,74,0,74,0.0014865829143673182,0.002709688153117895,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:13.216095+00:00,train,714,count_Fac,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Your previous code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Peer implementations:
+Agent A code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    count = 0
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            count += 1
+            while n % i == 0:
+                n //= i
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+
+Agent B code:
+from math import sqrt
+
+def count_Fac(n):
+    count = 0
+    i = 2
+    while i <= int(sqrt(n)) + 1:
+        exp = 0
+        while n % i == 0:
+            exp += 1
+            n //= i
+        if exp > 0:
+            count += 1
+        i += 1
+    if n > 1:
+        count += 1
+    return count
+
+Return only one Python code block.","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",426,81,507,1.679027188103646,,2,3,False,Completed with failing tests.,,0.04330638702958822,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47631269693374634,1.0,1.0,0.584,0.85,0.07,0.06,0.02,2.0,0.5465457923936844,False,below_threshold_skip_las,gate_score=0.546546 < threshold=2.000000,0.002861867193132639,74,0,74,0.001647645840421319,0.002861867193132639,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:13.537423+00:00,train,714,count_Fac,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Candidate B:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Candidate C:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Both candidates A and B are identical, and candidate C is redundant. Candidate A is the best as it is the most straightforward and correct implementation.""}","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",385,42,427,0.3099761540070176,,2,3,False,Completed with failing tests.,,0.04089206596836448,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Both candidates A and B are identical, and candidate C is redundant. Candidate A is the best as it is the most straightforward and correct implementation.",0.47631269693374634,1.0,1.0,0.5806451612903226,0.85,0.07,0.06,0.02,2.0,0.5464786956194908,False,below_threshold_skip_las,gate_score=0.546479 < threshold=2.000000,0.0034760639537125826,74,0,74,0.0021400279365479946,0.0034760639537125826,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:14.149770+00:00,train,714,count_Fac,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Selected code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Return only one Python code block.","```python
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+```","def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",218,85,303,0.5619921579491347,,2,3,False,Completed with failing tests.,,0.04669476789422333,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.47631269693374634,1.0,1.0,0.5806451612903226,0.85,0.07,0.06,0.02,2.0,0.5464786956194908,False,below_threshold_skip_las,gate_score=0.546479 < threshold=2.000000,0.005152642959728837,74,0,74,0.003316143061965704,0.005152642959728837,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:14.883142+00:00,train,714,count_Fac,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Current code:
+def count_Fac(n):
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Return only one Python code block.","```python
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+```","def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",226,105,331,0.6802244789432734,,2,3,False,Completed with failing tests.,,0.047631761990487576,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48465272784233093,1.0,1.0,0.5645161290322581,0.85,0.07,0.06,0.02,2.0,0.5532451412466264,False,below_threshold_skip_las,gate_score=0.553245 < threshold=2.000000,0.0055678088683635,98,0,98,0.0037107979878783226,0.0055678088683635,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:14.927077+00:00,train,714,count_Fac,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 2, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",0,0,0,0.03807800984941423,,2,3,False,Completed with failing tests.,,0.03807800984941423,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,6.207952947122976,3,2,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:51:15.651921+00:00,train,714,count_Fac,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: count_Fac
+
+Problem:
+Write a python function to count the number of distinct power of prime factor of given number.
+
+Function stub:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    pass
+
+
+Code to fix:
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+
+Official test examples:
+1. assert count_Fac(24) == 3
+2. assert count_Fac(12) == 2
+3. assert count_Fac(4) == 1
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 2/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)
+```","def count_Fac(n):
+    """"""Write a python function to count the number of distinct power of prime factor of given number.""""""
+    if n <= 1:
+        return 0
+    factors = set()
+    i = 2
+    while i * i <= n:
+        while n % i == 0:
+            factors.add(i)
+            n //= i
+        i += 1
+    if n > 1:
+        factors.add(n)
+    return len(factors)",366,105,471,0.6855011999141425,,2,3,False,Completed with failing tests.,,0.039143136935308576,Test #1: AssertionError |  | assert count_Fac(24) == 3,"[{""index"": 0, ""test_case"": ""assert count_Fac(24) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,6.207952947122976,3,2,3,False

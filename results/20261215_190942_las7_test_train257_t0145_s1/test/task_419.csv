@@ -1,0 +1,214 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:24:23.467696+00:00,test,419,round_and_sum,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: round_and_sum
+
+Problem:
+Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.
+
+Function stub:
+def round_and_sum(list1):
+    """"""Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def round_and_sum(list1):
+    import math
+    rounded_list = [round(num) for num in list1]
+    total_sum = sum(rounded_list)
+    result = total_sum * len(list1)
+    return result
+```","def round_and_sum(list1):
+    import math
+    rounded_list = [round(num) for num in list1]
+    total_sum = sum(rounded_list)
+    result = total_sum * len(list1)
+    return result",157,53,210,0.3432208630256355,,1,1,True,All tests passed.,,0.057524950010702014,All tests passed.,[],,,0.9856489896774292,1.0,1.0,0.6695652173913044,0.85,0.07,0.06,0.02,0.145,0.9811929455736409,True,passed_threshold_call_las,gate_score=0.981193 >= threshold=0.145000,0.005436806008219719,55,0,55,0.003635820932686329,0.005436806008219719,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def round_and_sum(list1):
+    import math
+    rounded_list = [round(num) for num in list1]
+    total_sum = sum(rounded_list)
+    result = total_sum * len(list1)
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23487137397751212,317,8,325,0.23487137397751212,317,8,,,False,,,2.261736277025193,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:24:24.125710+00:00,test,419,round_and_sum,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: round_and_sum
+
+Problem:
+Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.
+
+Function stub:
+def round_and_sum(list1):
+    """"""Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def round_and_sum(list1):
+    import math
+    rounded_list = [round(num) for num in list1]
+    total_sum = sum(rounded_list)
+    result = total_sum * len(list1)
+    print(result)
+```","def round_and_sum(list1):
+    import math
+    rounded_list = [round(num) for num in list1]
+    total_sum = sum(rounded_list)
+    result = total_sum * len(list1)
+    print(result)",157,53,210,0.34206088399514556,,0,1,False,Completed with failing tests.,,0.07533955597318709,"Test #1: AssertionError |  | assert round_and_sum([22.4, 4.0, -16.22, -9.10, 11.00, -12.22, 14.20, -5.20, 17.50])==243","[{""index"": 0, ""test_case"": ""assert round_and_sum([22.4, 4.0, -16.22, -9.10, 11.00, -12.22, 14.20, -5.20, 17.50])==243"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.983913004398346,1.0,0.875,0.5384615384615384,0.85,0.07,0.06,0.02,0.145,0.9683452845078248,True,passed_threshold_call_las,gate_score=0.968345 >= threshold=0.145000,0.005187019007280469,57,0,57,0.0034186129923909903,0.005187019007280469,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def round_and_sum(list1):
+    import math
+    rounded_list = [round(num) for num in list1]
+    total_sum = sum(rounded_list)
+    result = total_sum * len(list1)
+    print(result)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23567347298376262,317,8,325,0.23567347298376262,317,8,,,False,,,2.261736277025193,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:24:24.697775+00:00,test,419,round_and_sum,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: round_and_sum
+
+Problem:
+Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.
+
+Function stub:
+def round_and_sum(list1):
+    """"""Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def round_and_sum(list1):
+    rounded_sum = sum(round(num) for num in list1)
+    result = rounded_sum * len(list1)
+    return result
+```","def round_and_sum(list1):
+    rounded_sum = sum(round(num) for num in list1)
+    result = rounded_sum * len(list1)
+    return result",157,40,197,0.26209106808528304,,1,1,True,All tests passed.,,0.06878250208683312,All tests passed.,[],,,0.9091804623603821,1.0,0.7169117647058824,0.29310344827586204,0.85,0.07,0.06,0.02,0.145,0.8888492855012536,True,passed_threshold_call_las,gate_score=0.888849 >= threshold=0.145000,0.004586364142596722,44,0,44,0.0030108888167887926,0.004586364142596722,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def round_and_sum(list1):
+    rounded_sum = sum(round(num) for num in list1)
+    result = rounded_sum * len(list1)
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.21674236399121583,304,7,311,0.21674236399121583,304,7,,test,True,testing,debate_initial,2.261736277025193,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:24:24.990591+00:00,test,419,round_and_sum,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def round_and_sum(list1):
+    rounded_sum = sum(round(num) for num in list1)
+    result = rounded_sum * len(list1)
+    return result",0,0,0,0.07102109608240426,,1,1,True,All tests passed.,,0.07102109608240426,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,2.261736277025193,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:24:25.328101+00:00,test,419,round_and_sum,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: round_and_sum
+
+Problem:
+Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.
+
+Function stub:
+def round_and_sum(list1):
+    """"""Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.""""""
+    pass
+
+
+Code to fix:
+def round_and_sum(list1):
+    rounded_sum = sum(round(num) for num in list1)
+    result = rounded_sum * len(list1)
+    return result
+
+Official test examples:
+1. assert round_and_sum([22.4, 4.0, -16.22, -9.10, 11.00, -12.22, 14.20, -5.20, 17.50])==243
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def round_and_sum(list1):
+    rounded_sum = sum(round(num) for num in list1)
+    result = rounded_sum * len(list1)
+    return result
+```","def round_and_sum(list1):
+    rounded_sum = sum(round(num) for num in list1)
+    result = rounded_sum * len(list1)
+    return result",318,40,358,0.27662121318280697,,1,1,True,All tests passed.,,0.06065194518305361,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,2.261736277025193,1,3,3,True

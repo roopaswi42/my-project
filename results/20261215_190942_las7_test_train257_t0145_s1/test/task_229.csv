@@ -1,0 +1,393 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:26.278587+00:00,test,229,re_arrange_array,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: re_arrange_array
+
+Problem:
+Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.
+
+Function stub:
+def re_arrange_array(arr, n):
+    """"""Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+```","def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]",206,71,277,0.46442735893651843,,0,1,False,Completed with failing tests.,,0.06142920209094882,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.03029809147119522,1.0,1.0,0.7699115044247787,0.85,0.07,0.06,0.02,0.145,0.17115160783901154,True,passed_threshold_call_las,gate_score=0.171152 >= threshold=0.145000,0.0057287870440632105,82,0,82,0.0038748960942029953,0.0057287870440632105,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"":""refinement""}",refinement,,,0.22179911099374294,335,7,342,0.22179911099374294,335,7,,,False,,,4.864405865082517,1,2,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:26.969902+00:00,test,229,re_arrange_array,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: re_arrange_array
+
+Problem:
+Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.
+
+Function stub:
+def re_arrange_array(arr, n):
+    """"""Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part
+```","def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part",206,60,266,0.4064312370028347,,0,1,False,Completed with failing tests.,,0.056973702972754836,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.22111496329307556,1.0,0.7333333333333333,0.6724137931034483,0.85,0.07,0.06,0.02,0.145,0.3127293279945166,True,passed_threshold_call_las,gate_score=0.312729 >= threshold=0.145000,0.005422696936875582,70,0,70,0.00358928507193923,0.005422696936875582,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""testing""}",refinement,,Unable to parse action from LAS output; defaulted to refinement.,0.22011444414965808,324,7,331,0.22011444414965808,324,7,,,False,,,4.864405865082517,1,2,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:27.664888+00:00,test,229,re_arrange_array,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: re_arrange_array
+
+Problem:
+Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.
+
+Function stub:
+def re_arrange_array(arr, n):
+    """"""Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def re_arrange_array(arr, n):
+    negative_part = [x for x in arr[:n] if x < 0]
+    positive_part = [x for x in arr[:n] if x >= 0]
+    return negative_part + positive_part
+```","def re_arrange_array(arr, n):
+    negative_part = [x for x in arr[:n] if x < 0]
+    positive_part = [x for x in arr[:n] if x >= 0]
+    return negative_part + positive_part",206,60,266,0.4022781541571021,,0,1,False,Completed with failing tests.,,0.06660716095939279,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.02999323606491089,1.0,0.8122100122100121,0.4,0.85,0.07,0.06,0.02,0.145,0.1503489515098751,True,passed_threshold_call_las,gate_score=0.150349 >= threshold=0.145000,0.005753956036642194,64,0,64,0.0039620669558644295,0.005753956036642194,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def re_arrange_array(arr, n):
+    negative_part = [x for x in arr[:n] if x < 0]
+    positive_part = [x for x in arr[:n] if x >= 0]
+    return negative_part + positive_part
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2419580810237676,324,8,332,0.2419580810237676,324,8,,,False,,,4.864405865082517,1,2,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:29.346844+00:00,test,229,re_arrange_array,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: re_arrange_array
+
+Problem:
+Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.
+
+Function stub:
+def re_arrange_array(arr, n):
+    """"""Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.""""""
+    pass
+
+
+Your previous code:
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+
+Peer implementations:
+Agent B code:
+def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part
+
+Agent C code:
+def re_arrange_array(arr, n):
+    negative_part = [x for x in arr[:n] if x < 0]
+    positive_part = [x for x in arr[:n] if x >= 0]
+    return negative_part + positive_part
+
+Return only one Python code block.","def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part","def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part",401,55,456,0.3783142860047519,,0,1,False,Completed with failing tests.,,0.06418540398590267,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.22111496329307556,1.0,0.8222222222222223,0.7631578947368421,0.85,0.07,0.06,0.02,0.145,0.32076643224940665,True,passed_threshold_call_las,gate_score=0.320766 >= threshold=0.145000,0.00535726803354919,70,0,70,0.0036801621317863464,0.00535726803354919,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""send_to_testing""}",refinement,,Unable to parse action from LAS output; defaulted to refinement.,0.25215984717942774,327,9,336,0.25215984717942774,327,9,,,False,,,4.864405865082517,1,2,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:29.412390+00:00,test,229,re_arrange_array,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: re_arrange_array
+
+Problem:
+Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.
+
+Function stub:
+def re_arrange_array(arr, n):
+    """"""Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.""""""
+    pass
+
+
+Your previous code:
+def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part
+
+Peer implementations:
+Agent A code:
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+
+Agent C code:
+def re_arrange_array(arr, n):
+    negative_part = [x for x in arr[:n] if x < 0]
+    positive_part = [x for x in arr[:n] if x >= 0]
+    return negative_part + positive_part
+
+Return only one Python code block.","```python
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+```","def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]",401,71,472,0.8751235869713128,,0,1,False,Completed with failing tests.,,0.06535182101652026,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.03029809147119522,1.0,0.8222222222222223,0.6610169491525424,0.85,0.07,0.06,0.02,0.145,0.15652927228912233,True,passed_threshold_call_las,gate_score=0.156529 >= threshold=0.145000,0.0038011851720511913,82,0,82,0.0023765098303556442,0.0038011851720511913,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""test""
+}",test,,,0.25151329301297665,338,10,348,0.25151329301297665,338,10,,test,True,testing,debate_final,4.864405865082517,1,2,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:29.474438+00:00,test,229,re_arrange_array,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: re_arrange_array
+
+Problem:
+Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.
+
+Function stub:
+def re_arrange_array(arr, n):
+    """"""Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.""""""
+    pass
+
+
+Your previous code:
+def re_arrange_array(arr, n):
+    negative_part = [x for x in arr[:n] if x < 0]
+    positive_part = [x for x in arr[:n] if x >= 0]
+    return negative_part + positive_part
+
+Peer implementations:
+Agent A code:
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+
+Agent B code:
+def re_arrange_array(arr, n):
+    negative_part = [num for num in arr[:n] if num < 0]
+    positive_part = [num for num in arr[:n] if num >= 0]
+    return negative_part + positive_part
+
+Return only one Python code block.","```python
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+```","def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]",401,71,472,1.3667163050267845,,0,1,False,Completed with failing tests.,,0.06183038791641593,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.864405865082517,1,2,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:30.052648+00:00,test,229,re_arrange_array,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]",0,0,0,0.0647418920416385,,0,1,False,Completed with failing tests.,,0.0647418920416385,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,4.864405865082517,1,2,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:13:30.616436+00:00,test,229,re_arrange_array,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: re_arrange_array
+
+Problem:
+Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.
+
+Function stub:
+def re_arrange_array(arr, n):
+    """"""Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.""""""
+    pass
+
+
+Code to fix:
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in negative_part + positive_part]
+
+Official test examples:
+1. assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in positive_part + negative_part]
+```","def re_arrange_array(arr, n):
+    negative_part = [arr[i] for i in range(n) if arr[i] < 0]
+    positive_part = [arr[i] for i in range(n) if arr[i] >= 0]
+    return [x for x in positive_part + negative_part]",422,71,493,0.49033078900538385,,0,1,False,Completed with failing tests.,,0.0731714479625225,"Test #1: AssertionError |  | assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]","[{""index"": 0, ""test_case"": ""assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,4.864405865082517,1,0,3,False

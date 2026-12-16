@@ -1,0 +1,479 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:31.187340+00:00,test,438,count_bidirectional,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_bidirectional
+
+Problem:
+Write a function to count bidirectional tuple pairs.
+
+Function stub:
+def count_bidirectional(test_list):
+    """"""Write a function to count bidirectional tuple pairs.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_bidirectional(test_list):
+    count_dict = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_dict[forward] = count_dict.get(forward, 0) + 1
+        count_dict[backward] = count_dict.get(backward, 0) + 1
+    return sum(1 for key, value in count_dict.items() if value % 2 != 0)
+```","def count_bidirectional(test_list):
+    count_dict = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_dict[forward] = count_dict.get(forward, 0) + 1
+        count_dict[backward] = count_dict.get(backward, 0) + 1
+    return sum(1 for key, value in count_dict.items() if value % 2 != 0)",125,103,228,0.6565653090365231,,0,1,False,Completed with failing tests.,,0.0739250190090388,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.23480382561683655,1.0,1.0,0.6264150943396226,0.85,0.07,0.06,0.02,0.145,0.3421115536611035,True,passed_threshold_call_las,gate_score=0.342112 >= threshold=0.145000,0.005875039845705032,116,0,116,0.0040052798576653,0.005875039845705032,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_bidirectional(test_list):
+    count_dict = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_dict[forward] = count_dict.get(forward, 0) + 1
+        count_dict[backward] = count_dict.get(backward, 0) + 1
+    return sum(1 for key, value in count_dict.items() if value % 2 != 0)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23191067506559193,367,8,375,0.23191067506559193,367,8,,,False,,,6.129300224129111,1,1,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:32.641166+00:00,test,438,count_bidirectional,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_bidirectional
+
+Problem:
+Write a function to count bidirectional tuple pairs.
+
+Function stub:
+def count_bidirectional(test_list):
+    """"""Write a function to count bidirectional tuple pairs.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        if pair[0] not in count_map:
+            count_map[pair[0]] = {}
+        if pair[1] not in count_map[pair[0]]:
+            count_map[pair[0]][pair[1]] = 0
+        count_map[pair[0]][pair[1]] += 1
+        if pair[1] not in count_map:
+            count_map[pair[1]] = {}
+        if pair[0] not in count_map[pair[1]]:
+            count_map[pair[1]][pair[0]] = 0
+        count_map[pair[1]][pair[0]] += 1
+    return sum(count_map[pair[0]][pair[1]] for pair in test_list for _ in pair)
+```","def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        if pair[0] not in count_map:
+            count_map[pair[0]] = {}
+        if pair[1] not in count_map[pair[0]]:
+            count_map[pair[0]][pair[1]] = 0
+        count_map[pair[0]][pair[1]] += 1
+        if pair[1] not in count_map:
+            count_map[pair[1]] = {}
+        if pair[0] not in count_map[pair[1]]:
+            count_map[pair[1]][pair[0]] = 0
+        count_map[pair[1]][pair[0]] += 1
+    return sum(count_map[pair[0]][pair[1]] for pair in test_list for _ in pair)",125,184,309,1.1546904488932341,,0,1,False,Completed with failing tests.,,0.06093915714882314,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.01188687328249216,1.0,0.44,0.5364238410596026,0.85,0.07,0.06,0.02,0.145,0.11163231911131039,False,below_threshold_skip_las,gate_score=0.111632 < threshold=0.145000,0.005369897931814194,207,0,207,0.003650725120678544,0.005369897931814194,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.129300224129111,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:33.297744+00:00,test,438,count_bidirectional,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: count_bidirectional
+
+Problem:
+Write a function to count bidirectional tuple pairs.
+
+Function stub:
+def count_bidirectional(test_list):
+    """"""Write a function to count bidirectional tuple pairs.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+```","def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2",125,91,216,0.5878311980050057,,0,1,False,Completed with failing tests.,,0.06290595303289592,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.05294300243258476,1.0,0.5494444444444445,0.45794392523364486,0.85,0.07,0.06,0.02,0.145,0.15262154168348108,True,passed_threshold_call_las,gate_score=0.152622 >= threshold=0.145000,0.005415417021140456,100,0,100,0.0036004900466650724,0.005415417021140456,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23972348612733185,355,8,363,0.23972348612733185,355,8,,,False,,,6.129300224129111,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:35.480633+00:00,test,438,count_bidirectional,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_bidirectional
+
+Problem:
+Write a function to count bidirectional tuple pairs.
+
+Function stub:
+def count_bidirectional(test_list):
+    """"""Write a function to count bidirectional tuple pairs.""""""
+    pass
+
+
+Your previous code:
+def count_bidirectional(test_list):
+    count_dict = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_dict[forward] = count_dict.get(forward, 0) + 1
+        count_dict[backward] = count_dict.get(backward, 0) + 1
+    return sum(1 for key, value in count_dict.items() if value % 2 != 0)
+
+Peer implementations:
+Agent B code:
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        if pair[0] not in count_map:
+            count_map[pair[0]] = {}
+        if pair[1] not in count_map[pair[0]]:
+            count_map[pair[0]][pair[1]] = 0
+        count_map[pair[0]][pair[1]] += 1
+        if pair[1] not in count_map:
+            count_map[pair[1]] = {}
+        if pair[0] not in count_map[pair[1]]:
+            count_map[pair[1]][pair[0]] = 0
+        count_map[pair[1]][pair[0]] += 1
+    return sum(count_map[pair[0]][pair[1]] for pair in test_list for _ in pair)
+
+Agent C code:
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+
+Return only one Python code block.","```python
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+```","def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2",507,91,598,0.6130404239520431,,0,1,False,Completed with failing tests.,,0.07352833193726838,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.05294300243258476,1.0,0.9666666666666667,0.6240601503759399,0.85,0.07,0.06,0.02,0.145,0.1851494217418825,True,passed_threshold_call_las,gate_score=0.185149 >= threshold=0.145000,0.006159869953989983,100,0,100,0.004285211907699704,0.006159869953989983,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.22879548696801066,358,7,365,0.22879548696801066,358,7,,test,True,testing,debate_final,6.129300224129111,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:35.539848+00:00,test,438,count_bidirectional,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_bidirectional
+
+Problem:
+Write a function to count bidirectional tuple pairs.
+
+Function stub:
+def count_bidirectional(test_list):
+    """"""Write a function to count bidirectional tuple pairs.""""""
+    pass
+
+
+Your previous code:
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        if pair[0] not in count_map:
+            count_map[pair[0]] = {}
+        if pair[1] not in count_map[pair[0]]:
+            count_map[pair[0]][pair[1]] = 0
+        count_map[pair[0]][pair[1]] += 1
+        if pair[1] not in count_map:
+            count_map[pair[1]] = {}
+        if pair[0] not in count_map[pair[1]]:
+            count_map[pair[1]][pair[0]] = 0
+        count_map[pair[1]][pair[0]] += 1
+    return sum(count_map[pair[0]][pair[1]] for pair in test_list for _ in pair)
+
+Peer implementations:
+Agent A code:
+def count_bidirectional(test_list):
+    count_dict = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_dict[forward] = count_dict.get(forward, 0) + 1
+        count_dict[backward] = count_dict.get(backward, 0) + 1
+    return sum(1 for key, value in count_dict.items() if value % 2 != 0)
+
+Agent C code:
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+
+Return only one Python code block.","```python
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(value // 2 for value in count_map.values())
+```","def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(value // 2 for value in count_map.values())",507,94,601,1.242745878873393,,0,1,False,Completed with failing tests.,,0.058915494941174984,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.129300224129111,1,2,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:35.602682+00:00,test,438,count_bidirectional,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: count_bidirectional
+
+Problem:
+Write a function to count bidirectional tuple pairs.
+
+Function stub:
+def count_bidirectional(test_list):
+    """"""Write a function to count bidirectional tuple pairs.""""""
+    pass
+
+
+Your previous code:
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+
+Peer implementations:
+Agent A code:
+def count_bidirectional(test_list):
+    count_dict = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_dict[forward] = count_dict.get(forward, 0) + 1
+        count_dict[backward] = count_dict.get(backward, 0) + 1
+    return sum(1 for key, value in count_dict.items() if value % 2 != 0)
+
+Agent B code:
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        if pair[0] not in count_map:
+            count_map[pair[0]] = {}
+        if pair[1] not in count_map[pair[0]]:
+            count_map[pair[0]][pair[1]] = 0
+        count_map[pair[0]][pair[1]] += 1
+        if pair[1] not in count_map:
+            count_map[pair[1]] = {}
+        if pair[0] not in count_map[pair[1]]:
+            count_map[pair[1]][pair[0]] = 0
+        count_map[pair[1]][pair[0]] += 1
+    return sum(count_map[pair[0]][pair[1]] for pair in test_list for _ in pair)
+
+Return only one Python code block.","```python
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+```","def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2",507,91,598,1.861037532100454,,0,1,False,Completed with failing tests.,,0.06258444814011455,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.129300224129111,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:35.904617+00:00,test,438,count_bidirectional,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2",0,0,0,0.06640462996438146,,0,1,False,Completed with failing tests.,,0.06640462996438146,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,6.129300224129111,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:36.585356+00:00,test,438,count_bidirectional,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: count_bidirectional
+
+Problem:
+Write a function to count bidirectional tuple pairs.
+
+Function stub:
+def count_bidirectional(test_list):
+    """"""Write a function to count bidirectional tuple pairs.""""""
+    pass
+
+
+Code to fix:
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+
+Official test examples:
+1. assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2
+```","def count_bidirectional(test_list):
+    count_map = {}
+    for pair in test_list:
+        forward = tuple(sorted(pair))
+        backward = tuple(reversed(forward))
+        count_map[forward] = count_map.get(forward, 0) + 1
+        count_map[backward] = count_map.get(backward, 0) + 1
+    return sum(count_map.values()) // 2",343,91,434,0.6165318700950593,,0,1,False,Completed with failing tests.,,0.06392932613380253,"Test #1: AssertionError |  | assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3","[{""index"": 0, ""test_case"": ""assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,6.129300224129111,1,0,3,False

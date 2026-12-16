@@ -1,0 +1,592 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:43.182434+00:00,train,906,extract_date,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+```","import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None",136,94,230,0.5917084529064596,,0,3,False,Completed with failing tests.,,0.049988612066954374,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.536658763885498,1.0,1.0,0.6317567567567568,0.85,0.07,0.06,0.02,2.0,0.5987950844378086,False,below_threshold_skip_las,gate_score=0.598795 < threshold=2.000000,0.005594199988991022,109,0,109,0.0037326309829950333,0.005594199988991022,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:43.810107+00:00,train,906,extract_date,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+```","import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",136,91,227,0.575518038822338,,0,3,False,Completed with failing tests.,,0.04619358689524233,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5256034135818481,1.0,0.9545454545454546,0.6114864864864865,0.85,0.07,0.06,0.02,2.0,0.5858108130924825,False,below_threshold_skip_las,gate_score=0.585811 < threshold=2.000000,0.00510309892706573,100,0,100,0.0034417319111526012,0.00510309892706573,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:44.428172+00:00,train,906,extract_date,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def extract_date(url):
+    match = re.search(r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})', url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+```","import re
+
+def extract_date(url):
+    match = re.search(r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})', url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None",136,89,225,0.5662176890764385,,0,3,False,Completed with failing tests.,,0.046261309180408716,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5376767516136169,1.0,0.9393939393939394,0.6216216216216216,0.85,0.07,0.06,0.02,2.0,0.5952152470615825,False,below_threshold_skip_las,gate_score=0.595215 < threshold=2.000000,0.005518294870853424,106,0,106,0.003685008967295289,0.005518294870853424,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:46.293217+00:00,train,906,extract_date,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+
+Peer implementations:
+Agent B code:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Agent C code:
+import re
+
+def extract_date(url):
+    match = re.search(r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})', url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+
+Return only one Python code block.","import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None","import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",414,89,503,0.5904162640217692,,0,3,False,Completed with failing tests.,,0.04574274690821767,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5393311977386475,1.0,0.9710144927536232,0.6296296296296297,0.85,0.07,0.06,0.02,2.0,0.5989951251631965,False,below_threshold_skip_las,gate_score=0.598995 < threshold=2.000000,0.005244972882792354,105,0,105,0.003516264958307147,0.005244972882792354,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:46.336442+00:00,train,906,extract_date,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Peer implementations:
+Agent A code:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+
+Agent C code:
+import re
+
+def extract_date(url):
+    match = re.search(r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})', url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+
+Return only one Python code block.","import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None","import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None",414,89,503,1.18002053280361,,0,3,False,Completed with failing tests.,,0.04289150610566139,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.536658763885498,1.0,0.9710144927536232,0.6094276094276094,0.85,0.07,0.06,0.02,2.0,0.5963195159839793,False,below_threshold_skip_las,gate_score=0.596320 < threshold=2.000000,0.002777569927275181,109,0,109,0.001583659090101719,0.002777569927275181,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:46.381021+00:00,train,906,extract_date,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def extract_date(url):
+    match = re.search(r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})', url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+
+Peer implementations:
+Agent A code:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+
+Agent B code:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Return only one Python code block.","```python
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+```","import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",414,94,508,1.8102583119180053,,0,3,False,Completed with failing tests.,,0.04425216815434396,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5385639071464539,1.0,0.9710144927536232,0.6195286195286195,0.85,0.07,0.06,0.02,2.0,0.5981409079578117,False,below_threshold_skip_las,gate_score=0.598141 < threshold=2.000000,0.0029094088822603226,105,0,105,0.0017018269281834364,0.0029094088822603226,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:46.564597+00:00,train,906,extract_date,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Candidate B:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = match.groups()
+        return {'year': int(year), 'month': int(month), 'day': int(day)}
+    else:
+        return None
+
+Candidate C:
+import re
+
+def extract_date(url):
+    pattern = r'(\d{4})[/-](\d{1,2})[/-](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""consistent use of int() for conversion""}","import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",408,20,428,0.17224412504583597,,0,3,False,Completed with failing tests.,,0.04574274690821767,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,consistent use of int() for conversion,0.5393311977386475,1.0,1.0,0.6216216216216216,0.85,0.07,0.06,0.02,2.0,0.6008639505102827,False,below_threshold_skip_las,gate_score=0.600864 < threshold=2.000000,0.003369332989677787,105,0,105,0.0019697819370776415,0.003369332989677787,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:47.226133+00:00,train,906,extract_date,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Selected code:
+import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Return only one Python code block.","```python
+import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+```","import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",223,94,317,0.6079291240312159,,0,3,False,Completed with failing tests.,,0.05008024116978049,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5393311977386475,1.0,1.0,0.6148648648648649,0.85,0.07,0.06,0.02,2.0,0.6007288153751477,False,below_threshold_skip_las,gate_score=0.600729 < threshold=2.000000,0.0054358302149921656,105,0,105,0.0036106170155107975,0.0054358302149921656,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:47.884304+00:00,train,906,extract_date,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Current code:
+import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Return only one Python code block.","```python
+import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+```","import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",231,94,325,0.6071135138627142,,0,3,False,Completed with failing tests.,,0.045332618057727814,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5393311977386475,1.0,1.0,0.5945945945945946,0.85,0.07,0.06,0.02,2.0,0.6003234099697422,False,below_threshold_skip_las,gate_score=0.600323 < threshold=2.000000,0.005435069091618061,105,0,105,0.0036685948725789785,0.005435069091618061,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:47.932934+00:00,train,906,extract_date,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",0,0,0,0.042781139025464654,,0,3,False,Completed with failing tests.,,0.042781139025464654,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,6.0767413610592484,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:57:48.616686+00:00,train,906,extract_date,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: extract_date
+
+Problem:
+Write a function to extract year, month and date from a url by using regex.
+
+Function stub:
+def extract_date(url):
+    """"""Write a function to extract year, month and date from a url by using regex.""""""
+    pass
+
+
+Code to fix:
+import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+
+Official test examples:
+1. assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+2. assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+3. assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None
+```","import re
+
+
+def extract_date(url):
+    pattern = r'(\d{4})[-/](\d{1,2})[-/](\d{1,2})'
+    match = re.search(pattern, url)
+    if match:
+        year, month, day = map(int, match.groups())
+        return {'year': year, 'month': month, 'day': day}
+    else:
+        return None",561,94,655,0.6403431741055101,,0,3,False,Completed with failing tests.,,0.04315817798487842,"Test #1: AssertionError |  | assert extract_date(""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/"") == [('2016', '09', '02')]
+Test #2: AssertionError |  | assert extract_date(""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/"") == [('2020', '11', '03')]
+Test #3: AssertionError |  | assert extract_date(""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms"") == [('2020', '12', '29')]","[{""index"": 0, ""test_case"": ""assert extract_date(\""https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"") == [('2016', '09', '02')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert extract_date(\""https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"") == [('2020', '11', '03')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert extract_date(\""https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"") == [('2020', '12', '29')]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,6.0767413610592484,3,0,3,False

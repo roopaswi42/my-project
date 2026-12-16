@@ -1,0 +1,372 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:16.934352+00:00,train,663,find_max_val,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+```","def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y",146,47,193,0.31700470205396414,,3,3,True,All tests passed.,,0.04581611999310553,All tests passed.,[],,,0.6466015577316284,1.0,1.0,0.4,0.85,0.07,0.06,0.02,2.0,0.6876113240718842,False,below_threshold_skip_las,gate_score=0.687611 < threshold=2.000000,0.005291170906275511,47,0,47,0.0034459978342056274,0.005291170906275511,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:17.359763+00:00,train,663,find_max_val,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    max_val = n - (x - y)
+    return max_val if max_val >= 0 else -1
+```","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    max_val = n - (x - y)
+    return max_val if max_val >= 0 else -1",146,59,205,0.3772703481372446,,0,3,False,Completed with failing tests.,,0.04255007207393646,"Test #1: AssertionError |  | assert find_max_val(15, 10, 5) == 15
+Test #2: AssertionError |  | assert find_max_val(187, 10, 5) == 185
+Test #3: AssertionError |  | assert find_max_val(16, 11, 1) == 12","[{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5852937698364258,1.0,0.6923076923076923,0.425,0.85,0.07,0.06,0.02,2.0,0.6144612428225003,False,below_threshold_skip_las,gate_score=0.614461 < threshold=2.000000,0.005161585984751582,58,0,58,0.003330664010718465,0.005161585984751582,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:17.716224+00:00,train,663,find_max_val,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+```","def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y",146,47,193,0.3059198618866503,,3,3,True,All tests passed.,,0.04503775597549975,All tests passed.,[],,,0.6466015577316284,1.0,0.7948717948717948,0.45,0.85,0.07,0.06,0.02,2.0,0.6742523497129099,False,below_threshold_skip_las,gate_score=0.674252 < threshold=2.000000,0.005226963898167014,47,0,47,0.003423473797738552,0.005226963898167014,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:18.756335+00:00,train,663,find_max_val,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Your previous code:
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+
+Peer implementations:
+Agent B code:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    max_val = n - (x - y)
+    return max_val if max_val >= 0 else -1
+
+Agent C code:
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+
+Return only one Python code block.","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y) if (n - y) >= 0 else -1","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y) if (n - y) >= 0 else -1",303,51,354,0.3493316450621933,,0,3,False,Completed with failing tests.,,0.043246123008430004,"Test #1: AssertionError |  | assert find_max_val(15, 10, 5) == 15
+Test #2: AssertionError |  | assert find_max_val(187, 10, 5) == 185
+Test #3: AssertionError |  | assert find_max_val(16, 11, 1) == 12","[{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.623510479927063,1.0,0.8227272727272728,0.4146341463414634,0.85,0.07,0.06,0.02,2.0,0.6558674999557419,False,below_threshold_skip_las,gate_score=0.655867 < threshold=2.000000,0.004708952968940139,53,0,53,0.0030515629332512617,0.004708952968940139,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:18.795035+00:00,train,663,find_max_val,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Your previous code:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    max_val = n - (x - y)
+    return max_val if max_val >= 0 else -1
+
+Peer implementations:
+Agent A code:
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+
+Agent C code:
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+```","def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y",303,47,350,0.6705111349001527,,3,3,True,All tests passed.,,0.03842734405770898,All tests passed.,[],,,0.6466015577316284,1.0,0.8227272727272728,0.4146341463414634,0.85,0.07,0.06,0.02,2.0,0.6754949160896226,False,below_threshold_skip_las,gate_score=0.675495 < threshold=2.000000,0.002578248968347907,47,0,47,0.0014264110941439867,0.002578248968347907,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:18.831499+00:00,train,663,find_max_val,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Your previous code:
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+
+Peer implementations:
+Agent A code:
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+
+Agent B code:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    max_val = n - (x - y)
+    return max_val if max_val >= 0 else -1
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return (n // x) * x + y
+```","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return (n // x) * x + y",303,46,349,0.9884641980752349,,3,3,True,All tests passed.,,0.03626021486707032,All tests passed.,[],,,0.6426737904548645,1.0,0.8227272727272728,0.4634146341463415,0.85,0.07,0.06,0.02,2.0,0.6731319236604707,False,below_threshold_skip_las,gate_score=0.673132 < threshold=2.000000,0.00259654619731009,44,0,44,0.0014256900176405907,0.00259654619731009,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:19.049605+00:00,train,663,find_max_val,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y) if (n - y) >= 0 else -1
+
+Candidate B:
+def find_max_val(n, x, y):
+    if y >= x or (n < x and n != y):
+        return -1
+    return (n // x) * x + y
+
+Candidate C:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return (n // x) * x + y
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A handles edge cases correctly and provides the right solution with minimal complexity.""}","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y) if (n - y) >= 0 else -1",285,28,313,0.2079180460423231,,0,3,False,Completed with failing tests.,,0.043246123008430004,"Test #1: AssertionError |  | assert find_max_val(15, 10, 5) == 15
+Test #2: AssertionError |  | assert find_max_val(187, 10, 5) == 185
+Test #3: AssertionError |  | assert find_max_val(16, 11, 1) == 12","[{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,Candidate A handles edge cases correctly and provides the right solution with minimal complexity.,0.623510479927063,1.0,1.0,0.4,0.85,0.07,0.06,0.02,2.0,0.6679839079380037,False,below_threshold_skip_las,gate_score=0.667984 < threshold=2.000000,0.003728624200448394,53,0,53,0.002156351925805211,0.003728624200448394,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:19.389193+00:00,train,663,find_max_val,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Selected code:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y) if (n - y) >= 0 else -1
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y)
+```","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y)",195,43,238,0.2888489419128746,,0,3,False,Completed with failing tests.,,0.046785821905359626,"Test #1: AssertionError |  | assert find_max_val(15, 10, 5) == 15
+Test #2: AssertionError |  | assert find_max_val(187, 10, 5) == 185
+Test #3: AssertionError |  | assert find_max_val(16, 11, 1) == 12","[{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6522018909454346,1.0,1.0,0.4,0.85,0.07,0.06,0.02,2.0,0.6923716073036195,False,below_threshold_skip_las,gate_score=0.692372 < threshold=2.000000,0.005071309860795736,41,0,41,0.0032757611479610205,0.005071309860795736,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:19.725165+00:00,train,663,find_max_val,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Current code:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y)
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y)
+```","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y)",190,43,233,0.28358551301062107,,0,3,False,Completed with failing tests.,,0.04695864301174879,"Test #1: AssertionError |  | assert find_max_val(15, 10, 5) == 15
+Test #2: AssertionError |  | assert find_max_val(187, 10, 5) == 185
+Test #3: AssertionError |  | assert find_max_val(16, 11, 1) == 12","[{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6522018909454346,1.0,1.0,0.4,0.85,0.07,0.06,0.02,2.0,0.6923716073036195,False,below_threshold_skip_las,gate_score=0.692372 < threshold=2.000000,0.004979901947081089,41,0,41,0.0031655151396989822,0.004979901947081089,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.569337801076472,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:19.769253+00:00,train,663,find_max_val,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y)",0,0,0,0.038866416085511446,,0,3,False,Completed with failing tests.,,0.038866416085511446,"Test #1: AssertionError |  | assert find_max_val(15, 10, 5) == 15
+Test #2: AssertionError |  | assert find_max_val(187, 10, 5) == 185
+Test #3: AssertionError |  | assert find_max_val(16, 11, 1) == 12","[{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,3.569337801076472,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:20.140129+00:00,train,663,find_max_val,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: find_max_val
+
+Problem:
+Write a function to find the largest possible value of k such that k modulo x is y.
+
+Function stub:
+def find_max_val(n, x, y):
+    """"""Write a function to find the largest possible value of k such that k modulo x is y.""""""
+    pass
+
+
+Code to fix:
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y)
+
+Official test examples:
+1. assert find_max_val(15, 10, 5) == 15
+2. assert find_max_val(187, 10, 5) == 185
+3. assert find_max_val(16, 11, 1) == 12
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y) % x
+```","def find_max_val(n, x, y):
+    if y >= x or (n - y) < x:
+        return -1
+    return n - (x - y) % x",353,46,399,0.328253730898723,,0,3,False,Completed with failing tests.,,0.042410071939229965,"Test #1: AssertionError |  | assert find_max_val(15, 10, 5) == 15
+Test #2: AssertionError |  | assert find_max_val(187, 10, 5) == 185
+Test #3: AssertionError |  | assert find_max_val(16, 11, 1) == 12","[{""index"": 0, ""test_case"": ""assert find_max_val(15, 10, 5) == 15"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_max_val(187, 10, 5) == 185"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_max_val(16, 11, 1) == 12"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,3.569337801076472,3,0,3,False

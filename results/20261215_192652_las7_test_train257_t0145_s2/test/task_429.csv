@@ -1,0 +1,336 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:08.273432+00:00,test,429,and_tuples,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: and_tuples
+
+Problem:
+Write a function to extract the elementwise and tuples from the given two tuples.
+
+Function stub:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    pass
+
+
+Return only one Python code block.","def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res","def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res",142,58,200,0.3843635939992964,,0,1,False,Completed with failing tests.,,0.06773737818002701,"Test #1: AssertionError |  | assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)","[{""index"": 0, ""test_case"": ""assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.8524768948554993,1.0,1.0,0.626984126984127,0.85,0.07,0.06,0.02,0.145,0.8671450431668569,True,passed_threshold_call_las,gate_score=0.867145 >= threshold=0.145000,0.0052083940245211124,75,0,75,0.003560879034921527,0.0052083940245211124,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""send_to_refinement""}",refinement,,,0.26340851187705994,327,10,337,0.26340851187705994,327,10,,,False,,,3.5966901360079646,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:08.898295+00:00,test,429,and_tuples,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: and_tuples
+
+Problem:
+Write a function to extract the elementwise and tuples from the given two tuples.
+
+Function stub:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res
+```","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res",142,45,187,0.29545180406421423,,1,1,True,All tests passed.,,0.06038526212796569,All tests passed.,[],,,0.012533065862953663,1.0,0.5217391304347826,0.5390070921985816,0.85,0.07,0.06,0.02,0.145,0.11795498695791704,False,below_threshold_skip_las,gate_score=0.117955 < threshold=0.145000,0.005139570916071534,51,0,51,0.0033558611758053303,0.005139570916071534,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.5966901360079646,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:09.259380+00:00,test,429,and_tuples,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: and_tuples
+
+Problem:
+Write a function to extract the elementwise and tuples from the given two tuples.
+
+Function stub:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+```","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res",142,45,187,0.2948889760300517,,0,1,False,Completed with failing tests.,,0.060698142973706126,"Test #1: AssertionError |  | assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)","[{""index"": 0, ""test_case"": ""assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.011731778271496296,1.0,0.6700111482720178,0.46464646464646464,0.85,0.07,0.06,0.02,0.145,0.1261657212027424,False,below_threshold_skip_las,gate_score=0.126166 < threshold=0.145000,0.00566205894574523,51,0,51,0.003769834991544485,0.00566205894574523,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.5966901360079646,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:10.153470+00:00,test,429,and_tuples,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: and_tuples
+
+Problem:
+Write a function to extract the elementwise and tuples from the given two tuples.
+
+Function stub:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    pass
+
+
+Your previous code:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Peer implementations:
+Agent B code:
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Agent C code:
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Return only one Python code block.","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res",299,40,339,0.27129451488144696,,1,1,True,All tests passed.,,0.05932119698263705,All tests passed.,[],,,0.012533065862953663,1.0,0.9487179487179488,0.6245059288537549,0.85,0.07,0.06,0.02,0.145,0.14955348097084215,True,passed_threshold_call_las,gate_score=0.149553 >= threshold=0.145000,0.004993590991944075,51,0,51,0.0033964018803089857,0.004993590991944075,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23008675314486027,312,8,320,0.23008675314486027,312,8,,,False,,,3.5966901360079646,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:10.213221+00:00,test,429,and_tuples,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: and_tuples
+
+Problem:
+Write a function to extract the elementwise and tuples from the given two tuples.
+
+Function stub:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    pass
+
+
+Your previous code:
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Peer implementations:
+Agent A code:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Agent C code:
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Return only one Python code block.","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res",299,40,339,0.8263339300174266,,0,1,False,Completed with failing tests.,,0.05944646615535021,"Test #1: AssertionError |  | assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)","[{""index"": 0, ""test_case"": ""assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.011731778271496296,1.0,0.9487179487179488,0.5422535211267606,0.85,0.07,0.06,0.02,0.145,0.14722733836356347,True,passed_threshold_call_las,gate_score=0.147227 >= threshold=0.145000,0.0035550110042095184,51,0,51,0.0022410589735955,0.0035550110042095184,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2300828171428293,312,8,320,0.2300828171428293,312,8,,,False,,,3.5966901360079646,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:10.268481+00:00,test,429,and_tuples,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: and_tuples
+
+Problem:
+Write a function to extract the elementwise and tuples from the given two tuples.
+
+Function stub:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    pass
+
+
+Your previous code:
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Peer implementations:
+Agent A code:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Agent B code:
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a & b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Return only one Python code block.","```python
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+```","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res",299,45,344,0.5596259320154786,,0,1,False,Completed with failing tests.,,0.0550163050647825,"Test #1: AssertionError |  | assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)","[{""index"": 0, ""test_case"": ""assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.011731778271496296,1.0,0.9487179487179488,0.46,0.85,0.07,0.06,0.02,0.145,0.14558226794102824,True,passed_threshold_call_las,gate_score=0.145582 >= threshold=0.145000,0.0035929479636251926,51,0,51,0.0023173850495368242,0.0035929479636251926,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 6
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.2172372059430927,312,7,319,0.2172372059430927,312,7,,test,True,testing,debate_final,3.5966901360079646,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:11.032676+00:00,test,429,and_tuples,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res",0,0,0,0.0740428869612515,,0,1,False,Completed with failing tests.,,0.0740428869612515,"Test #1: AssertionError |  | assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)","[{""index"": 0, ""test_case"": ""assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,3.5966901360079646,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:40:11.417328+00:00,test,429,and_tuples,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: and_tuples
+
+Problem:
+Write a function to extract the elementwise and tuples from the given two tuples.
+
+Function stub:
+def and_tuples(test_tup1, test_tup2):
+    """"""Write a function to extract the elementwise and tuples from the given two tuples.""""""
+    pass
+
+
+Code to fix:
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+
+Official test examples:
+1. assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res
+```","def and_tuples(test_tup1, test_tup2):
+    res = tuple(a and b for a, b in zip(test_tup1, test_tup2))
+    return res",310,45,355,0.30929098394699395,,0,1,False,Completed with failing tests.,,0.07509002694860101,"Test #1: AssertionError |  | assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)","[{""index"": 0, ""test_case"": ""assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,3.5966901360079646,1,0,3,False

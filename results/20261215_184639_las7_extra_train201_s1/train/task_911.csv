@@ -1,0 +1,883 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:14.535039+00:00,train,911,maximum_product,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max1 * max2 * max3 or -min1 * -min2 * max_heap[0]
+```","import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max1 * max2 * max3 or -min1 * -min2 * max_heap[0]",144,139,283,0.8832289718557149,,0,3,False,Completed with failing tests.,,0.049859958002343774,"Test #1: TypeError | 'NoneType' object is not subscriptable | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: TypeError | 'NoneType' object is not subscriptable | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: TypeError | 'NoneType' object is not subscriptable | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""TypeError"", ""error_message"": ""'NoneType' object is not subscriptable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 9, in maximum_product\nTypeError: 'NoneType' object is not subscriptable\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""TypeError"", ""error_message"": ""'NoneType' object is not subscriptable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 9, in maximum_product\nTypeError: 'NoneType' object is not subscriptable\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""TypeError"", ""error_message"": ""'NoneType' object is not subscriptable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 9, in maximum_product\nTypeError: 'NoneType' object is not subscriptable\n""}]",,,0.35385221242904663,1.0,1.0,0.6217105263157895,0.85,0.07,0.06,0.02,2.0,0.4432085910910054,False,below_threshold_skip_las,gate_score=0.443209 < threshold=2.000000,0.005570674082264304,167,0,167,0.0035853690933436155,0.005570674082264304,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:15.561960+00:00,train,911,maximum_product,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+```","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)",144,155,299,0.9725068861152977,,0,3,False,Completed with failing tests.,,0.04845083295367658,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: AssertionError |  | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3470158874988556,1.0,0.38235294117647056,0.6052631578947368,0.85,0.07,0.06,0.02,2.0,0.39383347341427494,False,below_threshold_skip_las,gate_score=0.393833 < threshold=2.000000,0.00548860989511013,174,0,174,0.003712089965119958,0.00548860989511013,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:16.282029+00:00,train,911,maximum_product,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums)
+    largest = heapq._heappop_max(max_heap)
+    second_largest = heapq._heappop_max(max_heap)
+    third_largest = heapq._heappop_max(max_heap)
+    
+    smallest = heapq.nsmallest(3, nums)
+    
+    return max(largest * second_largest * third_largest, smallest[0] * smallest[1] * largest)
+```","import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums)
+    largest = heapq._heappop_max(max_heap)
+    second_largest = heapq._heappop_max(max_heap)
+    third_largest = heapq._heappop_max(max_heap)
+    
+    smallest = heapq.nsmallest(3, nums)
+    
+    return max(largest * second_largest * third_largest, smallest[0] * smallest[1] * largest)",144,104,248,0.665919610997662,,0,3,False,Completed with failing tests.,,0.04817617801018059,"Test #1: TypeError | _heappop_max() argument must be list, not None | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: TypeError | _heappop_max() argument must be list, not None | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: TypeError | _heappop_max() argument must be list, not None | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""TypeError"", ""error_message"": ""_heappop_max() argument must be list, not None"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in maximum_product\nTypeError: _heappop_max() argument must be list, not None\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""TypeError"", ""error_message"": ""_heappop_max() argument must be list, not None"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in maximum_product\nTypeError: _heappop_max() argument must be list, not None\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""TypeError"", ""error_message"": ""_heappop_max() argument must be list, not None"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 5, in maximum_product\nTypeError: _heappop_max() argument must be list, not None\n""}]",,,0.4009663462638855,1.0,0.33957219251336895,0.6151315789473685,0.85,0.07,0.06,0.02,2.0,0.4368940793791858,False,below_threshold_skip_las,gate_score=0.436894 < threshold=2.000000,0.00517884292639792,119,0,119,0.0034774059895426035,0.00517884292639792,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:19.419125+00:00,train,911,maximum_product,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Your previous code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max1 * max2 * max3 or -min1 * -min2 * max_heap[0]
+
+Peer implementations:
+Agent B code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Agent C code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums)
+    largest = heapq._heappop_max(max_heap)
+    second_largest = heapq._heappop_max(max_heap)
+    third_largest = heapq._heappop_max(max_heap)
+    
+    smallest = heapq.nsmallest(3, nums)
+    
+    return max(largest * second_largest * third_largest, smallest[0] * smallest[1] * largest)
+
+Return only one Python code block.","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)",546,151,697,1.0009565150830895,,0,3,False,Completed with failing tests.,,0.04977399786002934,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: AssertionError |  | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3470158874988556,1.0,0.5594405594405595,0.6196721311475409,0.85,0.07,0.06,0.02,2.0,0.40651778615781725,False,below_threshold_skip_las,gate_score=0.406518 < threshold=2.000000,0.005185133079066873,174,0,174,0.003467941889539361,0.005185133079066873,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:19.461013+00:00,train,911,maximum_product,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Your previous code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Peer implementations:
+Agent A code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max1 * max2 * max3 or -min1 * -min2 * max_heap[0]
+
+Agent C code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums)
+    largest = heapq._heappop_max(max_heap)
+    second_largest = heapq._heappop_max(max_heap)
+    third_largest = heapq._heappop_max(max_heap)
+    
+    smallest = heapq.nsmallest(3, nums)
+    
+    return max(largest * second_largest * third_largest, smallest[0] * smallest[1] * largest)
+
+Return only one Python code block.","import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max(max1 * max2 * max3, min1 * min2 * -max_heap[0])","import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max(max1 * max2 * max3, min1 * min2 * -max_heap[0])",546,135,681,1.9081171799916774,,0,3,False,Completed with failing tests.,,0.041557483142241836,"Test #1: TypeError | 'NoneType' object is not subscriptable | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: TypeError | 'NoneType' object is not subscriptable | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: TypeError | 'NoneType' object is not subscriptable | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""TypeError"", ""error_message"": ""'NoneType' object is not subscriptable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 9, in maximum_product\nTypeError: 'NoneType' object is not subscriptable\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""TypeError"", ""error_message"": ""'NoneType' object is not subscriptable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 9, in maximum_product\nTypeError: 'NoneType' object is not subscriptable\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""TypeError"", ""error_message"": ""'NoneType' object is not subscriptable"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 9, in maximum_product\nTypeError: 'NoneType' object is not subscriptable\n""}]",,,0.3603534698486328,1.0,0.5594405594405595,0.6032786885245902,0.85,0.07,0.06,0.02,2.0,0.4175268623026689,False,below_threshold_skip_las,gate_score=0.417527 < threshold=2.000000,0.0029613978695124388,169,0,169,0.0017315719742327929,0.0029613978695124388,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:19.505247+00:00,train,911,maximum_product,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Your previous code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums)
+    largest = heapq._heappop_max(max_heap)
+    second_largest = heapq._heappop_max(max_heap)
+    third_largest = heapq._heappop_max(max_heap)
+    
+    smallest = heapq.nsmallest(3, nums)
+    
+    return max(largest * second_largest * third_largest, smallest[0] * smallest[1] * largest)
+
+Peer implementations:
+Agent A code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max1 * max2 * max3 or -min1 * -min2 * max_heap[0]
+
+Agent B code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Return only one Python code block.","```python
+import heapq
+
+def maximum_product(nums):
+    max_heap = [-x for x in nums[:3]]
+    min_heap = nums[:3]
+    
+    heapq.heapify(max_heap)
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > -max_heap[0]:
+            heapq.heappushpop(max_heap, -num)
+        if num < min_heap[0]:
+            heapq.heappushpop(min_heap, num)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+```","import heapq
+
+def maximum_product(nums):
+    max_heap = [-x for x in nums[:3]]
+    min_heap = nums[:3]
+    
+    heapq.heapify(max_heap)
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > -max_heap[0]:
+            heapq.heappushpop(max_heap, -num)
+        if num < min_heap[0]:
+            heapq.heappushpop(min_heap, num)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)",546,178,724,3.077800275059417,,1,3,False,Completed with failing tests.,,0.0438835418317467,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33427494764328003,1.0,0.5594405594405595,0.6131147540983607,0.85,0.07,0.06,0.02,2.0,0.3955568397395944,False,below_threshold_skip_las,gate_score=0.395557 < threshold=2.000000,0.003391606966033578,208,0,208,0.002036893041804433,0.003391606966033578,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:19.845522+00:00,train,911,maximum_product,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Candidate B:
+import heapq
+
+def maximum_product(nums):
+    max_heap = heapq._heapify_max(nums[:3])
+    min_heap = nums[:2]
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > max_heap[0]:
+            heapq._heapreplace_max(max_heap, num)
+        if -min_heap[0] < num:
+            heapq.heapreplace(min_heap, -num)
+    
+    max1, max2, max3 = max_heap
+    min1, min2 = min_heap
+    return max(max1 * max2 * max3, min1 * min2 * -max_heap[0])
+
+Candidate C:
+import heapq
+
+def maximum_product(nums):
+    max_heap = [-x for x in nums[:3]]
+    min_heap = nums[:3]
+    
+    heapq.heapify(max_heap)
+    heapq.heapify(min_heap)
+    
+    for num in nums[3:]:
+        if num > -max_heap[0]:
+            heapq.heappushpop(max_heap, -num)
+        if num < min_heap[0]:
+            heapq.heappushpop(min_heap, num)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A correctly uses heap queues to maintain the three largest and two smallest numbers, ensuring the maximum product is calculated accurately and efficiently.""}","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)",606,39,645,0.32832736195996404,,0,3,False,Completed with failing tests.,,0.04977399786002934,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: AssertionError |  | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Candidate A correctly uses heap queues to maintain the three largest and two smallest numbers, ensuring the maximum product is calculated accurately and efficiently.",0.3470158874988556,1.0,1.0,0.6118421052631579,0.85,0.07,0.06,0.02,2.0,0.4372003464792904,False,below_threshold_skip_las,gate_score=0.437200 < threshold=2.000000,0.0040568201802670956,174,0,174,0.0025032060220837593,0.0040568201802670956,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:20.896835+00:00,train,911,maximum_product,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Selected code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Return only one Python code block.","```python
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+```","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)",292,155,447,0.9968316729646176,,0,3,False,Completed with failing tests.,,0.050202184822410345,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: AssertionError |  | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3470158874988556,1.0,1.0,0.6052631578947368,0.85,0.07,0.06,0.02,2.0,0.437068767531922,False,below_threshold_skip_las,gate_score=0.437069 < threshold=2.000000,0.006256559165194631,174,0,174,0.0040624490939080715,0.006256559165194631,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:21.949695+00:00,train,911,maximum_product,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Current code:
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Return only one Python code block.","```python
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+```","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)",300,155,455,0.9956881580874324,,0,3,False,Completed with failing tests.,,0.05057022999972105,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: AssertionError |  | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3470158874988556,1.0,1.0,0.5855263157894737,0.85,0.07,0.06,0.02,2.0,0.4366740306898167,False,below_threshold_skip_las,gate_score=0.436674 < threshold=2.000000,0.006208155071362853,174,0,174,0.004095528973266482,0.006208155071362853,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:22.000739+00:00,train,911,maximum_product,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)",0,0,0,0.044486080994829535,,0,3,False,Completed with failing tests.,,0.044486080994829535,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: AssertionError |  | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,9.518476268975064,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:58:23.119489+00:00,train,911,maximum_product,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: maximum_product
+
+Problem:
+Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.
+
+Function stub:
+def maximum_product(nums):
+    """"""Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.""""""
+    pass
+
+
+Code to fix:
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first)
+
+Official test examples:
+1. assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+2. assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+3. assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first, smallest * first * second)
+```","import heapq
+
+def maximum_product(nums):
+    max_heap = []
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(max_heap, -num)
+        heapq.heappush(min_heap, num)
+        if len(max_heap) > 3:
+            heapq.heappop(max_heap)
+            heapq.heappop(min_heap)
+    
+    first = -heapq.heappop(max_heap)
+    second = -heapq.heappop(max_heap)
+    third = -heapq.heappop(max_heap)
+    
+    smallest = heapq.heappop(min_heap)
+    second_smallest = heapq.heappop(min_heap)
+    
+    return max(first * second * third, smallest * second_smallest * first, smallest * first * second)",525,161,686,1.072964155813679,,0,3,False,Completed with failing tests.,,0.045538179110735655,"Test #1: AssertionError |  | assert maximum_product( [12, 74, 9, 50, 61, 41])==225700
+Test #2: AssertionError |  | assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375
+Test #3: AssertionError |  | assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520","[{""index"": 0, ""test_case"": ""assert maximum_product( [12, 74, 9, 50, 61, 41])==225700"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58])==414375"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1])==2520"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,9.518476268975064,3,0,3,False

@@ -1,0 +1,1095 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:29.987671+00:00,train,940,heap_sort,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr
+```","def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr",128,199,327,1.2659155430737883,,3,3,True,All tests passed.,,0.04829782200977206,All tests passed.,[],,,0.3175540864467621,1.0,1.0,0.5994318181818182,0.85,0.07,0.06,0.02,2.0,0.4119096098433841,False,below_threshold_skip_las,gate_score=0.411910 < threshold=2.000000,0.006012661149725318,206,0,206,0.003982547903433442,0.006012661149725318,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:31.404201+00:00,train,940,heap_sort,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+```","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr",128,217,345,1.3657641669269651,,3,3,True,All tests passed.,,0.044387442991137505,All tests passed.,[],,,0.3133295774459839,1.0,0.7083333333333334,0.5823863636363636,0.85,0.07,0.06,0.02,2.0,0.38756120143514694,False,below_threshold_skip_las,gate_score=0.387561 < threshold=2.000000,0.006109045818448067,248,0,248,0.004140225937590003,0.006109045818448067,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:32.655231+00:00,train,940,heap_sort,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    if left < n and arr[i] < arr[left]:
+        largest = left
+
+    if right < n and arr[largest] < arr[right]:
+        largest = right
+
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+
+def heap_sort(arr):
+    n = len(arr)
+
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+```","def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    if left < n and arr[i] < arr[left]:
+        largest = left
+
+    if right < n and arr[largest] < arr[right]:
+        largest = right
+
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+
+def heap_sort(arr):
+    n = len(arr)
+
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)",128,190,318,1.20072360499762,,0,3,False,Completed with failing tests.,,0.043770352844148874,"Test #1: AssertionError |  | assert heap_sort([12, 2, 4, 5, 2, 3]) == [2, 2, 3, 4, 5, 12]
+Test #2: AssertionError |  | assert heap_sort([32, 14, 5, 6, 7, 19]) == [5, 6, 7, 14, 19, 32]
+Test #3: AssertionError |  | assert heap_sort([21, 15, 29, 78, 65]) == [15, 21, 29, 65, 78]","[{""index"": 0, ""test_case"": ""assert heap_sort([12, 2, 4, 5, 2, 3]) == [2, 2, 3, 4, 5, 12]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert heap_sort([32, 14, 5, 6, 7, 19]) == [5, 6, 7, 14, 19, 32]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert heap_sort([21, 15, 29, 78, 65]) == [15, 21, 29, 65, 78]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.3067280352115631,1.0,0.7741228070175438,0.59375,0.85,0.07,0.06,0.02,2.0,0.38678242642105676,False,below_threshold_skip_las,gate_score=0.386782 < threshold=2.000000,0.005359225207939744,203,0,203,0.003591519081965089,0.005359225207939744,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:36.898341+00:00,train,940,heap_sort,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Your previous code:
+def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr
+
+Peer implementations:
+Agent B code:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+
+Agent C code:
+def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    if left < n and arr[i] < arr[left]:
+        largest = left
+
+    if right < n and arr[largest] < arr[right]:
+        largest = right
+
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+
+def heap_sort(arr):
+    n = len(arr)
+
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+```","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr",738,217,955,1.4410849371924996,,3,3,True,All tests passed.,,0.050084538059309125,All tests passed.,[],,,0.3133295774459839,1.0,0.8055555555555557,0.6005665722379604,0.85,0.07,0.06,0.02,2.0,0.39473036116273436,False,below_threshold_skip_las,gate_score=0.394730 < threshold=2.000000,0.00626876694150269,248,0,248,0.00440258183516562,0.00626876694150269,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:36.944148+00:00,train,940,heap_sort,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Your previous code:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+
+Peer implementations:
+Agent A code:
+def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr
+
+Agent C code:
+def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    if left < n and arr[i] < arr[left]:
+        largest = left
+
+    if right < n and arr[largest] < arr[right]:
+        largest = right
+
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+
+def heap_sort(arr):
+    n = len(arr)
+
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+```","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr",738,215,953,4.183833900140598,,3,3,True,All tests passed.,,0.04549025697633624,All tests passed.,[],,,0.31082653999328613,1.0,0.8055555555555557,0.5835694050991501,0.85,0.07,0.06,0.02,2.0,0.39226283598516504,False,below_threshold_skip_las,gate_score=0.392263 < threshold=2.000000,0.0034508758690208197,244,0,244,0.0021293428726494312,0.0034508758690208197,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:36.987341+00:00,train,940,heap_sort,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Your previous code:
+def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    if left < n and arr[i] < arr[left]:
+        largest = left
+
+    if right < n and arr[largest] < arr[right]:
+        largest = right
+
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+
+def heap_sort(arr):
+    n = len(arr)
+
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+Peer implementations:
+Agent A code:
+def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr
+
+Agent B code:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr
+```","def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr",738,199,937,2.7548883059062064,,3,3,True,All tests passed.,,0.04290061094798148,All tests passed.,[],,,0.3175540864467621,1.0,0.8055555555555557,0.5920679886685553,0.85,0.07,0.06,0.02,2.0,0.39815122214200777,False,below_threshold_skip_las,gate_score=0.398151 < threshold=2.000000,0.0031987258698791265,206,0,206,0.0018932758830487728,0.0031987258698791265,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:37.270532+00:00,train,940,heap_sort,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+
+Candidate B:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+
+Candidate C:
+def heap_sort(arr):
+    def heapify(arr, n, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+        
+        if left < n and arr[i] < arr[left]:
+            largest = left
+        
+        if right < n and arr[largest] < arr[right]:
+            largest = right
+        
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    
+    n = len(arr)
+    
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    
+    return arr
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Correct implementation of heap sort with proper variable naming and logic.""}","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr",749,25,774,0.26982401916757226,,3,3,True,All tests passed.,,0.050084538059309125,All tests passed.,[],A,Correct implementation of heap sort with proper variable naming and logic.,0.3133295774459839,1.0,1.0,0.5852272727272727,0.85,0.07,0.06,0.02,2.0,0.40803468628363176,False,below_threshold_skip_las,gate_score=0.408035 < threshold=2.000000,0.00485692685469985,248,0,248,0.002859594067558646,0.00485692685469985,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:38.727704+00:00,train,940,heap_sort,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Selected code:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+```","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr",338,217,555,1.4040684539359063,,3,3,True,All tests passed.,,0.04807574790902436,All tests passed.,[],,,0.3133295774459839,1.0,1.0,0.5795454545454546,0.85,0.07,0.06,0.02,2.0,0.4079210499199954,False,below_threshold_skip_las,gate_score=0.407921 < threshold=2.000000,0.006502138916403055,248,0,248,0.004225955810397863,0.006502138916403055,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:40.163261+00:00,train,940,heap_sort,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Current code:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = (2 * root_index) + 1
+        right_child = (2 * root_index) + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+
+    return arr
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+
+    return arr
+```","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+
+    return arr",346,215,561,1.3859049819875509,,3,3,True,All tests passed.,,0.04292971407994628,All tests passed.,[],,,0.31052687764167786,1.0,1.0,0.5681818181818182,0.85,0.07,0.06,0.02,2.0,0.4053114823590625,False,below_threshold_skip_las,gate_score=0.405311 < threshold=2.000000,0.006485913880169392,244,0,244,0.004215078894048929,0.006485913880169392,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:40.214437+00:00,train,940,heap_sort,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 3, ""tests_total"": 3, ""failures"": []}","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+
+    return arr",0,0,0,0.04439861001446843,,3,3,True,All tests passed.,,0.04439861001446843,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,12.992861439939588,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:41.665702+00:00,train,940,heap_sort,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: heap_sort
+
+Problem:
+Write a function to sort the given array by using heap sort.
+
+Function stub:
+def heap_sort(arr):
+    """"""Write a function to sort the given array by using heap sort.""""""
+    pass
+
+
+Code to fix:
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+
+    return arr
+
+Official test examples:
+1. assert heap_sort([12, 2, 4, 5, 2, 3]) == [2, 2, 3, 4, 5, 12]
+2. assert heap_sort([32, 14, 5, 6, 7, 19]) == [5, 6, 7, 14, 19, 32]
+3. assert heap_sort([21, 15, 29, 78, 65]) == [15, 21, 29, 65, 78]
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+
+    return arr
+```","def heap_sort(arr):
+    def heapify(nums, heap_size, root_index):
+        largest = root_index
+        left_child = 2 * root_index + 1
+        right_child = 2 * root_index + 2
+
+        if left_child < heap_size and nums[left_child] > nums[largest]:
+            largest = left_child
+
+        if right_child < heap_size and nums[right_child] > nums[largest]:
+            largest = right_child
+
+        if largest != root_index:
+            nums[root_index], nums[largest] = nums[largest], nums[root_index]
+            heapify(nums, heap_size, largest)
+
+    n = len(arr)
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+
+    return arr",534,215,749,1.4041156361345202,,3,3,True,All tests passed.,,0.04688176605850458,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,12.992861439939588,3,3,3,True

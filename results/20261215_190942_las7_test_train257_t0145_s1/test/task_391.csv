@@ -1,0 +1,597 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:18.645271+00:00,test,391,convert_list_dictionary,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: convert_list_dictionary
+
+Problem:
+Write a function to convert more than one list to nested dictionary.
+
+Function stub:
+def convert_list_dictionary(l1, l2, l3):
+    """"""Write a function to convert more than one list to nested dictionary.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def convert_list_dictionary(l1, l2, l3):
+    """"""
+    Convert more than one list to nested dictionary.
+
+    Args:
+    l1: A list of keys for the top-level dictionary.
+    l2: A list of keys for the second level dictionary.
+    l3: A list of values corresponding to the second level dictionary.
+
+    Returns:
+    A nested dictionary constructed from the provided lists.
+    """"""
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        nested_dict.setdefault(key1, {})[key2] = value
+
+    return nested_dict
+```","def convert_list_dictionary(l1, l2, l3):
+    """"""
+    Convert more than one list to nested dictionary.
+
+    Args:
+    l1: A list of keys for the top-level dictionary.
+    l2: A list of keys for the second level dictionary.
+    l3: A list of values corresponding to the second level dictionary.
+
+    Returns:
+    A nested dictionary constructed from the provided lists.
+    """"""
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        nested_dict.setdefault(key1, {})[key2] = value
+
+    return nested_dict",137,163,300,1.0239476719871163,,0,1,False,Completed with failing tests.,,0.0742747550830245,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9767938852310181,1.0,1.0,0.6884422110552764,0.85,0.07,0.06,0.02,0.145,0.974043646667471,True,passed_threshold_call_las,gate_score=0.974044 >= threshold=0.145000,0.006126445019617677,182,0,182,0.00426895497366786,0.006126445019617677,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def convert_list_dictionary(l1, l2, l3):
+    """"""
+    Convert more than one list to nested dictionary.
+
+    Args:
+    l1: A list of keys for the top-level dictionary.
+    l2: A list of keys for the second level dictionary.
+    l3: A list of values corresponding to the second level dictionary.
+
+    Returns:
+    A nested dictionary constructed from the provided lists.
+    """"""
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        nested_dict.setdefault(key1, {})[key2] = value
+
+    return nested_dict
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.19297653110697865,427,8,435,0.19297653110697865,427,8,,,False,,,7.450045713922009,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:19.448390+00:00,test,391,convert_list_dictionary,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: convert_list_dictionary
+
+Problem:
+Write a function to convert more than one list to nested dictionary.
+
+Function stub:
+def convert_list_dictionary(l1, l2, l3):
+    """"""Write a function to convert more than one list to nested dictionary.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, key3 in zip(l1, l2, l3):
+        temp = result
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: key3}
+    return result
+```","def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, key3 in zip(l1, l2, l3):
+        temp = result
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: key3}
+    return result",137,84,221,0.5398571840487421,,0,1,False,Completed with failing tests.,,0.0637377209495753,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9885255694389343,1.0,0.23529411764705882,0.5643564356435643,0.85,0.07,0.06,0.02,0.145,0.9280044509712595,True,passed_threshold_call_las,gate_score=0.928004 >= threshold=0.145000,0.006722324062138796,96,0,96,0.004779595183208585,0.006722324062138796,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, key3 in zip(l1, l2, l3):
+        temp = result
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: key3}
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23775121686048806,348,8,356,0.23775121686048806,348,8,,,False,,,7.450045713922009,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:20.279204+00:00,test,391,convert_list_dictionary,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: convert_list_dictionary
+
+Problem:
+Write a function to convert more than one list to nested dictionary.
+
+Function stub:
+def convert_list_dictionary(l1, l2, l3):
+    """"""Write a function to convert more than one list to nested dictionary.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+    return result
+```","def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+    return result",137,82,219,0.5270382110029459,,0,1,False,Completed with failing tests.,,0.05878071906045079,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9883588552474976,1.0,0.4282559339525284,0.2978723404255319,0.85,0.07,0.06,0.02,0.145,0.9360403891455606,True,passed_threshold_call_las,gate_score=0.936040 >= threshold=0.145000,0.005530897062271833,90,0,90,0.0036716749891638756,0.005530897062271833,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.23312463192269206,346,8,354,0.23312463192269206,346,8,,,False,,,7.450045713922009,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:22.798224+00:00,test,391,convert_list_dictionary,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: convert_list_dictionary
+
+Problem:
+Write a function to convert more than one list to nested dictionary.
+
+Function stub:
+def convert_list_dictionary(l1, l2, l3):
+    """"""Write a function to convert more than one list to nested dictionary.""""""
+    pass
+
+
+Your previous code:
+def convert_list_dictionary(l1, l2, l3):
+    """"""
+    Convert more than one list to nested dictionary.
+
+    Args:
+    l1: A list of keys for the top-level dictionary.
+    l2: A list of keys for the second level dictionary.
+    l3: A list of values corresponding to the second level dictionary.
+
+    Returns:
+    A nested dictionary constructed from the provided lists.
+    """"""
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        nested_dict.setdefault(key1, {})[key2] = value
+
+    return nested_dict
+
+Peer implementations:
+Agent B code:
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, key3 in zip(l1, l2, l3):
+        temp = result
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: key3}
+    return result
+
+Agent C code:
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+    return result
+
+Return only one Python code block.","```python
+def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        temp = nested_dict
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: value}
+
+    return nested_dict
+```","def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        temp = nested_dict
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: value}
+
+    return nested_dict",470,112,582,0.7494004599284381,,0,1,False,Completed with failing tests.,,0.07365099503658712,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.9868462681770325,1.0,0.9111111111111111,0.685,0.85,0.07,0.06,0.02,0.145,0.9762971057282555,True,passed_threshold_call_las,gate_score=0.976297 >= threshold=0.145000,0.005609957035630941,139,0,139,0.003884265897795558,0.005609957035630941,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        temp = nested_dict
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: value}
+
+    return nested_dict
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""next_route"": ""test"", ""reason"": ""The code seems to have a logical error where it raises an exception if l2 and l3 are not of the same length, but the problem statement might not require this condition. Also, the function name and variable names do not match the problem description provided. It's best to send this to the testing agent to validate the correctness of the function.""}",test,"The code seems to have a logical error where it raises an exception if l2 and l3 are not of the same length, but the problem statement might not require this condition. Also, the function name and variable names do not match the problem description provided. It's best to send this to the testing agent to validate the correctness of the function.",,1.1822934069205076,379,83,462,1.1822934069205076,379,83,,test,True,testing,debate_final,7.450045713922009,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:22.857910+00:00,test,391,convert_list_dictionary,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: convert_list_dictionary
+
+Problem:
+Write a function to convert more than one list to nested dictionary.
+
+Function stub:
+def convert_list_dictionary(l1, l2, l3):
+    """"""Write a function to convert more than one list to nested dictionary.""""""
+    pass
+
+
+Your previous code:
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, key3 in zip(l1, l2, l3):
+        temp = result
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: key3}
+    return result
+
+Peer implementations:
+Agent A code:
+def convert_list_dictionary(l1, l2, l3):
+    """"""
+    Convert more than one list to nested dictionary.
+
+    Args:
+    l1: A list of keys for the top-level dictionary.
+    l2: A list of keys for the second level dictionary.
+    l3: A list of values corresponding to the second level dictionary.
+
+    Returns:
+    A nested dictionary constructed from the provided lists.
+    """"""
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        nested_dict.setdefault(key1, {})[key2] = value
+
+    return nested_dict
+
+Agent C code:
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+    return result
+
+Return only one Python code block.","```python
+def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+
+    return result
+```","def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+
+    return result",470,109,579,2.2044269458856434,,0,1,False,Completed with failing tests.,,0.05943140992894769,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.450045713922009,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:22.916559+00:00,test,391,convert_list_dictionary,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: convert_list_dictionary
+
+Problem:
+Write a function to convert more than one list to nested dictionary.
+
+Function stub:
+def convert_list_dictionary(l1, l2, l3):
+    """"""Write a function to convert more than one list to nested dictionary.""""""
+    pass
+
+
+Your previous code:
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+    return result
+
+Peer implementations:
+Agent A code:
+def convert_list_dictionary(l1, l2, l3):
+    """"""
+    Convert more than one list to nested dictionary.
+
+    Args:
+    l1: A list of keys for the top-level dictionary.
+    l2: A list of keys for the second level dictionary.
+    l3: A list of values corresponding to the second level dictionary.
+
+    Returns:
+    A nested dictionary constructed from the provided lists.
+    """"""
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        nested_dict.setdefault(key1, {})[key2] = value
+
+    return nested_dict
+
+Agent B code:
+def convert_list_dictionary(l1, l2, l3):
+    result = {}
+    for key1, key2, key3 in zip(l1, l2, l3):
+        temp = result
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: key3}
+    return result
+
+Return only one Python code block.","```python
+def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+
+    return result
+```","def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    result = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        d = result
+        for k in key1[:-1]:
+            d = d.setdefault(k, {})
+        d[key1[-1]] = {key2: value}
+
+    return result",470,109,579,1.4802044280804694,,0,1,False,Completed with failing tests.,,0.05828314903192222,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,7.450045713922009,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:24.179320+00:00,test,391,convert_list_dictionary,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 1, ""failures"": [{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        temp = nested_dict
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: value}
+
+    return nested_dict",0,0,0,0.07414262602105737,,0,1,False,Completed with failing tests.,,0.07414262602105737,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,7.450045713922009,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:23:24.996378+00:00,test,391,convert_list_dictionary,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: convert_list_dictionary
+
+Problem:
+Write a function to convert more than one list to nested dictionary.
+
+Function stub:
+def convert_list_dictionary(l1, l2, l3):
+    """"""Write a function to convert more than one list to nested dictionary.""""""
+    pass
+
+
+Code to fix:
+def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        temp = nested_dict
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: value}
+
+    return nested_dict
+
+Official test examples:
+1. assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/1
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+
+Return only one Python code block.","```python
+def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        temp = nested_dict
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: value}
+
+    return nested_dict
+```","def convert_list_dictionary(l1, l2, l3):
+    if len(l2) != len(l3):
+        raise ValueError(""l2 and l3 must be of the same length"")
+
+    nested_dict = {}
+    for key1, key2, value in zip(l1, l2, l3):
+        temp = nested_dict
+        for k in key1[:-1]:
+            temp = temp.setdefault(k, {})
+        temp[key1[-1]] = {key2: value}
+
+    return nested_dict",458,112,570,0.7504920898936689,,0,1,False,Completed with failing tests.,,0.0663100688252598,"Test #1: AssertionError |  | assert convert_list_dictionary([""S001"", ""S002"", ""S003"", ""S004""],[""Adina Park"", ""Leyton Marsh"", ""Duncan Boyle"", ""Saim Richards""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]","[{""index"": 0, ""test_case"": ""assert convert_list_dictionary([\""S001\"", \""S002\"", \""S003\"", \""S004\""],[\""Adina Park\"", \""Leyton Marsh\"", \""Duncan Boyle\"", \""Saim Richards\""] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,7.450045713922009,1,0,3,False

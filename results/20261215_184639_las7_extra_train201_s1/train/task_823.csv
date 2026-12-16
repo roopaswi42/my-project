@@ -1,0 +1,407 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:24.170796+00:00,train,823,check_substring,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",138,36,174,0.2572950520552695,,0,3,False,Completed with failing tests.,,0.04716192511841655,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6718738675117493,1.0,1.0,0.6158536585365854,0.85,0.07,0.06,0.02,2.0,0.7134098605557185,False,below_threshold_skip_las,gate_score=0.713410 < threshold=2.000000,0.0061556759756058455,42,0,42,0.004356581950560212,0.0061556759756058455,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:24.434688+00:00,train,823,check_substring,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    return bool(re.match(r'^' + re.escape(sample), string))
+```","import re
+
+def check_substring(string, sample):
+    return bool(re.match(r'^' + re.escape(sample), string))",138,31,169,0.20969639904797077,,0,3,False,Completed with failing tests.,,0.047705644043162465,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6706236600875854,1.0,0.9166666666666666,0.6036585365853658,0.85,0.07,0.06,0.02,2.0,0.7062699484728215,False,below_threshold_skip_las,gate_score=0.706270 < threshold=2.000000,0.0058579170145094395,39,0,39,0.0037760769482702017,0.0058579170145094395,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:24.722851+00:00,train,823,check_substring,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",138,36,174,0.23977105692029,,0,3,False,Completed with failing tests.,,0.04222145187668502,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6718738675117493,1.0,0.9444444444444443,0.5853658536585366,0.85,0.07,0.06,0.02,2.0,0.7089112155692687,False,below_threshold_skip_las,gate_score=0.708911 < threshold=2.000000,0.0052391530480235815,42,0,42,0.0033982759341597557,0.0052391530480235815,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:25.524006+00:00,train,823,check_substring,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Peer implementations:
+Agent B code:
+import re
+
+def check_substring(string, sample):
+    return bool(re.match(r'^' + re.escape(sample), string))
+
+Agent C code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",245,36,281,0.25108881993219256,,0,3,False,Completed with failing tests.,,0.04720910592004657,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6718738675117493,1.0,1.0,0.6121212121212121,0.85,0.07,0.06,0.02,2.0,0.7133352116274111,False,below_threshold_skip_las,gate_score=0.713335 < threshold=2.000000,0.004852561047300696,42,0,42,0.0032037629280239344,0.004852561047300696,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:25.564888+00:00,train,823,check_substring,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def check_substring(string, sample):
+    return bool(re.match(r'^' + re.escape(sample), string))
+
+Peer implementations:
+Agent A code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Agent C code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",245,36,281,0.4969638050533831,,0,3,False,Completed with failing tests.,,0.04052147711627185,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6718738675117493,1.0,1.0,0.6,0.85,0.07,0.06,0.02,2.0,0.7130927873849868,False,below_threshold_skip_las,gate_score=0.713093 < threshold=2.000000,0.0027124120388180017,42,0,42,0.001518400153145194,0.0027124120388180017,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:25.606458+00:00,train,823,check_substring,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Your previous code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Peer implementations:
+Agent A code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Agent B code:
+import re
+
+def check_substring(string, sample):
+    return bool(re.match(r'^' + re.escape(sample), string))
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",245,36,281,0.7450885639991611,,0,3,False,Completed with failing tests.,,0.041212488897144794,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6718738675117493,1.0,1.0,0.5818181818181818,0.85,0.07,0.06,0.02,2.0,0.7127291510213505,False,below_threshold_skip_las,gate_score=0.712729 < threshold=2.000000,0.002609557006508112,42,0,42,0.0014386209659278393,0.002609557006508112,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:25.914409+00:00,train,823,check_substring,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Candidate B:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Candidate C:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Both A and B are identical, and C is redundant. A and B are the best choices, but A is selected due to its exact match.""}","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",236,43,279,0.2974378278013319,,0,3,False,Completed with failing tests.,,0.04720910592004657,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Both A and B are identical, and C is redundant. A and B are the best choices, but A is selected due to its exact match.",0.6718738675117493,1.0,1.0,0.6097560975609756,0.85,0.07,0.06,0.02,2.0,0.7132879093362063,False,below_threshold_skip_las,gate_score=0.713288 < threshold=2.000000,0.0035755429416894913,42,0,42,0.0020108739845454693,0.0035755429416894913,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:26.206690+00:00,train,823,check_substring,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Selected code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",167,36,203,0.24479732010513544,,0,3,False,Completed with failing tests.,,0.04369485401548445,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6718738675117493,1.0,1.0,0.6097560975609756,0.85,0.07,0.06,0.02,2.0,0.7132879093362063,False,below_threshold_skip_las,gate_score=0.713288 < threshold=2.000000,0.0049004817847162485,42,0,42,0.0032037829514592886,0.0049004817847162485,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:26.493509+00:00,train,823,check_substring,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Current code:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",175,36,211,0.23971635499037802,,0,3,False,Completed with failing tests.,,0.04188187001273036,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6718738675117493,1.0,1.0,0.5853658536585366,0.85,0.07,0.06,0.02,2.0,0.7128001044581576,False,below_threshold_skip_las,gate_score=0.712800 < threshold=2.000000,0.005065862089395523,42,0,42,0.0034117770846933126,0.005065862089395523,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:26.539693+00:00,train,823,check_substring,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",0,0,0,0.04067874397151172,,0,3,False,Completed with failing tests.,,0.04067874397151172,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,2.9793339169118553,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:52:26.844720+00:00,train,823,check_substring,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: check_substring
+
+Problem:
+Write a function to check if the given string starts with a substring using regex.
+
+Function stub:
+def check_substring(string, sample):
+    """"""Write a function to check if the given string starts with a substring using regex.""""""
+    pass
+
+
+Code to fix:
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+
+Official test examples:
+1. assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+2. assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+3. assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))
+```","import re
+
+def check_substring(string, sample):
+    pattern = r'^' + re.escape(sample)
+    return bool(re.match(pattern, string))",351,36,387,0.2629173940513283,,0,3,False,Completed with failing tests.,,0.041828028159216046,"Test #1: AssertionError |  | assert check_substring(""dreams for dreams makes life fun"", ""makes"") == 'string doesnt start with the given substring'
+Test #2: AssertionError |  | assert check_substring(""Hi there how are you Hi alex"", ""Hi"") == 'string starts with the given substring'
+Test #3: AssertionError |  | assert check_substring(""Its been a long day"", ""been"") == 'string doesnt start with the given substring'","[{""index"": 0, ""test_case"": ""assert check_substring(\""dreams for dreams makes life fun\"", \""makes\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_substring(\""Hi there how are you Hi alex\"", \""Hi\"") == 'string starts with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert check_substring(\""Its been a long day\"", \""been\"") == 'string doesnt start with the given substring'"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,2.9793339169118553,3,0,3,False

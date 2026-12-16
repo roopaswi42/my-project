@@ -1,0 +1,272 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:29:06.086357+00:00,test,103,eulerian_num,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: eulerian_num
+
+Problem:
+Write a function to find the Eulerian number a(n, m).
+
+Function stub:
+def eulerian_num(n, m):
+    """"""Write a function to find the Eulerian number a(n, m).""""""
+    pass
+
+
+Return only one Python code block.","```python
+def eulerian_num(n, m):
+    if n < 0 or m < 0 or m > n:
+        return 0
+    if n == m or m == 0:
+        return 1
+    dp = [[0] * (n + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 0
+        dp[i][i] = 1
+    for i in range(2, n + 1):
+        for j in range(1, i):
+            dp[i][j] = (j * dp[i - 1][j] + (i - j) * dp[i - 1][j - 1])
+    return dp[n][m]
+```","def eulerian_num(n, m):
+    if n < 0 or m < 0 or m > n:
+        return 0
+    if n == m or m == 0:
+        return 1
+    dp = [[0] * (n + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 0
+        dp[i][i] = 1
+    for i in range(2, n + 1):
+        for j in range(1, i):
+            dp[i][j] = (j * dp[i - 1][j] + (i - j) * dp[i - 1][j - 1])
+    return dp[n][m]",135,168,303,1.062796600162983,,0,1,False,Completed with failing tests.,,0.0633336128666997,"Test #1: AssertionError |  | assert eulerian_num(3, 1) == 4","[{""index"": 0, ""test_case"": ""assert eulerian_num(3, 1) == 4"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.7800692319869995,1.0,1.0,0.75,0.85,0.07,0.06,0.02,0.145,0.8080588471889497,True,passed_threshold_call_las,gate_score=0.808059 >= threshold=0.145000,0.005454533966258168,169,0,169,0.003724736161530018,0.005454533966258168,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def eulerian_num(n, m):
+    if n < 0 or m < 0 or m > n:
+        return 0
+    if n == m or m == 0:
+        return 1
+    dp = [[0] * (n + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 0
+        dp[i][i] = 1
+    for i in range(2, n + 1):
+        for j in range(1, i):
+            dp[i][j] = (j * dp[i - 1][j] + (i - j) * dp[i - 1][j - 1])
+    return dp[n][m]
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2786037300247699,432,8,440,0.2786037300247699,432,8,,,False,,,4.800284296972677,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:29:07.540916+00:00,test,103,eulerian_num,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: eulerian_num
+
+Problem:
+Write a function to find the Eulerian number a(n, m).
+
+Function stub:
+def eulerian_num(n, m):
+    """"""Write a function to find the Eulerian number a(n, m).""""""
+    pass
+
+
+Return only one Python code block.","```python
+def eulerian_num(n, m):
+    if n < 0 or m < 0 or m > n:
+        return 0
+    
+    if n == m == 0:
+        return 1
+    
+    dp = [[0] * (n + 1) for _ in range(n + 1)]
+    dp[0][0] = 1
+    
+    for i in range(1, n + 1):
+        dp[i][0] = i * dp[i - 1][0]
+        for j in range(1, i):
+            dp[i][j] = (j * dp[i - 1][j] + (i - 1) * dp[i - 1][j - 1])
+        dp[i][i] = 0
+    
+    return dp[n][m]
+```","def eulerian_num(n, m):
+    if n < 0 or m < 0 or m > n:
+        return 0
+    
+    if n == m == 0:
+        return 1
+    
+    dp = [[0] * (n + 1) for _ in range(n + 1)]
+    dp[0][0] = 1
+    
+    for i in range(1, n + 1):
+        dp[i][0] = i * dp[i - 1][0]
+        for j in range(1, i):
+            dp[i][j] = (j * dp[i - 1][j] + (i - 1) * dp[i - 1][j - 1])
+        dp[i][i] = 0
+    
+    return dp[n][m]",135,175,310,1.1039579228963703,,0,1,False,Completed with failing tests.,,0.06616075499914587,"Test #1: AssertionError |  | assert eulerian_num(3, 1) == 4","[{""index"": 0, ""test_case"": ""assert eulerian_num(3, 1) == 4"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.33982953429222107,1.0,0.9411764705882353,0.75,0.85,0.07,0.06,0.02,0.145,0.4297374570895644,True,passed_threshold_call_las,gate_score=0.429737 >= threshold=0.145000,0.005491530057042837,178,0,178,0.003648941870778799,0.005491530057042837,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def eulerian_num(n, m):
+    if n < 0 or m < 0 or m > n:
+        return 0
+    
+    if n == m == 0:
+        return 1
+    
+    dp = [[0] * (n + 1) for _ in range(n + 1)]
+    dp[0][0] = 1
+    
+    for i in range(1, n + 1):
+        dp[i][0] = i * dp[i - 1][0]
+        for j in range(1, i):
+            dp[i][j] = (j * dp[i - 1][j] + (i - 1) * dp[i - 1][j - 1])
+        dp[i][i] = 0
+    
+    return dp[n][m]
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.289609685074538,439,8,447,0.289609685074538,439,8,,,False,,,4.800284296972677,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:29:09.019683+00:00,test,103,eulerian_num,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: eulerian_num
+
+Problem:
+Write a function to find the Eulerian number a(n, m).
+
+Function stub:
+def eulerian_num(n, m):
+    """"""Write a function to find the Eulerian number a(n, m).""""""
+    pass
+
+
+Return only one Python code block.","```python
+def eulerian_num(n, m):
+    if n < m or m < 0:
+        return 0
+    if n == m or m == 0:
+        return 1
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 0
+    for i in range(m + 1):
+        dp[i][i] = 1
+    for i in range(2, n + 1):
+        for j in range(1, m):
+            dp[i][j] = (j + 1) * dp[i - 1][j] + (i - j) * dp[i - 1][j - 1]
+    return dp[n][m]
+```","def eulerian_num(n, m):
+    if n < m or m < 0:
+        return 0
+    if n == m or m == 0:
+        return 1
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 0
+    for i in range(m + 1):
+        dp[i][i] = 1
+    for i in range(2, n + 1):
+        for j in range(1, m):
+            dp[i][j] = (j + 1) * dp[i - 1][j] + (i - j) * dp[i - 1][j - 1]
+    return dp[n][m]",135,177,312,1.109544686973095,,0,1,False,Completed with failing tests.,,0.07357316091656685,"Test #1: AssertionError |  | assert eulerian_num(3, 1) == 4","[{""index"": 0, ""test_case"": ""assert eulerian_num(3, 1) == 4"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.6384384632110596,1.0,0.9607843137254902,0.72,0.85,0.07,0.06,0.02,0.145,0.6843275956901849,True,passed_threshold_call_las,gate_score=0.684328 >= threshold=0.145000,0.005409755976870656,177,0,177,0.0035248349886387587,0.005409755976870656,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def eulerian_num(n, m):
+    if n < m or m < 0:
+        return 0
+    if n == m or m == 0:
+        return 1
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 0
+    for i in range(m + 1):
+        dp[i][i] = 1
+    for i in range(2, n + 1):
+        for j in range(1, m):
+            dp[i][j] = (j + 1) * dp[i - 1][j] + (i - j) * dp[i - 1][j - 1]
+    return dp[n][m]
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","action: test
+
+The current solution has a syntax error and does not pass the tests. It's best to send it to the testing agent to correct errors and refine the solution before considering an early exit.",early_exit,,,0.734740488929674,441,42,483,0.734740488929674,441,42,,early_exit,True,final_output_unit,debate_initial,4.800284296972677,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:29:09.760171+00:00,test,103,eulerian_num,4,final_output_unit,las_router,router_local_control,,Apply LAS early-exit decision.,"{""action"": ""early_exit"", ""source_stage"": ""debate_initial"", ""source_agent"": ""debate_agent_C"", ""reason"": ""gate_score=0.684328 >= threshold=0.145000""}","def eulerian_num(n, m):
+    if n < m or m < 0:
+        return 0
+    if n == m or m == 0:
+        return 1
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 0
+    for i in range(m + 1):
+        dp[i][i] = 1
+    for i in range(2, n + 1):
+        for j in range(1, m):
+            dp[i][j] = (j + 1) * dp[i - 1][j] + (i - j) * dp[i - 1][j - 1]
+    return dp[n][m]",0,0,0,0.0,,0,1,False,Completed with failing tests.,,0.07357316091656685,"Test #1: AssertionError |  | assert eulerian_num(3, 1) == 4","[{""index"": 0, ""test_case"": ""assert eulerian_num(3, 1) == 4"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,early_exit,True,final_output_unit,debate_initial,4.800284296972677,1,0,3,False

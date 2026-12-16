@@ -1,0 +1,606 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:07.662009+00:00,train,872,check_subset,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)
+```","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)",139,85,224,0.5486600310541689,,1,3,False,Completed with failing tests.,,0.045978110982105136,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4265725612640381,1.0,1.0,0.628,0.85,0.07,0.06,0.02,2.0,0.5051466770744324,False,below_threshold_skip_las,gate_score=0.505147 < threshold=2.000000,0.005789724178612232,96,0,96,0.0034445959609001875,0.005789724178612232,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:08.252183+00:00,train,872,check_subset,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+```","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)",139,84,223,0.5399177828803658,,1,3,False,Completed with failing tests.,,0.044080087915062904,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.40457943081855774,1.0,0.8571428571428571,0.608,0.85,0.07,0.06,0.02,2.0,0.47605251619577404,False,below_threshold_skip_las,gate_score=0.476053 < threshold=2.000000,0.004821453941985965,99,0,99,0.0031483389902859926,0.004821453941985965,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:08.871104+00:00,train,872,check_subset,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def check_subset(list1, list2):
+    set1 = set()
+    set2 = set()
+
+    def flatten(lst, parent_set):
+        for item in lst:
+            if isinstance(item, list):
+                flatten(item, parent_set)
+            else:
+                parent_set.add(item)
+
+    flatten(list1, set1)
+    flatten(list2, set2)
+
+    return set1.issubset(set2)
+```","def check_subset(list1, list2):
+    set1 = set()
+    set2 = set()
+
+    def flatten(lst, parent_set):
+        for item in lst:
+            if isinstance(item, list):
+                flatten(item, parent_set)
+            else:
+                parent_set.add(item)
+
+    flatten(list1, set1)
+    flatten(list2, set2)
+
+    return set1.issubset(set2)",139,90,229,0.5706313268747181,,1,3,False,Completed with failing tests.,,0.04302780004218221,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.428006112575531,1.0,0.6523809523809524,0.616,0.85,0.07,0.06,0.02,2.0,0.481791862355868,False,below_threshold_skip_las,gate_score=0.481792 < threshold=2.000000,0.004806300858035684,102,0,102,0.003039746079593897,0.004806300858035684,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:10.586914+00:00,train,872,check_subset,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Your previous code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)
+
+Peer implementations:
+Agent B code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+
+Agent C code:
+def check_subset(list1, list2):
+    set1 = set()
+    set2 = set()
+
+    def flatten(lst, parent_set):
+        for item in lst:
+            if isinstance(item, list):
+                flatten(item, parent_set)
+            else:
+                parent_set.add(item)
+
+    flatten(list1, set1)
+    flatten(list2, set2)
+
+    return set1.issubset(set2)
+
+Return only one Python code block.","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)",402,80,482,0.5364597968291491,,1,3,False,Completed with failing tests.,,0.04142566304653883,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.40457943081855774,1.0,0.9047619047619048,0.6254980079681275,0.85,0.07,0.06,0.02,2.0,0.47973580968846996,False,below_threshold_skip_las,gate_score=0.479736 < threshold=2.000000,0.0053940280340611935,99,0,99,0.0035414230078458786,0.0053940280340611935,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:10.623929+00:00,train,872,check_subset,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Your previous code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+
+Peer implementations:
+Agent A code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)
+
+Agent C code:
+def check_subset(list1, list2):
+    set1 = set()
+    set2 = set()
+
+    def flatten(lst, parent_set):
+        for item in lst:
+            if isinstance(item, list):
+                flatten(item, parent_set)
+            else:
+                parent_set.add(item)
+
+    flatten(list1, set1)
+    flatten(list2, set2)
+
+    return set1.issubset(set2)
+
+Return only one Python code block.","```python
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)
+```","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)",402,85,487,1.114872420905158,,1,3,False,Completed with failing tests.,,0.03667189204134047,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4265725612640381,1.0,0.9047619047619048,0.6055776892430279,0.85,0.07,0.06,0.02,2.0,0.4980315641926263,False,below_threshold_skip_las,gate_score=0.498032 < threshold=2.000000,0.003009599866345525,96,0,96,0.0016830489039421082,0.003009599866345525,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:10.666658+00:00,train,872,check_subset,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Your previous code:
+def check_subset(list1, list2):
+    set1 = set()
+    set2 = set()
+
+    def flatten(lst, parent_set):
+        for item in lst:
+            if isinstance(item, list):
+                flatten(item, parent_set)
+            else:
+                parent_set.add(item)
+
+    flatten(list1, set1)
+    flatten(list2, set2)
+
+    return set1.issubset(set2)
+
+Peer implementations:
+Agent A code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)
+
+Agent B code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+
+Return only one Python code block.","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)",402,81,483,1.6646350170485675,,1,3,False,Completed with failing tests.,,0.042394765885546803,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4265725612640381,1.0,0.9047619047619048,0.6135458167330677,0.85,0.07,0.06,0.02,2.0,0.4981909267424271,False,below_threshold_skip_las,gate_score=0.498191 < threshold=2.000000,0.0029542159754782915,96,0,96,0.001624841010197997,0.0029542159754782915,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:11.073270+00:00,train,872,check_subset,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+
+Candidate B:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)
+
+Candidate C:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1 = set(flatten(list1))
+    flat_list2 = set(flatten(list2))
+    
+    return flat_list1.issubset(flat_list2)
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A uses `all` to ensure every item in flat_list1 is in flat_list2, which is more accurate for subset checking. Candidates B and C use set operations which might miss some nested structures.""}","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)",383,55,438,0.3948846207931638,,1,3,False,Completed with failing tests.,,0.04142566304653883,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,"Candidate A uses `all` to ensure every item in flat_list1 is in flat_list2, which is more accurate for subset checking. Candidates B and C use set operations which might miss some nested structures.",0.40457943081855774,1.0,1.0,0.616,0.85,0.07,0.06,0.02,2.0,0.48621251619577405,False,below_threshold_skip_las,gate_score=0.486213 < threshold=2.000000,0.0043821611907333136,99,0,99,0.0026258009020239115,0.0043821611907333136,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:11.671850+00:00,train,872,check_subset,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Selected code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+
+Return only one Python code block.","```python
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+```","def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)",216,84,300,0.5511968189384788,,1,3,False,Completed with failing tests.,,0.042781047988682985,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.40457943081855774,1.0,1.0,0.608,0.85,0.07,0.06,0.02,2.0,0.48605251619577405,False,below_threshold_skip_las,gate_score=0.486053 < threshold=2.000000,0.005329980980604887,99,0,99,0.003474451834335923,0.005329980980604887,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:12.289406+00:00,train,872,check_subset,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Current code:
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        for item in nested_list:
+            if isinstance(item, list):
+                yield from flatten(item)
+            else:
+                yield item
+
+    flat_list1, flat_list2 = list(flatten(list1)), list(flatten(list2))
+    return all(item in flat_list2 for item in flat_list1)
+
+Return only one Python code block.","```python
+from itertools import chain
+
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        return chain.from_iterable(map(flatten, nested_list)) if isinstance(nested_list, list) else (nested_list,)
+
+    flat_list1, flat_list2 = set(flatten(list1)), set(flatten(list2))
+    return flat_list1.issubset(flat_list2)
+```","from itertools import chain
+
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        return chain.from_iterable(map(flatten, nested_list)) if isinstance(nested_list, list) else (nested_list,)
+
+    flat_list1, flat_list2 = set(flatten(list1)), set(flatten(list2))
+    return flat_list1.issubset(flat_list2)",224,88,312,0.5717479009181261,,1,3,False,Completed with failing tests.,,0.04013122105970979,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.44405269622802734,1.0,1.0,0.592,0.85,0.07,0.06,0.02,2.0,0.5192847917938231,False,below_threshold_skip_las,gate_score=0.519285 < threshold=2.000000,0.005592035828158259,115,0,115,0.0037462918553501368,0.005592035828158259,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:12.336025+00:00,train,872,check_subset,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 1, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","from itertools import chain
+
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        return chain.from_iterable(map(flatten, nested_list)) if isinstance(nested_list, list) else (nested_list,)
+
+    flat_list1, flat_list2 = set(flatten(list1)), set(flatten(list2))
+    return flat_list1.issubset(flat_list2)",0,0,0,0.040612305980175734,,1,3,False,Completed with failing tests.,,0.040612305980175734,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,5.920767615083605,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:56:12.987311+00:00,train,872,check_subset,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: check_subset
+
+Problem:
+Write a function to check if a nested list is a subset of another nested list.
+
+Function stub:
+def check_subset(list1,list2):
+    """"""Write a function to check if a nested list is a subset of another nested list.""""""
+    pass
+
+
+Code to fix:
+from itertools import chain
+
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        return chain.from_iterable(map(flatten, nested_list)) if isinstance(nested_list, list) else (nested_list,)
+
+    flat_list1, flat_list2 = set(flatten(list1)), set(flatten(list2))
+    return flat_list1.issubset(flat_list2)
+
+Official test examples:
+1. assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+2. assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True
+3. assert check_subset([[[1, 2], [2, 3]], [[3, 4], [5, 7]]],[[[3, 4], [5, 6]]])==False
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 1/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #2: AssertionError: 
+
+Return only one Python code block.","```python
+from itertools import chain
+
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        return chain.from_iterable(map(flatten, nested_list)) if isinstance(nested_list, list) else (nested_list,)
+
+    flat_list1, flat_list2 = set(flatten(list1)), set(flatten(list2))
+    return flat_list1.issubset(flat_list2)
+```","from itertools import chain
+
+def check_subset(list1, list2):
+    def flatten(nested_list):
+        return chain.from_iterable(map(flatten, nested_list)) if isinstance(nested_list, list) else (nested_list,)
+
+    flat_list1, flat_list2 = set(flatten(list1)), set(flatten(list2))
+    return flat_list1.issubset(flat_list2)",461,88,549,0.6050179020967335,,1,3,False,Completed with failing tests.,,0.0459702389780432,"Test #1: AssertionError |  | assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True
+Test #2: AssertionError |  | assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True","[{""index"": 0, ""test_case"": ""assert check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]] ,[[1, 3],[13,15,17]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert check_subset([[1, 2], [2, 3], [3, 4], [5, 6]],[[3, 4], [5, 6]])==True"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,5.920767615083605,3,1,3,False

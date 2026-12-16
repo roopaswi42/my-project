@@ -1,0 +1,544 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:12:24.170726+00:00,test,131,reverse_vowels,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: reverse_vowels
+
+Problem:
+Write a python function to reverse only the vowels of a given string (where y is not a vowel).
+
+Function stub:
+def reverse_vowels(str1):
+    """"""Write a python function to reverse only the vowels of a given string (where y is not a vowel).""""""
+    pass
+
+
+Return only one Python code block.","```python
+def reverse_vowels(str1):
+    vowels = ""aeiouAEIOU""
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)
+```","def reverse_vowels(str1):
+    vowels = ""aeiouAEIOU""
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)",150,125,275,0.7940720191691071,,1,1,True,All tests passed.,,0.07332080090418458,All tests passed.,[],,,0.0400574617087841,1.0,1.0,0.7625,0.85,0.07,0.06,0.02,0.145,0.17929884245246647,True,passed_threshold_call_las,gate_score=0.179299 >= threshold=0.145000,0.005798090947791934,137,0,137,0.003907122882083058,0.005798090947791934,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def reverse_vowels(str1):
+    vowels = ""aeiouAEIOU""
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""continue processing""
+}",refinement,,,0.2763268849812448,389,11,400,0.2763268849812448,389,11,,,False,,,5.979389936896041,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:12:25.343854+00:00,test,131,reverse_vowels,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: reverse_vowels
+
+Problem:
+Write a python function to reverse only the vowels of a given string (where y is not a vowel).
+
+Function stub:
+def reverse_vowels(str1):
+    """"""Write a python function to reverse only the vowels of a given string (where y is not a vowel).""""""
+    pass
+
+
+Return only one Python code block.","```python
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)
+```","def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)",150,128,278,0.827809922862798,,1,1,True,All tests passed.,,0.06278619007207453,All tests passed.,[],,,0.026860984042286873,1.0,0.8181818181818182,0.6590909090909091,0.85,0.07,0.06,0.02,0.145,0.15328638189048932,True,passed_threshold_call_las,gate_score=0.153286 >= threshold=0.145000,0.005031235981732607,140,0,140,0.003333259141072631,0.005031235981732607,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""target"": ""testing_then_error_correction""}",refinement,,Unable to parse action from LAS output; defaulted to refinement.,0.27103190310299397,392,10,402,0.27103190310299397,392,10,,,False,,,5.979389936896041,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:12:26.233215+00:00,test,131,reverse_vowels,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: reverse_vowels
+
+Problem:
+Write a python function to reverse only the vowels of a given string (where y is not a vowel).
+
+Function stub:
+def reverse_vowels(str1):
+    """"""Write a python function to reverse only the vowels of a given string (where y is not a vowel).""""""
+    pass
+
+
+Return only one Python code block.","```python
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowels_in_str = [char for char in str1 if char in vowels]
+    
+    for i, char in enumerate(str1):
+        if char in vowels:
+            str_list[i] = vowels_in_str.pop()
+    
+    return ''.join(str_list)
+```","def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowels_in_str = [char for char in str1 if char in vowels]
+    
+    for i, char in enumerate(str1):
+        if char in vowels:
+            str_list[i] = vowels_in_str.pop()
+    
+    return ''.join(str_list)",150,84,234,0.5487359738908708,,1,1,True,All tests passed.,,0.06398793892003596,All tests passed.,[],,,0.05617682635784149,1.0,0.5737529137529137,0.42857142857142855,0.85,0.07,0.06,0.02,0.145,0.15648443493829778,True,passed_threshold_call_las,gate_score=0.156484 >= threshold=0.145000,0.005101050948724151,100,0,100,0.0033898940309882164,0.005101050948724151,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowels_in_str = [char for char in str1 if char in vowels]
+    
+    for i, char in enumerate(str1):
+        if char in vowels:
+            str_list[i] = vowels_in_str.pop()
+    
+    return ''.join(str_list)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.24053879990242422,348,8,356,0.24053879990242422,348,8,,,False,,,5.979389936896041,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:12:28.865889+00:00,test,131,reverse_vowels,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: reverse_vowels
+
+Problem:
+Write a python function to reverse only the vowels of a given string (where y is not a vowel).
+
+Function stub:
+def reverse_vowels(str1):
+    """"""Write a python function to reverse only the vowels of a given string (where y is not a vowel).""""""
+    pass
+
+
+Your previous code:
+def reverse_vowels(str1):
+    vowels = ""aeiouAEIOU""
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)
+
+Peer implementations:
+Agent B code:
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)
+
+Agent C code:
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowels_in_str = [char for char in str1 if char in vowels]
+    
+    for i, char in enumerate(str1):
+        if char in vowels:
+            str_list[i] = vowels_in_str.pop()
+    
+    return ''.join(str_list)
+
+Return only one Python code block.","def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)","def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)",491,121,612,0.8008476330433041,,1,1,True,All tests passed.,,0.07231760188005865,All tests passed.,[],,,0.03801817446947098,1.0,0.5875420875420875,0.7654320987654321,0.85,0.07,0.06,0.02,0.145,0.1487520364023051,True,passed_threshold_call_las,gate_score=0.148752 >= threshold=0.145000,0.005370476981624961,137,0,137,0.0036886841990053654,0.005370476981624961,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""next_step"": ""early_exit_to: _final""}",early_exit,,,0.30197342904284596,392,13,405,0.30197342904284596,392,13,,early_exit,True,final_output_unit,debate_final,5.979389936896041,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:12:28.921361+00:00,test,131,reverse_vowels,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: reverse_vowels
+
+Problem:
+Write a python function to reverse only the vowels of a given string (where y is not a vowel).
+
+Function stub:
+def reverse_vowels(str1):
+    """"""Write a python function to reverse only the vowels of a given string (where y is not a vowel).""""""
+    pass
+
+
+Your previous code:
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)
+
+Peer implementations:
+Agent A code:
+def reverse_vowels(str1):
+    vowels = ""aeiouAEIOU""
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)
+
+Agent C code:
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowels_in_str = [char for char in str1 if char in vowels]
+    
+    for i, char in enumerate(str1):
+        if char in vowels:
+            str_list[i] = vowels_in_str.pop()
+    
+    return ''.join(str_list)
+
+Return only one Python code block.","```python
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)
+```","def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)",491,128,619,1.642366279149428,,1,1,True,All tests passed.,,0.05512948101386428,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.979389936896041,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:12:28.974587+00:00,test,131,reverse_vowels,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: reverse_vowels
+
+Problem:
+Write a python function to reverse only the vowels of a given string (where y is not a vowel).
+
+Function stub:
+def reverse_vowels(str1):
+    """"""Write a python function to reverse only the vowels of a given string (where y is not a vowel).""""""
+    pass
+
+
+Your previous code:
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowels_in_str = [char for char in str1 if char in vowels]
+    
+    for i, char in enumerate(str1):
+        if char in vowels:
+            str_list[i] = vowels_in_str.pop()
+    
+    return ''.join(str_list)
+
+Peer implementations:
+Agent A code:
+def reverse_vowels(str1):
+    vowels = ""aeiouAEIOU""
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)
+
+Agent B code:
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    left, right = 0, len(str_list) - 1
+    while left < right:
+        if str_list[left] not in vowels:
+            left += 1
+        elif str_list[right] not in vowels:
+            right -= 1
+        else:
+            str_list[left], str_list[right] = str_list[right], str_list[left]
+            left, right = left + 1, right - 1
+    return ''.join(str_list)
+
+Return only one Python code block.","```python
+def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowel_indices = [i for i, char in enumerate(str1) if char in vowels]
+    vowels_in_order = [str1[i] for i in vowel_indices][::-1]
+    
+    for i, index in enumerate(vowel_indices):
+        str_list[index] = vowels_in_order[i]
+    
+    return ''.join(str_list)
+```","def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    vowel_indices = [i for i, char in enumerate(str1) if char in vowels]
+    vowels_in_order = [str1[i] for i in vowel_indices][::-1]
+    
+    for i, index in enumerate(vowel_indices):
+        str_list[index] = vowels_in_order[i]
+    
+    return ''.join(str_list)",491,101,592,2.31050813710317,,1,1,True,All tests passed.,,0.052903709933161736,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.979389936896041,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:12:29.282320+00:00,test,131,reverse_vowels,7,final_output_unit,las_router,router_local_control,,Apply LAS early-exit decision.,"{""action"": ""early_exit"", ""source_stage"": ""debate_final"", ""source_agent"": ""debate_agent_A"", ""reason"": ""gate_score=0.148752 >= threshold=0.145000""}","def reverse_vowels(str1):
+    vowels = 'aeiouAEIOU'
+    str_list = list(str1)
+    i, j = 0, len(str_list) - 1
+    while i < j:
+        if str_list[i] not in vowels:
+            i += 1
+        elif str_list[j] not in vowels:
+            j -= 1
+        else:
+            str_list[i], str_list[j] = str_list[j], str_list[i]
+            i += 1
+            j -= 1
+    return ''.join(str_list)",0,0,0,0.0,,1,1,True,All tests passed.,,0.07231760188005865,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,early_exit,True,final_output_unit,debate_final,5.979389936896041,1,3,3,True

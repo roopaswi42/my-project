@@ -1,0 +1,575 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:35.738267+00:00,train,927,max_height,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+```","def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)",130,54,184,0.36351725412532687,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.04663287103176117,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.5283405780792236,1.0,1.0,0.5969696969696969,0.85,0.07,0.06,0.02,2.0,0.591028885306734,False,below_threshold_skip_las,gate_score=0.591029 < threshold=2.000000,0.005430151941254735,59,0,59,0.003725609974935651,0.005430151941254735,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:36.761563+00:00,train,927,max_height,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_height(self, data):
+    if not data:
+        return 0
+    if len(data) == 1:
+        return 1
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1
+```","def max_height(self, data):
+    if not data:
+        return 0
+    if len(data) == 1:
+        return 1
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1",130,156,286,0.9723374620079994,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.04517151601612568,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.3350159525871277,1.0,0.38461538461538464,0.5787878787878787,0.85,0.07,0.06,0.02,2.0,0.38326239419789304,False,below_threshold_skip_las,gate_score=0.383262 < threshold=2.000000,0.005590623943135142,147,0,147,0.0037025250494480133,0.005590623943135142,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:37.180635+00:00,train,927,max_height,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)
+```","def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)",130,56,186,0.36254778085276484,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.050488126929849386,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.48583656549453735,1.0,0.5248717948717948,0.5909090909090909,0.85,0.07,0.06,0.02,2.0,0.5215202881295643,False,below_threshold_skip_las,gate_score=0.521520 < threshold=2.000000,0.005431222962215543,61,0,61,0.0037316700909286737,0.005431222962215543,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:38.915324+00:00,train,927,max_height,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Your previous code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+
+Peer implementations:
+Agent B code:
+def max_height(self, data):
+    if not data:
+        return 0
+    if len(data) == 1:
+        return 1
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1
+
+Agent C code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)
+
+Return only one Python code block.","def max_height(self, data):
+    if not data:
+        return 0
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1","def max_height(self, data):
+    if not data:
+        return 0
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1",400,137,537,0.8979149980004877,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.04685391392558813,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.3390267491340637,1.0,0.5248717948717948,0.595166163141994,0.85,0.07,0.06,0.02,2.0,0.3968170856678197,False,below_threshold_skip_las,gate_score=0.396817 < threshold=2.000000,0.005236379103735089,136,0,136,0.003489063121378422,0.005236379103735089,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:38.956728+00:00,train,927,max_height,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Your previous code:
+def max_height(self, data):
+    if not data:
+        return 0
+    if len(data) == 1:
+        return 1
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1
+
+Peer implementations:
+Agent A code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+
+Agent C code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)
+
+Return only one Python code block.","```python
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+```","def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)",400,54,454,1.286265785805881,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.04109558719210327,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.5283405780792236,1.0,0.5248717948717948,0.5770392749244713,0.85,0.07,0.06,0.02,2.0,0.5573713025068552,False,below_threshold_skip_las,gate_score=0.557371 < threshold=2.000000,0.0027264230884611607,59,0,59,0.0015247899573296309,0.0027264230884611607,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:38.998248+00:00,train,927,max_height,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Your previous code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)
+
+Peer implementations:
+Agent A code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+
+Agent B code:
+def max_height(self, data):
+    if not data:
+        return 0
+    if len(data) == 1:
+        return 1
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1
+
+Return only one Python code block.","```python
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)
+```","def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)",400,56,456,1.6781762230675668,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.04126644507050514,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.48583656549453735,1.0,0.5248717948717948,0.5891238670694864,0.85,0.07,0.06,0.02,2.0,0.5214845836527722,False,below_threshold_skip_las,gate_score=0.521485 < threshold=2.000000,0.0026633681263774633,61,0,61,0.0014806040562689304,0.0026633681263774633,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:39.186979+00:00,train,927,max_height,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def max_height(self, data):
+    if not data:
+        return 0
+    height = 0
+    queue = [(0, 0)]
+    visited = set()
+    while queue:
+        node_index, depth = queue.pop(0)
+        visited.add(node_index)
+        if node_index * 2 + 1 < len(data):
+            queue.append((node_index * 2 + 1, depth + 1))
+        if node_index * 2 + 2 < len(data):
+            queue.append((node_index * 2 + 2, depth + 1))
+        height = max(height, depth)
+    return height + 1
+
+Candidate B:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+
+Candidate C:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data[2])
+    right_height = self.max_height(data[3])
+    return 1 + max(left_height, right_height)
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""B"", ""reason"": ""more efficient and directly utilizes the tree structure""}","def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)",372,21,393,0.17788679106160998,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.04109558719210327,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],B,more efficient and directly utilizes the tree structure,0.5283405780792236,1.0,1.0,0.5818181818181818,0.85,0.07,0.06,0.02,2.0,0.5907258550037038,False,below_threshold_skip_las,gate_score=0.590726 < threshold=2.000000,0.004402101039886475,59,0,59,0.0026664219330996275,0.004402101039886475,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:39.597983+00:00,train,927,max_height,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Selected code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+
+Return only one Python code block.","```python
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+```","def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)",177,54,231,0.3595471440348774,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.046872152015566826,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.5283405780792236,1.0,1.0,0.5757575757575758,0.85,0.07,0.06,0.02,2.0,0.5906046428824916,False,below_threshold_skip_las,gate_score=0.590605 < threshold=2.000000,0.006620106985792518,59,0,59,0.004350412869825959,0.006620106985792518,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:40.003356+00:00,train,927,max_height,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Current code:
+def max_height(self, data):
+    if not data:
+        return 0
+    left_height = self.max_height(data.left)
+    right_height = self.max_height(data.right)
+    return 1 + max(left_height, right_height)
+
+Return only one Python code block.","```python
+def max_height(self, node):
+    if not node:
+        return 0
+    left_height = self.max_height(node.left)
+    right_height = self.max_height(node.right)
+    return 1 + max(left_height, right_height)
+```","def max_height(self, node):
+    if not node:
+        return 0
+    left_height = self.max_height(node.left)
+    right_height = self.max_height(node.right)
+    return 1 + max(left_height, right_height)",185,54,239,0.35147038917057216,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.046902436995878816,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,0.5351741909980774,1.0,1.0,0.5636363636363636,0.85,0.07,0.06,0.02,2.0,0.596170789621093,False,below_threshold_skip_las,gate_score=0.596171 < threshold=2.000000,0.00651657092384994,59,0,59,0.0039614958222955465,0.00651657092384994,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:40.053156+00:00,train,927,max_height,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Runtime failure before tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": []}","def max_height(self, node):
+    if not node:
+        return 0
+    left_height = self.max_height(node.left)
+    right_height = self.max_height(node.right)
+    return 1 + max(left_height, right_height)",0,0,0,0.04284000908955932,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.04284000908955932,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,5.144389417022467,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:59:40.471766+00:00,train,927,max_height,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: max_height
+
+Problem:
+Write a function to calculate the height of the given binary tree.
+
+Function stub:
+def max_height(self, data):
+    """"""Write a function to calculate the height of the given binary tree.""""""
+    pass
+
+
+Code to fix:
+def max_height(self, node):
+    if not node:
+        return 0
+    left_height = self.max_height(node.left)
+    right_height = self.max_height(node.right)
+    return 1 + max(left_height, right_height)
+
+Official test examples:
+1. assert (max_height(root)) == 3
+2. assert (max_height(root1)) == 5 
+3. assert (max_height(root2)) == 4
+
+Test feedback:
+Execution status: Runtime failure before tests.
+Execution error: Execution failed: name 'Node' is not defined
+Tests passed: 0/3
+Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+
+
+Return only one Python code block.","```python
+def max_height(self, node):
+    if not node:
+        return 0
+    left_height = self.max_height(node.left)
+    right_height = self.max_height(node.right)
+    return 1 + max(left_height, right_height)
+```","def max_height(self, node):
+    if not node:
+        return 0
+    left_height = self.max_height(node.left)
+    right_height = self.max_height(node.right)
+    return 1 + max(left_height, right_height)",409,54,463,0.37430097186006606,,0,3,False,Runtime failure before tests.,Execution failed: name 'Node' is not defined,0.044061841908842325,"Execution failed: name 'Node' is not defined
+Traceback (most recent call last):
+  File ""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py"", line 810, in _evaluate_code_worker
+    exec(setup_code, namespace)
+  File ""<string>"", line 1, in <module>
+NameError: name 'Node' is not defined. Did you mean: 'None'?
+",[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,5.144389417022467,3,0,3,False

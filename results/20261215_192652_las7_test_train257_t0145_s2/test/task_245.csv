@@ -1,0 +1,422 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:31:48.862261+00:00,test,245,max_sum,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_sum
+
+Problem:
+Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.
+
+Function stub:
+def max_sum(arr):
+    """"""Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    dec[n - 1] = arr[n - 1]
+    
+    for i in range(1, n):
+        inc[i] = max(arr[i], inc[i - 1] + arr[i] if inc[i - 1] > 0 else 0)
+    
+    for i in range(n - 2, -1, -1):
+        dec[i] = max(arr[i], dec[i + 1] + arr[i] if dec[i + 1] > 0 else 0)
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+```","def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    dec[n - 1] = arr[n - 1]
+    
+    for i in range(1, n):
+        inc[i] = max(arr[i], inc[i - 1] + arr[i] if inc[i - 1] > 0 else 0)
+    
+    for i in range(n - 2, -1, -1):
+        dec[i] = max(arr[i], dec[i + 1] + arr[i] if dec[i + 1] > 0 else 0)
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum",178,200,378,1.246619847137481,,0,1,False,Completed with failing tests.,,0.0559853978920728,"Test #1: AssertionError |  | assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194","[{""index"": 0, ""test_case"": ""assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.4661206603050232,1.0,1.0,0.6838235294117647,0.85,0.07,0.06,0.02,0.145,0.5398790318475051,True,passed_threshold_call_las,gate_score=0.539879 >= threshold=0.145000,0.00561266322620213,211,0,211,0.003800060134381056,0.00561266322620213,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    dec[n - 1] = arr[n - 1]
+    
+    for i in range(1, n):
+        inc[i] = max(arr[i], inc[i - 1] + arr[i] if inc[i - 1] > 0 else 0)
+    
+    for i in range(n - 2, -1, -1):
+        dec[i] = max(arr[i], dec[i + 1] + arr[i] if dec[i + 1] > 0 else 0)
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.2791916320566088,464,8,472,0.2791916320566088,464,8,,,False,,,6.509656707989052,1,1,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:31:50.432627+00:00,test,245,max_sum,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_sum
+
+Problem:
+Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.
+
+Function stub:
+def max_sum(arr):
+    """"""Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    dec[n - 1] = arr[n - 1]
+    
+    for i in range(1, n):
+        inc[i] = max(arr[i], inc[i - 1] if inc[i - 1] > arr[i] else 0)
+    
+    for i in range(n - 2, -1, -1):
+        dec[i] = max(arr[i], dec[i + 1] if dec[i + 1] > arr[i] else 0)
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+```","def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    dec[n - 1] = arr[n - 1]
+    
+    for i in range(1, n):
+        inc[i] = max(arr[i], inc[i - 1] if inc[i - 1] > arr[i] else 0)
+    
+    for i in range(n - 2, -1, -1):
+        dec[i] = max(arr[i], dec[i + 1] if dec[i + 1] > arr[i] else 0)
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum",178,194,372,1.2184737271163613,,0,1,False,Completed with failing tests.,,0.0666948570869863,"Test #1: AssertionError |  | assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194","[{""index"": 0, ""test_case"": ""assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.35417819023132324,1.0,1.0,0.620253164556962,0.85,0.07,0.06,0.02,0.145,0.44345652498776394,True,passed_threshold_call_las,gate_score=0.443457 >= threshold=0.145000,0.005985405063256621,207,0,207,0.004145330982282758,0.005985405063256621,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    dec[n - 1] = arr[n - 1]
+    
+    for i in range(1, n):
+        inc[i] = max(arr[i], inc[i - 1] if inc[i - 1] > arr[i] else 0)
+    
+    for i in range(n - 2, -1, -1):
+        dec[i] = max(arr[i], dec[i + 1] if dec[i + 1] > arr[i] else 0)
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","```json
+{""action"": ""refinement""}
+```",refinement,,,0.3482761320192367,458,12,470,0.3482761320192367,458,12,,,False,,,6.509656707989052,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:31:52.233386+00:00,test,245,max_sum,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: max_sum
+
+Problem:
+Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.
+
+Function stub:
+def max_sum(arr):
+    """"""Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and inc[i] < inc[j] + arr[i]:
+                inc[i] = inc[j] + arr[i]
+    
+    dec[n-1] = arr[n-1]
+    for i in range(n-2, -1, -1):
+        for j in range(n-1, i, -1):
+            if arr[i] > arr[j] and dec[i] < dec[j] + arr[i]:
+                dec[i] = dec[j] + arr[i]
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+```","def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and inc[i] < inc[j] + arr[i]:
+                inc[i] = inc[j] + arr[i]
+    
+    dec[n-1] = arr[n-1]
+    for i in range(n-2, -1, -1):
+        for j in range(n-1, i, -1):
+            if arr[i] > arr[j] and dec[i] < dec[j] + arr[i]:
+                dec[i] = dec[j] + arr[i]
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum",178,217,395,1.372325245058164,,1,1,True,All tests passed.,,0.07364410487934947,All tests passed.,[],,,0.6027868390083313,1.0,0.9047619047619048,0.6101694915254238,0.85,0.07,0.06,0.02,0.145,0.6479055363209234,True,passed_threshold_call_las,gate_score=0.647906 >= threshold=0.145000,0.005951864179223776,248,0,248,0.003997246967628598,0.005951864179223776,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_C""
+agent_role: ""Generate an initial solution.""
+step_id: 3
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and inc[i] < inc[j] + arr[i]:
+                inc[i] = inc[j] + arr[i]
+    
+    dec[n-1] = arr[n-1]
+    for i in range(n-2, -1, -1):
+        for j in range(n-1, i, -1):
+            if arr[i] > arr[j] and dec[i] < dec[j] + arr[i]:
+                dec[i] = dec[j] + arr[i]
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{
+  ""action"": ""test""
+}",test,,,0.3197222868911922,481,10,491,0.3197222868911922,481,10,,test,True,testing,debate_initial,6.509656707989052,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:31:52.622659+00:00,test,245,max_sum,4,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_initial.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and inc[i] < inc[j] + arr[i]:
+                inc[i] = inc[j] + arr[i]
+    
+    dec[n-1] = arr[n-1]
+    for i in range(n-2, -1, -1):
+        for j in range(n-1, i, -1):
+            if arr[i] > arr[j] and dec[i] < dec[j] + arr[i]:
+                dec[i] = dec[j] + arr[i]
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum",0,0,0,0.06315488903783262,,1,1,True,All tests passed.,,0.06315488903783262,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_initial,6.509656707989052,1,3,3,True
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:31:54.068619+00:00,test,245,max_sum,5,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: max_sum
+
+Problem:
+Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.
+
+Function stub:
+def max_sum(arr):
+    """"""Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.""""""
+    pass
+
+
+Code to fix:
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and inc[i] < inc[j] + arr[i]:
+                inc[i] = inc[j] + arr[i]
+    
+    dec[n-1] = arr[n-1]
+    for i in range(n-2, -1, -1):
+        for j in range(n-1, i, -1):
+            if arr[i] > arr[j] and dec[i] < dec[j] + arr[i]:
+                dec[i] = dec[j] + arr[i]
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+
+Official test examples:
+1. assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and inc[i] < inc[j] + arr[i]:
+                inc[i] = inc[j] + arr[i]
+    
+    dec[n-1] = arr[n-1]
+    for i in range(n-2, -1, -1):
+        for j in range(n-1, i, -1):
+            if arr[i] > arr[j] and dec[i] < dec[j] + arr[i]:
+                dec[i] = dec[j] + arr[i]
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum
+```","def max_sum(arr):
+    n = len(arr)
+    inc = [0] * n
+    dec = [0] * n
+    
+    inc[0] = arr[0]
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and inc[i] < inc[j] + arr[i]:
+                inc[i] = inc[j] + arr[i]
+    
+    dec[n-1] = arr[n-1]
+    for i in range(n-2, -1, -1):
+        for j in range(n-1, i, -1):
+            if arr[i] > arr[j] and dec[i] < dec[j] + arr[i]:
+                dec[i] = dec[j] + arr[i]
+    
+    max_bitonic_sum = 0
+    for i in range(n):
+        max_bitonic_sum = max(max_bitonic_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_bitonic_sum",494,217,711,1.3898355890996754,,1,1,True,All tests passed.,,0.05591998901218176,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_initial,6.509656707989052,1,3,3,True

@@ -1,0 +1,303 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:26.684952+00:00,train,939,sorted_models,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+```","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",128,24,152,0.17968197003938258,,0,3,False,Completed with failing tests.,,0.04395275795832276,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,0.5698114633560181,1.0,1.0,0.6028571428571429,0.85,0.07,0.06,0.02,2.0,0.6263968867097583,False,below_threshold_skip_las,gate_score=0.626397 < threshold=2.000000,0.004857147112488747,29,0,29,0.003195841098204255,0.004857147112488747,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:26.899378+00:00,train,939,sorted_models,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_name'])
+```","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_name'])",128,24,152,0.16424185689538717,,0,3,False,Completed with failing tests.,,0.044942971086129546,"Test #1: KeyError | 'model_name' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_name' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_name' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_name'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_name'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_name'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_name'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_name'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_name'\n""}]",,,0.5811261534690857,1.0,0.8,0.5857142857142857,0.85,0.07,0.06,0.02,2.0,0.6216715161630085,False,below_threshold_skip_las,gate_score=0.621672 < threshold=2.000000,0.005034034140408039,29,0,29,0.0034083821810781956,0.005034034140408039,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:27.113315+00:00,train,939,sorted_models,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+```","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",128,24,152,0.1638200399465859,,0,3,False,Completed with failing tests.,,0.04467084095813334,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,0.5698114633560181,1.0,0.8666666666666667,0.5971428571428572,0.85,0.07,0.06,0.02,2.0,0.6169492676621392,False,below_threshold_skip_las,gate_score=0.616949 < threshold=2.000000,0.005107054952532053,29,0,29,0.0033815819770097733,0.005107054952532053,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:27.631501+00:00,train,939,sorted_models,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Your previous code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Peer implementations:
+Agent B code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_name'])
+
+Agent C code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Return only one Python code block.","```python
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+```","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",204,24,228,0.1729411610867828,,0,3,False,Completed with failing tests.,,0.04757897788658738,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,0.5698114633560181,1.0,1.0,0.6011396011396012,0.85,0.07,0.06,0.02,2.0,0.6263625358754075,False,below_threshold_skip_las,gate_score=0.626363 < threshold=2.000000,0.005228387890383601,29,0,29,0.0035785590298473835,0.005228387890383601,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:27.672526+00:00,train,939,sorted_models,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Your previous code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_name'])
+
+Peer implementations:
+Agent A code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Agent C code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Return only one Python code block.","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",204,20,224,0.31862039398401976,,0,3,False,Completed with failing tests.,,0.040716945892199874,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,0.5698114633560181,1.0,1.0,0.584045584045584,0.85,0.07,0.06,0.02,2.0,0.6260206555335271,False,below_threshold_skip_las,gate_score=0.626021 < threshold=2.000000,0.002725142054259777,29,0,29,0.0015399230178445578,0.002725142054259777,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:27.713603+00:00,train,939,sorted_models,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Your previous code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Peer implementations:
+Agent A code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Agent B code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_name'])
+
+Return only one Python code block.","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",204,20,224,0.4608386759646237,,0,3,False,Completed with failing tests.,,0.04076659120619297,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,0.5698114633560181,1.0,1.0,0.5954415954415955,0.85,0.07,0.06,0.02,2.0,0.6262485757614474,False,below_threshold_skip_las,gate_score=0.626249 < threshold=2.000000,0.0026502679102122784,29,0,29,0.0014659720472991467,0.0026502679102122784,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:27.928142+00:00,train,939,sorted_models,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Candidate B:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Candidate C:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""All candidates are identical and correct, but A is selected for being first.""}","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",190,28,218,0.20358243701048195,,0,3,False,Completed with failing tests.,,0.04757897788658738,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",A,"All candidates are identical and correct, but A is selected for being first.",0.5698114633560181,1.0,1.0,0.5885714285714285,0.85,0.07,0.06,0.02,2.0,0.626111172424044,False,below_threshold_skip_las,gate_score=0.626111 < threshold=2.000000,0.004156620008870959,29,0,29,0.0026446899864822626,0.004156620008870959,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:28.150399+00:00,train,939,sorted_models,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Selected code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Return only one Python code block.","```python
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+```","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",145,24,169,0.17317119799554348,,0,3,False,Completed with failing tests.,,0.044729168992489576,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,0.5698114633560181,1.0,1.0,0.5828571428571429,0.85,0.07,0.06,0.02,2.0,0.6259968867097583,False,below_threshold_skip_las,gate_score=0.625997 < threshold=2.000000,0.005154956830665469,29,0,29,0.0034997400362044573,0.005154956830665469,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:28.369175+00:00,train,939,sorted_models,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Current code:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Return only one Python code block.","```python
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+```","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",153,24,177,0.16947598312981427,,0,3,False,Completed with failing tests.,,0.04379141493700445,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,0.5698114633560181,1.0,1.0,0.5714285714285714,0.85,0.07,0.06,0.02,2.0,0.6257683152811869,False,below_threshold_skip_las,gate_score=0.625768 < threshold=2.000000,0.005149277858436108,29,0,29,0.003486699890345335,0.005149277858436108,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:28.417643+00:00,train,939,sorted_models,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 0, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]}","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])",0,0,0,0.04289908800274134,,0,3,False,Completed with failing tests.,,0.04289908800274134,"Test #1: KeyError | 'model_number' | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: KeyError | 'model_number' | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: KeyError | 'model_number' | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""KeyError"", ""error_message"": ""'model_number'"", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\n  File \""<string>\"", line 2, in sorted_models\n  File \""<string>\"", line 2, in <lambda>\nKeyError: 'model_number'\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,2.2075394068378955,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-16T00:00:28.668080+00:00,train,939,sorted_models,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: sorted_models
+
+Problem:
+Write a function to sort a list of dictionaries using lambda function.
+
+Function stub:
+def sorted_models(models):
+    """"""Write a function to sort a list of dictionaries using lambda function.""""""
+    pass
+
+
+Code to fix:
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model_number'])
+
+Official test examples:
+1. assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+2. assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+3. assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 0/3
+Failure summary (test code omitted):
+- Test #1: KeyError: 'model_number'
+- Test #2: KeyError: 'model_number'
+- Test #3: KeyError: 'model_number'
+
+Return only one Python code block.","```python
+def sorted_models(models):
+    return sorted(models, key=lambda x: x['model'])
+```","def sorted_models(models):
+    return sorted(models, key=lambda x: x['model'])",546,23,569,0.19978147302754223,,0,3,False,Completed with failing tests.,,0.05036823614500463,"Test #1: AssertionError |  | assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]
+Test #2: AssertionError |  | assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])
+Test #3: AssertionError |  | assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])","[{""index"": 0, ""test_case"": ""assert sorted_models([{'make':'Nokia', 'model':216, 'color':'Black'}, {'make':'Mi Max', 'model':2, 'color':'Gold'}, {'make':'Samsung', 'model': 7, 'color':'Blue'}])==[{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert sorted_models([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])==([{'make':'Vivo', 'model':20,'color':'Blue'},{'make': 'oppo','model':17,'color':'Gold'},{'make':'Apple','model':11,'color':'red'}])"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_models([{'make':'micromax','model':40,'color':'grey'},{'make':'poco','model':60,'color':'blue'}])==([{'make':'poco','model':60,'color':'blue'},{'make':'micromax','model':40,'color':'grey'}])"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,2.2075394068378955,3,0,3,False

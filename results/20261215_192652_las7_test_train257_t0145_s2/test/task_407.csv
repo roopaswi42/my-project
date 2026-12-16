@@ -1,0 +1,907 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:07.120886+00:00,test,407,rearrange_bigger,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Step 1: Find the first digit that is smaller than the digit next to it from right to left
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            # Step 2: Find the smallest digit on the right side of (i) which is greater than digits[i]
+            for j in range(length - 1, i, -1):
+                if digits[j] > digits[i]:
+                    # Step 3: Swap the found digit with digits[i]
+                    digits[i], digits[j] = digits[j], digits[i]
+                    # Step 4: Sort the digits after the position (i) and append to the result
+                    digits[i + 1:] = sorted(digits[i + 1:])
+                    # Convert the list of digits back to an integer
+                    return int(''.join(digits))
+    
+    # If no bigger number can be formed, return -1
+    return -1
+```","def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Step 1: Find the first digit that is smaller than the digit next to it from right to left
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            # Step 2: Find the smallest digit on the right side of (i) which is greater than digits[i]
+            for j in range(length - 1, i, -1):
+                if digits[j] > digits[i]:
+                    # Step 3: Swap the found digit with digits[i]
+                    digits[i], digits[j] = digits[j], digits[i]
+                    # Step 4: Sort the digits after the position (i) and append to the result
+                    digits[i + 1:] = sorted(digits[i + 1:])
+                    # Convert the list of digits back to an integer
+                    return int(''.join(digits))
+    
+    # If no bigger number can be formed, return -1
+    return -1",144,243,387,1.5084443010855466,,1,1,True,All tests passed.,,0.07285488513298333,All tests passed.,[],,,0.013212970457971096,1.0,1.0,0.6387665198237885,0.85,0.07,0.06,0.02,0.145,0.1540063552857512,True,passed_threshold_call_las,gate_score=0.154006 >= threshold=0.145000,0.005936241941526532,243,0,243,0.004059250932186842,0.005936241941526532,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Step 1: Find the first digit that is smaller than the digit next to it from right to left
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            # Step 2: Find the smallest digit on the right side of (i) which is greater than digits[i]
+            for j in range(length - 1, i, -1):
+                if digits[j] > digits[i]:
+                    # Step 3: Swap the found digit with digits[i]
+                    digits[i], digits[j] = digits[j], digits[i]
+                    # Step 4: Sort the digits after the position (i) and append to the result
+                    digits[i + 1:] = sorted(digits[i + 1:])
+                    # Convert the list of digits back to an integer
+                    return int(''.join(digits))
+    
+    # If no bigger number can be formed, return -1
+    return -1
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.24016489903442562,507,8,515,0.24016489903442562,507,8,,,False,,,12.473052545916289,1,2,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:08.969068+00:00,test,407,rearrange_bigger,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+```","def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1",144,246,390,1.5394821169320494,,1,1,True,All tests passed.,,0.062232295982539654,All tests passed.,[],,,0.008542448282241821,1.0,0.6842105263157895,0.5528455284552846,0.85,0.07,0.06,0.02,0.145,0.1262127284511165,False,below_threshold_skip_las,gate_score=0.126213 < threshold=0.145000,0.005134033039212227,240,0,240,0.0034285900183022022,0.005134033039212227,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.473052545916289,1,2,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:10.438748+00:00,test,407,rearrange_bigger,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Return only one Python code block.","def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    
+    Args:
+    n (int): The input number.
+    
+    Returns:
+    int: The next bigger number formed by the digits of n, or -1 if no such number exists.
+    """"""
+    digits = list(str(n))
+    length = len(digits)
+    
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            right_part = digits[i + 1:]
+            pivot = digits[i]
+            
+            next_biggest_digit_index = right_part.index(min(filter(lambda x: x > pivot, right_part)))
+            next_biggest_digit = right_part[next_biggest_digit_index]
+            
+            right_part[next_biggest_digit_index], digits[i + 1] = digits[i + 1], right_part[next_biggest_digit_index]
+            
+            right_part.sort()
+            digits[i + 1:] = right_part
+            return int(''.join(digits))
+    
+    return -1","def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    
+    Args:
+    n (int): The input number.
+    
+    Returns:
+    int: The next bigger number formed by the digits of n, or -1 if no such number exists.
+    """"""
+    digits = list(str(n))
+    length = len(digits)
+    
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            right_part = digits[i + 1:]
+            pivot = digits[i]
+            
+            next_biggest_digit_index = right_part.index(min(filter(lambda x: x > pivot, right_part)))
+            next_biggest_digit = right_part[next_biggest_digit_index]
+            
+            right_part[next_biggest_digit_index], digits[i + 1] = digits[i + 1], right_part[next_biggest_digit_index]
+            
+            right_part.sort()
+            digits[i + 1:] = right_part
+            return int(''.join(digits))
+    
+    return -1",144,224,368,1.400729678105563,,0,1,False,Completed with failing tests.,,0.06328475312329829,Test #1: AssertionError |  | assert rearrange_bigger(12)==21,"[{""index"": 0, ""test_case"": ""assert rearrange_bigger(12)==21"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.01790081337094307,1.0,0.42462651574234017,0.5172413793103449,0.85,0.07,0.06,0.02,0.145,0.11528437505347232,False,below_threshold_skip_las,gate_score=0.115284 < threshold=0.145000,0.005320393014699221,254,0,254,0.0035858771298080683,0.005320393014699221,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.473052545916289,1,0,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:15.349200+00:00,test,407,rearrange_bigger,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Your previous code:
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Step 1: Find the first digit that is smaller than the digit next to it from right to left
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            # Step 2: Find the smallest digit on the right side of (i) which is greater than digits[i]
+            for j in range(length - 1, i, -1):
+                if digits[j] > digits[i]:
+                    # Step 3: Swap the found digit with digits[i]
+                    digits[i], digits[j] = digits[j], digits[i]
+                    # Step 4: Sort the digits after the position (i) and append to the result
+                    digits[i + 1:] = sorted(digits[i + 1:])
+                    # Convert the list of digits back to an integer
+                    return int(''.join(digits))
+    
+    # If no bigger number can be formed, return -1
+    return -1
+
+Peer implementations:
+Agent B code:
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+
+Agent C code:
+def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    
+    Args:
+    n (int): The input number.
+    
+    Returns:
+    int: The next bigger number formed by the digits of n, or -1 if no such number exists.
+    """"""
+    digits = list(str(n))
+    length = len(digits)
+    
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            right_part = digits[i + 1:]
+            pivot = digits[i]
+            
+            next_biggest_digit_index = right_part.index(min(filter(lambda x: x > pivot, right_part)))
+            next_biggest_digit = right_part[next_biggest_digit_index]
+            
+            right_part[next_biggest_digit_index], digits[i + 1] = digits[i + 1], right_part[next_biggest_digit_index]
+            
+            right_part.sort()
+            digits[i + 1:] = right_part
+            return int(''.join(digits))
+    
+    return -1
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+```","def rearrange_bigger(n):
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1",866,234,1100,4.841058164136484,,1,1,True,All tests passed.,,0.06257493305020034,All tests passed.,[],,,0.007222417276352644,1.0,0.9791666666666666,0.6403508771929824,0.85,0.07,0.06,0.02,0.145,0.14748773889542607,True,passed_threshold_call_las,gate_score=0.147488 >= threshold=0.145000,0.005512522999197245,230,0,230,0.003804367035627365,0.005512522999197245,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 4
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def rearrange_bigger(n):
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","```json
+{
+  ""action"": ""send_to"",
+  ""next_agent"": ""testing_then_refinement""
+}
+```",refinement,,,0.5269763409160078,501,26,527,0.5269763409160078,501,26,,,False,,,12.473052545916289,1,2,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:15.406383+00:00,test,407,rearrange_bigger,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Your previous code:
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+
+Peer implementations:
+Agent A code:
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Step 1: Find the first digit that is smaller than the digit next to it from right to left
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            # Step 2: Find the smallest digit on the right side of (i) which is greater than digits[i]
+            for j in range(length - 1, i, -1):
+                if digits[j] > digits[i]:
+                    # Step 3: Swap the found digit with digits[i]
+                    digits[i], digits[j] = digits[j], digits[i]
+                    # Step 4: Sort the digits after the position (i) and append to the result
+                    digits[i + 1:] = sorted(digits[i + 1:])
+                    # Convert the list of digits back to an integer
+                    return int(''.join(digits))
+    
+    # If no bigger number can be formed, return -1
+    return -1
+
+Agent C code:
+def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    
+    Args:
+    n (int): The input number.
+    
+    Returns:
+    int: The next bigger number formed by the digits of n, or -1 if no such number exists.
+    """"""
+    digits = list(str(n))
+    length = len(digits)
+    
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            right_part = digits[i + 1:]
+            pivot = digits[i]
+            
+            next_biggest_digit_index = right_part.index(min(filter(lambda x: x > pivot, right_part)))
+            next_biggest_digit = right_part[next_biggest_digit_index]
+            
+            right_part[next_biggest_digit_index], digits[i + 1] = digits[i + 1], right_part[next_biggest_digit_index]
+            
+            right_part.sort()
+            digits[i + 1:] = right_part
+            return int(''.join(digits))
+    
+    return -1
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+```","def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1",866,246,1112,1.6446899210568517,,1,1,True,All tests passed.,,0.05683905305340886,All tests passed.,[],,,0.008542448282241821,1.0,0.9791666666666666,0.5564516129032258,0.85,0.07,0.06,0.02,0.145,0.14693177996463674,True,passed_threshold_call_las,gate_score=0.146932 >= threshold=0.145000,0.004759447881951928,240,0,240,0.0029818061739206314,0.004759447881951928,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Revise the solution after peer comparison.""
+step_id: 5
+stage_name: ""debate_final""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""test""}",test,,,0.28954271995462477,513,7,520,0.28954271995462477,513,7,,test,True,testing,debate_final,12.473052545916289,1,2,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:15.463243+00:00,test,407,rearrange_bigger,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Your previous code:
+def rearrange_bigger(n):
+    """"""
+    Create the next bigger number by rearranging the digits of a given number.
+    
+    Args:
+    n (int): The input number.
+    
+    Returns:
+    int: The next bigger number formed by the digits of n, or -1 if no such number exists.
+    """"""
+    digits = list(str(n))
+    length = len(digits)
+    
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            right_part = digits[i + 1:]
+            pivot = digits[i]
+            
+            next_biggest_digit_index = right_part.index(min(filter(lambda x: x > pivot, right_part)))
+            next_biggest_digit = right_part[next_biggest_digit_index]
+            
+            right_part[next_biggest_digit_index], digits[i + 1] = digits[i + 1], right_part[next_biggest_digit_index]
+            
+            right_part.sort()
+            digits[i + 1:] = right_part
+            return int(''.join(digits))
+    
+    return -1
+
+Peer implementations:
+Agent A code:
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Step 1: Find the first digit that is smaller than the digit next to it from right to left
+    for i in range(length - 2, -1, -1):
+        if digits[i] < digits[i + 1]:
+            # Step 2: Find the smallest digit on the right side of (i) which is greater than digits[i]
+            for j in range(length - 1, i, -1):
+                if digits[j] > digits[i]:
+                    # Step 3: Swap the found digit with digits[i]
+                    digits[i], digits[j] = digits[j], digits[i]
+                    # Step 4: Sort the digits after the position (i) and append to the result
+                    digits[i + 1:] = sorted(digits[i + 1:])
+                    # Convert the list of digits back to an integer
+                    return int(''.join(digits))
+    
+    # If no bigger number can be formed, return -1
+    return -1
+
+Agent B code:
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+```","def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1",866,246,1112,3.264867307851091,,1,1,True,All tests passed.,,0.056528034852817655,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,12.473052545916289,1,2,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:16.351428+00:00,test,407,rearrange_bigger,7,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from debate_final.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 1, ""tests_total"": 1, ""failures"": []}","def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1",0,0,0,0.06057060114108026,,1,1,True,All tests passed.,,0.06057060114108026,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,testing,debate_final,12.473052545916289,1,2,3,False
+20261215_192652_las7_test_train257_t0145_s2,2026-12-16T00:39:18.012083+00:00,test,407,rearrange_bigger,8,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: rearrange_bigger
+
+Problem:
+Write a function to create the next bigger number by rearranging the digits of a given number.
+
+Function stub:
+def rearrange_bigger(n):
+    """"""Write a function to create the next bigger number by rearranging the digits of a given number.""""""
+    pass
+
+
+Code to fix:
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+
+Official test examples:
+1. assert rearrange_bigger(12)==21
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1
+```","def rearrange_bigger(n):
+    # Convert the number to a list of its digits
+    digits = list(str(n))
+    length = len(digits)
+    
+    # Start from the right side and find the first digit that is smaller than the digit next to it
+    i = length - 2
+    while i >= 0 and digits[i] >= digits[i + 1]:
+        i -= 1
+    if i == -1:
+        return -1  # This means the digits are in descending order, no larger number can be formed
+    
+    # Find the smallest digit on the right side of (i) which is greater than digits[i]
+    j = length - 1
+    while digits[j] <= digits[i]:
+        j -= 1
+    
+    # Swap the found digits
+    digits[i], digits[j] = digits[j], digits[i]
+    
+    # Reverse the digits after the position (i)
+    digits[i + 1:] = reversed(digits[i + 1:])
+    
+    # Convert the list of digits back to an integer
+    return int(''.join(digits)) if digits[0] != '0' else -1",457,246,703,1.6053237188607454,,1,1,True,All tests passed.,,0.05513686593621969,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,test,True,error_correction,debate_final,12.473052545916289,1,2,3,False

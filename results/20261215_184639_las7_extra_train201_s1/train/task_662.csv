@@ -1,0 +1,346 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:13.733169+00:00,train,662,sorted_dict,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+```","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict",125,49,174,0.33611205290071666,,1,3,False,Completed with failing tests.,,0.04394339490681887,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5151042342185974,1.0,1.0,0.42105263157894735,0.85,0.07,0.06,0.02,2.0,0.5762596517173869,False,below_threshold_skip_las,gate_score=0.576260 < threshold=2.000000,0.005470911972224712,60,0,60,0.0033380549866706133,0.005470911972224712,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:13.980225+00:00,train,662,sorted_dict,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sorted_dict(dict1):
+    for key in dict1:
+        dict1[key].sort()
+    return dict1
+```","def sorted_dict(dict1):
+    for key in dict1:
+        dict1[key].sort()
+    return dict1",125,30,155,0.1991762991528958,,3,3,True,All tests passed.,,0.04206668306142092,All tests passed.,[],,,0.657364547252655,1.0,0.4375,0.42105263157894735,0.85,0.07,0.06,0.02,2.0,0.6578059177963357,False,below_threshold_skip_las,gate_score=0.657806 < threshold=2.000000,0.0048460999969393015,34,0,34,0.003214888973161578,0.0048460999969393015,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:14.340909+00:00,train,662,sorted_dict,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+```","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict",125,49,174,0.31357856397517025,,1,3,False,Completed with failing tests.,,0.041866471990942955,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5151042342185974,1.0,0.625,0.47368421052631576,0.85,0.07,0.06,0.02,2.0,0.5510622832963341,False,below_threshold_skip_las,gate_score=0.551062 < threshold=2.000000,0.005043026991188526,60,0,60,0.0032353701535612345,0.005043026991188526,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:15.285365+00:00,train,662,sorted_dict,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Your previous code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Peer implementations:
+Agent B code:
+def sorted_dict(dict1):
+    for key in dict1:
+        dict1[key].sort()
+    return dict1
+
+Agent C code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Return only one Python code block.","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict",257,44,301,0.8939919141121209,,1,3,False,Completed with failing tests.,,0.04454042483121157,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5151042342185974,1.0,1.0,0.41025641025641024,0.85,0.07,0.06,0.02,2.0,0.5760437272909361,False,below_threshold_skip_las,gate_score=0.576044 < threshold=2.000000,0.0048365958500653505,60,0,60,0.003186466870829463,0.0048365958500653505,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:15.324127+00:00,train,662,sorted_dict,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Your previous code:
+def sorted_dict(dict1):
+    for key in dict1:
+        dict1[key].sort()
+    return dict1
+
+Peer implementations:
+Agent A code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Agent C code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Return only one Python code block.","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict",257,44,301,0.296878483844921,,1,3,False,Completed with failing tests.,,0.038460384123027325,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5151042342185974,1.0,1.0,0.4358974358974359,0.85,0.07,0.06,0.02,2.0,0.5765565478037566,False,below_threshold_skip_las,gate_score=0.576557 < threshold=2.000000,0.0026233771350234747,60,0,60,0.0014508389867842197,0.0026233771350234747,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:15.361883+00:00,train,662,sorted_dict,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Your previous code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Peer implementations:
+Agent A code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Agent B code:
+def sorted_dict(dict1):
+    for key in dict1:
+        dict1[key].sort()
+    return dict1
+
+Return only one Python code block.","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict",257,44,301,0.5921935879159719,,1,3,False,Completed with failing tests.,,0.03744729585014284,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5151042342185974,1.0,1.0,0.46153846153846156,0.85,0.07,0.06,0.02,2.0,0.5770693683165772,False,below_threshold_skip_las,gate_score=0.577069 < threshold=2.000000,0.0026131721679121256,60,0,60,0.0014342740178108215,0.0026131721679121256,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:15.499709+00:00,train,662,sorted_dict,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Candidate B:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Candidate C:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""duplicate options""}","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict",262,15,277,0.1273954240605235,,1,3,False,Completed with failing tests.,,0.04454042483121157,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",A,duplicate options,0.5151042342185974,1.0,1.0,0.42105263157894735,0.85,0.07,0.06,0.02,2.0,0.5762596517173869,False,below_threshold_skip_las,gate_score=0.576260 < threshold=2.000000,0.0042506319005042315,60,0,60,0.0025473630521446466,0.0042506319005042315,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:15.812374+00:00,train,662,sorted_dict,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Selected code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    sorted_dict = {k: v for k, v in sorted_items}
+    return sorted_dict
+
+Return only one Python code block.","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: v for k, v in sorted_items}","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: v for k, v in sorted_items}",167,38,205,0.2618332009296864,,1,3,False,Completed with failing tests.,,0.046311586862429976,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5585287809371948,1.0,1.0,0.42105263157894735,0.85,0.07,0.06,0.02,2.0,0.6131705164281945,False,below_threshold_skip_las,gate_score=0.613171 < threshold=2.000000,0.004757154965773225,51,0,51,0.0030731449369341135,0.004757154965773225,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:16.137863+00:00,train,662,sorted_dict,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Current code:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: v for k, v in sorted_items}
+
+Return only one Python code block.","```python
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: v for k, v in sorted_items}
+```","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: v for k, v in sorted_items}",168,42,210,0.28008264815434813,,1,3,False,Completed with failing tests.,,0.04030613787472248,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.5585287809371948,1.0,1.0,0.42105263157894735,0.85,0.07,0.06,0.02,2.0,0.6131705164281945,False,below_threshold_skip_las,gate_score=0.613171 < threshold=2.000000,0.005095355911180377,51,0,51,0.0034059081226587296,0.005095355911180377,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:16.189150+00:00,train,662,sorted_dict,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""Completed with failing tests."", ""tests_passed"": 1, ""tests_total"": 3, ""failures"": [{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]}","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: v for k, v in sorted_items}",0,0,0,0.04575729090720415,,1,3,False,Completed with failing tests.,,0.04575729090720415,"Test #1: AssertionError |  | assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+Test #3: AssertionError |  | assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}","[{""index"": 0, ""test_case"": ""assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,3.2146480879746377,3,1,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:48:16.567028+00:00,train,662,sorted_dict,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: sorted_dict
+
+Problem:
+Write a function to sort a list in a dictionary.
+
+Function stub:
+def sorted_dict(dict1):
+    """"""Write a function to sort a list in a dictionary.""""""
+    pass
+
+
+Code to fix:
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: v for k, v in sorted_items}
+
+Official test examples:
+1. assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}
+2. assert sorted_dict({'n1': [25,37,41], 'n2': [41,54,63], 'n3': [29,38,93]})=={'n1': [25, 37, 41], 'n2': [41, 54, 63], 'n3': [29, 38, 93]}
+3. assert sorted_dict({'n1': [58,44,56], 'n2': [91,34,58], 'n3': [100,200,300]})=={'n1': [44, 56, 58], 'n2': [34, 58, 91], 'n3': [100, 200, 300]}
+
+Test feedback:
+Execution status: Completed with failing tests.
+Tests passed: 1/3
+Failure summary (test code omitted):
+- Test #1: AssertionError: 
+- Test #3: AssertionError: 
+
+Return only one Python code block.","```python
+def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: sorted(v) for k, v in sorted_items}
+```","def sorted_dict(dict1):
+    sorted_items = sorted(dict1.items(), key=lambda item: item[1])
+    return {k: sorted(v) for k, v in sorted_items}",541,44,585,0.332201364915818,,3,3,True,All tests passed.,,0.0453936830163002,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,3.2146480879746377,3,3,3,True

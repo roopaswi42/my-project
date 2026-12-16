@@ -1,0 +1,505 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:23.449300+00:00,train,645,find_k_product,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    products = [t[k] for t in tuples if len(t) > k]
+    if not products:
+        return None
+    return products[0]
+```","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    products = [t[k] for t in tuples if len(t) > k]
+    if not products:
+        return None
+    return products[0]",140,61,201,0.4030614588409662,,0,3,False,Completed with failing tests.,,0.04660054109990597,"Test #1: AssertionError |  | assert find_k_product([(5, 6, 7), (1, 3, 5), (8, 9, 19)], 2) == 665
+Test #2: AssertionError |  | assert find_k_product([(6, 7, 8), (2, 4, 6), (9, 10, 20)], 1) == 280
+Test #3: AssertionError |  | assert find_k_product([(7, 8, 9), (3, 5, 7), (10, 11, 21)], 0) == 210","[{""index"": 0, ""test_case"": ""assert find_k_product([(5, 6, 7), (1, 3, 5), (8, 9, 19)], 2) == 665"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 1, ""test_case"": ""assert find_k_product([(6, 7, 8), (2, 4, 6), (9, 10, 20)], 1) == 280"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}, {""index"": 2, ""test_case"": ""assert find_k_product([(7, 8, 9), (3, 5, 7), (10, 11, 21)], 0) == 210"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.48585110902786255,1.0,1.0,0.21428571428571427,0.85,0.07,0.06,0.02,2.0,0.5472591569593975,False,below_threshold_skip_las,gate_score=0.547259 < threshold=2.000000,0.005120853893458843,57,0,57,0.0032936979550868273,0.005120853893458843,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,0,3,False
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:24.017937+00:00,train,645,find_k_product,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product
+```","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product",140,82,222,0.5167694948613644,,3,3,True,All tests passed.,,0.04638325399719179,All tests passed.,[],,,0.3981586992740631,1.0,0.7368421052631579,0.14285714285714285,0.85,0.07,0.06,0.02,2.0,0.45287098460851755,False,below_threshold_skip_las,gate_score=0.452871 < threshold=2.000000,0.005108295939862728,75,0,75,0.003316071815788746,0.005108295939862728,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:24.436267+00:00,train,645,find_k_product,3,debate_initial,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+```","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product",140,58,198,0.37163052009418607,,3,3,True,All tests passed.,,0.04116819682531059,All tests passed.,[],,,0.4982738494873047,1.0,0.8164201353055841,0.2857142857142857,0.85,0.07,0.06,0.02,2.0,0.5463964672498856,False,below_threshold_skip_las,gate_score=0.546396 < threshold=2.000000,0.0052377700340002775,52,0,52,0.003469402901828289,0.0052377700340002775,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:25.884183+00:00,train,645,find_k_product,4,debate_final,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Your previous code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    products = [t[k] for t in tuples if len(t) > k]
+    if not products:
+        return None
+    return products[0]
+
+Peer implementations:
+Agent B code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product
+
+Agent C code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+
+Return only one Python code block.","```python
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+```","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product",345,58,403,0.8895266139879823,,3,3,True,All tests passed.,,0.04486456303857267,All tests passed.,[],,,0.4982738494873047,1.0,0.8908382066276803,0.2,0.85,0.07,0.06,0.02,2.0,0.5498914465281466,False,below_threshold_skip_las,gate_score=0.549891 < threshold=2.000000,0.005034623900428414,52,0,52,0.0032383450306952,0.005034623900428414,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:25.919843+00:00,train,645,find_k_product,5,debate_final,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Your previous code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product
+
+Peer implementations:
+Agent A code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    products = [t[k] for t in tuples if len(t) > k]
+    if not products:
+        return None
+    return products[0]
+
+Agent C code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+
+Return only one Python code block.","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product",345,77,422,0.5039431268814951,,3,3,True,All tests passed.,,0.03537247492931783,All tests passed.,[],,,0.3981586992740631,1.0,0.8908382066276803,0.2,0.85,0.07,0.06,0.02,2.0,0.46479356884689127,False,below_threshold_skip_las,gate_score=0.464794 < threshold=2.000000,0.0030865550506860018,75,0,75,0.0017631989903748035,0.0030865550506860018,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:25.964378+00:00,train,645,find_k_product,6,debate_final,debate_agent_C,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent C in the final debate round.
+Revise your implementation after reading peer implementations.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Your previous code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+
+Peer implementations:
+Agent A code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    products = [t[k] for t in tuples if len(t) > k]
+    if not products:
+        return None
+    return products[0]
+
+Agent B code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product
+
+Return only one Python code block.","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_values = [t[k] for t in tuples if len(t) > k]
+    if not kth_values:
+        return None
+    product = 1
+    for value in kth_values:
+        product *= value
+    return product","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_values = [t[k] for t in tuples if len(t) > k]
+    if not kth_values:
+        return None
+    product = 1
+    for value in kth_values:
+        product *= value
+    return product",345,77,422,1.393875062931329,,3,3,True,All tests passed.,,0.044323386158794165,All tests passed.,[],,,0.400186687707901,1.0,0.8908382066276803,0.3333333333333333,0.85,0.07,0.06,0.02,2.0,0.4691840256823201,False,below_threshold_skip_las,gate_score=0.469184 < threshold=2.000000,0.003094918094575405,75,0,75,0.0017561190761625767,0.003094918094575405,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:26.225688+00:00,train,645,find_k_product,7,consensus,consensus_agent,qwen2.5:7b,"You are a senior code reviewer selecting the strongest candidate implementation.
+Return strict JSON only.","Select the single best implementation from candidates A, B, and C.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Candidate implementations:
+Candidate A:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+
+Candidate B:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_value = [t[k] for t in tuples if len(t) > k]
+    if not kth_value:
+        return None
+    product = 1
+    for value in kth_value:
+        product *= value
+    return product
+
+Candidate C:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    kth_values = [t[k] for t in tuples if len(t) > k]
+    if not kth_values:
+        return None
+    product = 1
+    for value in kth_values:
+        product *= value
+    return product
+
+Return strict JSON with this schema only:
+{""selected_agent"": ""A|B|C"", ""reason"": ""short reason""}","{""selected_agent"": ""A"", ""reason"": ""Candidate A is more concise and directly calculates the product without an intermediate list, making it slightly more efficient.""}","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product",352,34,386,0.24978120508603752,,3,3,True,All tests passed.,,0.04486456303857267,All tests passed.,[],A,"Candidate A is more concise and directly calculates the product without an intermediate list, making it slightly more efficient.",0.4982738494873047,1.0,1.0,0.14285714285714285,0.85,0.07,0.06,0.02,2.0,0.5563899149213518,False,below_threshold_skip_las,gate_score=0.556390 < threshold=2.000000,0.0036803619004786015,52,0,52,0.0022269689943641424,0.0036803619004786015,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:26.661543+00:00,train,645,find_k_product,8,reflection,reflection_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Reflect on the selected code and improve it if needed.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Selected code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+
+Return only one Python code block.","```python
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+```","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product",191,58,249,0.3911876699421555,,3,3,True,All tests passed.,,0.040773572167381644,All tests passed.,[],,,0.4982738494873047,1.0,1.0,0.14285714285714285,0.85,0.07,0.06,0.02,2.0,0.5563899149213518,False,below_threshold_skip_las,gate_score=0.556390 < threshold=2.000000,0.005055296001955867,52,0,52,0.0034150718711316586,0.005055296001955867,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:27.096610+00:00,train,645,find_k_product,9,verification,verification_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","Verify this implementation against the task and likely edge cases.
+If you find issues, fix them.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Current code:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+
+Return only one Python code block.","```python
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+```","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product",199,58,257,0.38716718507930636,,3,3,True,All tests passed.,,0.04253162397071719,All tests passed.,[],,,0.4982738494873047,1.0,1.0,0.14285714285714285,0.85,0.07,0.06,0.02,2.0,0.5563899149213518,False,below_threshold_skip_las,gate_score=0.556390 < threshold=2.000000,0.004921433981508017,52,0,52,0.003245245898142457,0.004921433981508017,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,,,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:27.139443+00:00,train,645,find_k_product,10,testing,testing_stage,local_python_tester,,Run official MBPP tests against code from verification.,"{""exec_status"": ""All tests passed."", ""tests_passed"": 3, ""tests_total"": 3, ""failures"": []}","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product",0,0,0,0.03754370100796223,,3,3,True,All tests passed.,,0.03754370100796223,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,testing,verification,4.580294213024899,3,3,3,True
+20261215_184639_las7_extra_train201_s1,2026-12-15T23:47:27.579253+00:00,train,645,find_k_product,11,error_correction,error_correction_agent,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","The verified code was tested. And might have passed or failed.
+If it passed all test cases, you don't need to do any modifications and just return the previous code.
+If it failed on some cases, fix it based on the test feedback. Focus on the specific test cases that failed.
+Required function name from official tests: find_k_product
+
+Problem:
+Write a function to find the product of it’s kth index in the given tuples.
+
+Function stub:
+def find_k_product(val):
+    """"""Write a function to find the product of it’s kth index in the given tuples.""""""
+    pass
+
+
+Code to fix:
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if len(t) > k:
+            product *= t[k]
+    return product
+
+Official test examples:
+1. assert find_k_product([(5, 6, 7), (1, 3, 5), (8, 9, 19)], 2) == 665
+2. assert find_k_product([(6, 7, 8), (2, 4, 6), (9, 10, 20)], 1) == 280
+3. assert find_k_product([(7, 8, 9), (3, 5, 7), (10, 11, 21)], 0) == 210
+
+Test feedback:
+All tests passed.
+
+Return only one Python code block.","```python
+def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if k < len(t):
+            product *= t[k]
+    return product
+```","def find_k_product(tuples, k):
+    if not tuples or k < 0:
+        return None
+    product = 1
+    for t in tuples:
+        if k < len(t):
+            product *= t[k]
+    return product",383,57,440,0.3936290121637285,,3,3,True,All tests passed.,,0.045945132849738,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,,False,error_correction,verification,4.580294213024899,3,3,3,True

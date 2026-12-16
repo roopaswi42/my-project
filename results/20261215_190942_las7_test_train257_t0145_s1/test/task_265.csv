@@ -1,0 +1,106 @@
+run_id,timestamp_utc,split,task_id,function_name_from_tests,stage_index,stage_name,agent_name,model,system_prompt,agent_input,agent_output,output_code,input_tokens,output_tokens,total_tokens,latency_sec,api_error,tests_passed,tests_total,is_correct,exec_status,exec_error,eval_latency_sec,test_feedback,failures_json,selected_agent,selected_reason,distilbert_score,spec_adherence_score,local_agreement_score,agent_history_score,gate_weight_distillbert,gate_weight_local_agreement,gate_weight_adhere,gate_weight_history,gate_threshold,gate_score,gate_passed,gate_decision,gate_reason,gate_latency_sec,gate_input_tokens,gate_output_tokens,gate_total_tokens,gate_distilbert_latency_sec,gate_unit_latency_sec,las_called,las_llm_api,las_model,las_prompt,las_output,las_action,las_reason,las_parse_error,las_latency_sec,las_input_tokens,las_output_tokens,las_total_tokens,las_module_latency_sec,las_module_input_tokens,las_module_output_tokens,las_api_error,route_action,route_applied,route_target_stage,route_source_stage,task_wall_sec,visible_tests_count,full_tests_passed,full_tests_total,full_is_correct
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:21:26.137517+00:00,test,265,list_split,1,debate_initial,debate_agent_A,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent A.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: list_split
+
+Problem:
+Write a function that takes in a list and an integer n and splits a list for every nth element, returning a list of the resulting lists.
+
+Function stub:
+def list_split(S, step):
+    """"""Write a function that takes in a list and an integer n and splits a list for every nth element, returning a list of the resulting lists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def list_split(S, step):
+    result = []
+    for i in range(0, len(S), step):
+        result.append(S[i:i + step])
+    return result
+```","def list_split(S, step):
+    result = []
+    for i in range(0, len(S), step):
+        result.append(S[i:i + step])
+    return result",162,42,204,0.28428643895313144,,0,1,False,Completed with failing tests.,,0.06266831909306347,"Test #1: AssertionError |  | assert list_split(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n'],3)==[['a', 'd', 'g', 'j', 'm'], ['b', 'e', 'h', 'k', 'n'], ['c', 'f', 'i', 'l']]","[{""index"": 0, ""test_case"": ""assert list_split(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n'],3)==[['a', 'd', 'g', 'j', 'm'], ['b', 'e', 'h', 'k', 'n'], ['c', 'f', 'i', 'l']]"", ""error_type"": ""AssertionError"", ""error_message"": """", ""traceback"": ""Traceback (most recent call last):\n  File \""/home/roopaswi/roopaswi/project/LLM-as-Scheduler/las_mbpp/workflows/mbpp_las_distilbert.py\"", line 827, in _evaluate_code_worker\n    exec(test, namespace)\n  File \""<string>\"", line 1, in <module>\nAssertionError\n""}]",,,0.990924596786499,1.0,1.0,0.726027397260274,0.85,0.07,0.06,0.02,0.145,0.9868064552137297,True,passed_threshold_call_las,gate_score=0.986806 >= threshold=0.145000,0.005023051053285599,47,0,47,0.003317079972475767,0.005023051053285599,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_A""
+agent_role: ""Generate an initial solution.""
+step_id: 1
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 0/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def list_split(S, step):
+    result = []
+    for i in range(0, len(S), step):
+        result.append(S[i:i + step])
+    return result
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","{""action"": ""refinement""}",refinement,,,0.22490989207290113,306,8,314,0.22490989207290113,306,8,,,False,,,1.0668174240272492,1,0,3,False
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:21:26.610921+00:00,test,265,list_split,2,debate_initial,debate_agent_B,qwen2.5:7b,"You are a precise Python coding assistant.
+Return exactly one Python code block with the complete function implementation.
+Use only Python standard library.
+Do not include explanations, markdown outside the code block, or test code.","You are Debate Agent B.
+Write a correct implementation for the MBPP task.
+Required function name from official tests: list_split
+
+Problem:
+Write a function that takes in a list and an integer n and splits a list for every nth element, returning a list of the resulting lists.
+
+Function stub:
+def list_split(S, step):
+    """"""Write a function that takes in a list and an integer n and splits a list for every nth element, returning a list of the resulting lists.""""""
+    pass
+
+
+Return only one Python code block.","```python
+def list_split(S, step):
+    return [S[i::step] for i in range(step)]
+```","def list_split(S, step):
+    return [S[i::step] for i in range(step)]",162,26,188,0.1804597640875727,,1,1,True,All tests passed.,,0.06261219503358006,All tests passed.,[],,,0.9669314622879028,1.0,0.6923076923076923,0.6086956521739131,0.85,0.07,0.06,0.02,0.145,0.9425271944497341,True,passed_threshold_call_las,gate_score=0.942527 >= threshold=0.145000,0.006492455955594778,29,0,29,0.004754605935886502,0.006492455955594778,True,ollama,qwen2.5:14b,"[Task]
+You are solving a programming problem. The final goal is to produce a correct
+Python function that passes all tests.
+
+[Current step]
+agent_name: ""debate_agent_B""
+agent_role: ""Generate an initial solution.""
+step_id: 2
+stage_name: ""debate_initial""
+
+[Validator summary]
+* syntax_check: passed
+* tests_passed: 1/1
+
+[Available routes]
+1. early_exit_to: ""final_output_unit""
+2. test send_to: ""testing_then_error_correction""
+3. continue processing: no change
+
+[Current artifact]
+def list_split(S, step):
+    return [S[i::step] for i in range(step)]
+
+Decision:
+Choose the single best action from the list above. If you think the output is perfect with no any error possible, send it to the early_exit. If you think it's good, then send to the testing agent. If you think it has obvious problem and can be further refined, then send it to continue processing.
+No need to provide reasons. Respond in strict JSON with fields:
+{""action"": ""<one of: early_exit, test, refinement>"", ","early_exit_to: ""final_output_unit""",early_exit,,,0.23931833007372916,290,10,300,0.23931833007372916,290,10,,early_exit,True,final_output_unit,debate_initial,1.0668174240272492,1,3,3,True
+20261215_190942_las7_test_train257_t0145_s1,2026-12-16T00:21:26.857036+00:00,test,265,list_split,3,final_output_unit,las_router,router_local_control,,Apply LAS early-exit decision.,"{""action"": ""early_exit"", ""source_stage"": ""debate_initial"", ""source_agent"": ""debate_agent_B"", ""reason"": ""gate_score=0.942527 >= threshold=0.145000""}","def list_split(S, step):
+    return [S[i::step] for i in range(step)]",0,0,0,0.0,,1,1,True,All tests passed.,,0.06261219503358006,All tests passed.,[],,,,,,,,,,,,,,,,0.0,0,0,0,0.0,0.0,False,,,,,,,,0.0,0,0,0,0.0,0,0,,early_exit,True,final_output_unit,debate_initial,1.0668174240272492,1,3,3,True
